@@ -143,7 +143,7 @@ body { display: grid; place-items: center; overflow: hidden; transition: backgro
 img { display: block; max-width: 100%; }
 .img-aspectFill { object-fit: cover; }
 .img-aspectFit { object-fit: contain; }
-.img-widthFix { width: 100%; height: auto; }
+.img-widthFix { height: auto; }
 .sv { -webkit-overflow-scrolling: touch; }
 .sv-x { overflow-x: auto; overflow-y: hidden; }
 .sv-y { overflow-y: auto; overflow-x: hidden; }

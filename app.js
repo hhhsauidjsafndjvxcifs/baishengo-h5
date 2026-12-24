@@ -140,7 +140,7 @@
         }
         if (mode && t === "img") {
           cls.push("img-" + mode);
-          if (mode === "widthFix") style += "width:100%;height:auto;";
+          if (mode === "widthFix") style += "height:auto;";
         }
         if (t === "img") {
           extra += ' draggable="false"';
@@ -342,6 +342,7 @@
       var appInst = null;
       var tabEntries = /* @__PURE__ */ new Map();
       var stack = [];
+      var lifecycleInst = null;
       var tabbarEl;
       var stageEl;
       var layerEl;
@@ -646,10 +647,14 @@
       }
       function emit(inst, name, ...args) {
         if (inst && typeof inst[name] === "function") {
+          const prev = lifecycleInst;
+          lifecycleInst = inst;
           try {
             return inst[name](...args);
           } catch (e) {
             console.error("[" + name + "]", inst.__key, e);
+          } finally {
+            lifecycleInst = prev;
           }
         }
       }
@@ -791,11 +796,12 @@
           }
         },
         setNavColor(bg, color) {
-          const en = stack[stack.length - 1];
-          if (en) {
-            if (bg) en.inst.__navBg = bg;
-            if (color) en.inst.__navColor = color;
-            updateNav(en.inst);
+          const top = stack[stack.length - 1];
+          const inst = lifecycleInst || top && top.inst;
+          if (inst) {
+            if (bg) inst.__navBg = bg;
+            if (color) inst.__navColor = color;
+            updateNav(inst);
           }
         },
         setBgColor(c) {
