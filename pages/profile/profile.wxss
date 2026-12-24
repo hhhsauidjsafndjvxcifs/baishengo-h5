@@ -1,0 +1,375 @@
+/* 切换 / 调整 右侧箭头：与菜单行统一，用同一枚细线尖角。
+   这里不能用 flex —— 文字是裸文本节点，改用 inline-block 让箭头紧跟文字。 */
+.page.profile .text-btn {
+  white-space: nowrap;
+}
+
+.page.profile .text-btn .chev {
+  display: inline-block;
+  margin-left: 8rpx;
+  vertical-align: middle;
+}
+
+.profile {
+  padding-bottom: 20rpx;
+}
+
+.hero {
+  position: relative;
+  padding: 60rpx 40rpx 30rpx;
+  border-radius: 0 0 34rpx 34rpx;
+  overflow: hidden;
+}
+
+.hero-halo {
+  position: absolute;
+  right: -120rpx;
+  top: -140rpx;
+  width: 460rpx;
+  height: 460rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--on-primary-rgb, 255, 250, 242), 0.22), rgba(var(--on-primary-rgb, 255, 250, 242), 0));
+}
+
+.hero-body {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.avatar-illu {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2rpx solid rgba(255, 250, 242, 0.6);
+  background: #fff7ec;
+  margin-right: 22rpx;
+  flex-shrink: 0;
+  box-shadow: 0 8rpx 20rpx rgba(46, 12, 24, 0.14);
+}
+
+.avatar-illu-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.p-name {
+  font-size: 40rpx;
+  font-weight: 800;
+  color: var(--on-primary, #fffaf2);
+}
+
+.p-sub {
+  font-size: 21rpx;
+  color: rgba(var(--on-primary-rgb, 255, 250, 242), 0.7);
+  margin-top: 4rpx;
+}
+
+.p-faiths {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 10rpx;
+}
+
+.p-chip {
+  font-size: 17rpx;
+  padding: 3rpx 12rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid rgba(var(--on-primary-rgb, 255, 250, 242), 0.32);
+  color: rgba(var(--on-primary-rgb, 255, 250, 242), 0.86);
+  margin: 0 8rpx 6rpx 0;
+}
+
+.edit-btn {
+  font-size: 20rpx;
+  color: rgba(var(--on-primary-rgb, 255, 250, 242), 0.8);
+  border: 1rpx solid rgba(var(--on-primary-rgb, 255, 250, 242), 0.36);
+  border-radius: 999rpx;
+  padding: 6rpx 18rpx;
+  flex-shrink: 0;
+}
+
+.stat-row {
+  position: relative;
+  display: flex;
+  margin-top: 30rpx;
+  padding-top: 22rpx;
+  border-top: 1rpx solid rgba(var(--on-primary-rgb, 255, 250, 242), 0.2);
+}
+
+.stat {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-num {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--on-primary, #fffaf2);
+}
+
+.stat-cap {
+  font-size: 18rpx;
+  color: rgba(var(--on-primary-rgb, 255, 250, 242), 0.62);
+  margin-top: 4rpx;
+}
+
+.body {
+  margin-top: -20rpx;
+}
+
+.rg-row {
+  display: flex;
+  align-items: center;
+  margin-top: 12rpx;
+}
+
+.rg-dot {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 14rpx;
+  margin-right: 18rpx;
+  flex-shrink: 0;
+}
+
+.rg-name {
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.rg-sub {
+  font-size: 20rpx;
+  color: var(--ink-3, #8c6c75);
+  margin-top: 2rpx;
+}
+
+.rg-hint {
+  font-size: 19rpx;
+  color: var(--ink-mute, #a98a93);
+  margin-top: 14rpx;
+  padding-top: 12rpx;
+  border-top: 1rpx solid var(--tint, #fff2f6);
+}
+
+.faith-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 4rpx;
+}
+
+.faith-chip {
+  font-size: 20rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+  background: var(--tint, #fff2f6);
+  color: var(--ink-3, #7a5561);
+  margin: 0 10rpx 10rpx 0;
+}
+
+.menu {
+  padding-top: 6rpx;
+  padding-bottom: 6rpx;
+}
+
+.menu-row {
+  display: flex;
+  align-items: center;
+  padding: 26rpx 0;
+  border-bottom: 1rpx solid var(--tint, #fff2f6);
+}
+
+.menu-row:last-child {
+  border-bottom: none;
+}
+
+.menu-seal {
+  width: 62rpx;
+  height: 62rpx;
+  border-radius: 12rpx;
+  border: 1rpx solid var(--line-soft, #f2cad9);
+  color: var(--ink-3, #8a5b69);
+  font-family: var(--font-serif);
+  font-size: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 18rpx;
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.menu-ico {
+  width: 46rpx;
+  height: 46rpx;
+  margin-right: 18rpx;
+  flex-shrink: 0;
+}
+
+.menu-title {
+  font-size: 26rpx;
+  font-weight: 650;
+}
+
+.menu-sub {
+  font-size: 19rpx;
+  color: var(--ink-mute, #a98a93);
+  margin-top: 2rpx;
+}
+
+.fav-row {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid var(--tint-2, #fdeef3);
+}
+
+.fav-row:last-child {
+  border-bottom: none;
+}
+
+.fav-photo {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.fav-img {
+  width: 100%;
+  height: 100%;
+}
+
+.fav-name {
+  font-size: 25rpx;
+  font-weight: 650;
+}
+
+.fav-meta {
+  font-size: 19rpx;
+  color: var(--ink-3, #8c6c75);
+  margin-top: 2rpx;
+}
+
+.empty {
+  font-size: 21rpx;
+  color: var(--ink-mute, #a98a93);
+  padding: 24rpx 0;
+  text-align: center;
+}
+
+.danger {
+  margin-top: 24rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--primary-text, #DE0050);
+  padding: 26rpx 0;
+  border-radius: 20rpx;
+  border: 1rpx solid var(--line-soft, #f2cad9);
+  background: #fffaf8;
+}
+
+/* ---------- 背景音乐 ---------- */
+.bgm-now {
+  display: flex;
+  align-items: center;
+  margin: 6rpx 0 14rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 18rpx;
+  background: var(--page-bg, #fff8fa);
+}
+
+
+.bgm-row {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-top: 1rpx solid var(--tint, #fff2f6);
+}
+
+.bgm-radio {
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 50%;
+  border: 1rpx solid var(--line-soft, #f2cad9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.bgm-row.on .bgm-radio {
+  border-color: var(--primary-text, #DE0050);
+}
+
+.bgm-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: var(--primary, #DE0050);
+}
+
+.bgm-name {
+  font-size: 24rpx;
+  font-weight: 650;
+}
+
+.bgm-sub {
+  font-size: 18rpx;
+  color: var(--ink-mute, #a98a93);
+  margin-top: 2rpx;
+}
+
+.sheet-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(30, 24, 20, 0.42);
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+}
+.bgm-sheet {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 30rpx 30rpx 0 0;
+  padding: 30rpx 40rpx calc(30rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.bgm-list {
+  margin-top: 14rpx;
+}
+.bgm-item {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid var(--tint, #fff2f6);
+}
+.bgm-item:last-child {
+  border-bottom: none;
+}
+.bgm-item.on .bgm-name {
+  color: var(--primary-text, #DE0050);
+}
+
+/* ---------- 高保真标题排印（衬线，对应设计稿临海体） ---------- */
+.p-name {
+  font-family: var(--font-serif);
+  letter-spacing: 1.2rpx;
+  font-weight: 600;
+}
+
+/* 字体统一：大标题与大字用思源宋体 */
+.p-name { font-family: var(--font-serif); font-weight: 600; }
+.stat-num { font-family: var(--font-serif); font-weight: 600; }

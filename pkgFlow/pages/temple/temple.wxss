@@ -1,0 +1,835 @@
+.temple-detail {
+  padding-bottom: 20rpx;
+}
+
+.hero {
+  position: relative;
+  height: 360rpx;
+  overflow: hidden;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero-shade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 300rpx;
+  background: linear-gradient(180deg, rgba(20, 16, 14, 0) 0%, rgba(20, 16, 14, 0.72) 100%);
+}
+
+.photo-note {
+  position: absolute;
+  left: 30rpx;
+  top: 26rpx;
+  font-size: 18rpx;
+  padding: 5rpx 14rpx;
+  border-radius: 999rpx;
+  background: rgba(0, 0, 0, 0.3);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.fav {
+  position: absolute;
+  left: 24rpx;
+  top: 8rpx;
+  width: 56rpx;
+  height: 56rpx;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(255, 252, 250, 0.82);
+  border: 1rpx solid rgba(112, 70, 82, 0.14);
+  box-shadow: 0 8rpx 22rpx rgba(74, 34, 44, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.16s cubic-bezier(0.22, 0.8, 0.32, 1), background 0.2s ease;
+}
+
+.fav-press {
+  transform: scale(0.9);
+}
+
+.fav-star {
+  width: 34rpx;
+  height: 34rpx;
+  background-color: currentColor;
+  transition: color 0.18s ease, transform 0.18s ease;
+  -webkit-mask: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAYFBMVEUAAACLcHhnU1mEanJ8ZGsZFBYsIyVbSU5yXGI1Ky5MPUFBNDhgTVMmHiGAZ28iGx1RQUZGODw8MDR3YGduWF9iT1UAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABZSB4aAAAAIHRSTlMA/5DqzggZbq4lTDl7E9sPWEEwvKCAAAAAAAAAAAAAAGHrSFgAAAJUSURBVHja7ZnZcusgDIbDvnhP2vd/1dP2xDHYghghz3Q66C4m4bMd6dfC7dasWbM/Z5oLVmWC6+z+jMByBE4B4BmAoACMGQAjsQagAOCCqAF+TF0L0CNj5krA+L0orwOY/6vmKoBal9VFAP5GL2sBwxarwyUAuwHsFQD3NmtVAmQIkPSAe6yYjhwwxgBJC1DTvBd9PykCgBqcNzYsBcbwg7DGu0GhAQbIVl0HFSoDBqCgGkbuvCly20KAhTZyB3cKIq8QwOAHgB9BEAGm74UpRS4EHOvUtXDWx6UZ40VhaPWdjtxe6a4/hF0pQMmsfAZOIBUy0I57bI8A0BGRHLxsEREmAfQDGC3qE/IW3H9fJ3bzzlNyV3Fq2gG3evvctKlerh0A4GDeweaDVVSX7dLCoBIMC5CbYrovx7Vua3cfJIDXRf14bqvffLEM8GrOw7oIrMCQgCXXjnUEgGz33xMAst2/JACcb1lxAH1+tIID+Dj3dl38ynw14POwnU/9yzhA4ERmLx67ZgcHeJVBJsg4qmeAGlXFAd+nTB4UMvVqyoGmTJtxd70NQ/4EwBkpjbsK4PqnSoje0QNcPNQW3FEC7tDIXPA7DaD7SIv1R23KVIt9NyS1C7qNVf5xbhBrPaI/mLwsGfZKPxUB5jFxvmG0NokqQM61s2s5P7VzmCX9cPznHQQdTu4NlgPWfzFOOUkfKAQEfnhgwF5cAogjCTIgDk8fEh20IGF3fvqQKKxHXEkqcPzcMdfzEVJ6nGesaj5kv+bFVzChDyoNGzn6182aNfu99g9aSRT2/Fl/UwAAAABJRU5ErkJggg==") no-repeat center / contain;
+  mask: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAYFBMVEUAAACLcHhnU1mEanJ8ZGsZFBYsIyVbSU5yXGI1Ky5MPUFBNDhgTVMmHiGAZ28iGx1RQUZGODw8MDR3YGduWF9iT1UAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABZSB4aAAAAIHRSTlMA/5DqzggZbq4lTDl7E9sPWEEwvKCAAAAAAAAAAAAAAGHrSFgAAAJUSURBVHja7ZnZcusgDIbDvnhP2vd/1dP2xDHYghghz3Q66C4m4bMd6dfC7dasWbM/Z5oLVmWC6+z+jMByBE4B4BmAoACMGQAjsQagAOCCqAF+TF0L0CNj5krA+L0orwOY/6vmKoBal9VFAP5GL2sBwxarwyUAuwHsFQD3NmtVAmQIkPSAe6yYjhwwxgBJC1DTvBd9PykCgBqcNzYsBcbwg7DGu0GhAQbIVl0HFSoDBqCgGkbuvCly20KAhTZyB3cKIq8QwOAHgB9BEAGm74UpRS4EHOvUtXDWx6UZ40VhaPWdjtxe6a4/hF0pQMmsfAZOIBUy0I57bI8A0BGRHLxsEREmAfQDGC3qE/IW3H9fJ3bzzlNyV3Fq2gG3evvctKlerh0A4GDeweaDVVSX7dLCoBIMC5CbYrovx7Vua3cfJIDXRf14bqvffLEM8GrOw7oIrMCQgCXXjnUEgGz33xMAst2/JACcb1lxAH1+tIID+Dj3dl38ynw14POwnU/9yzhA4ERmLx67ZgcHeJVBJsg4qmeAGlXFAd+nTB4UMvVqyoGmTJtxd70NQ/4EwBkpjbsK4PqnSoje0QNcPNQW3FEC7tDIXPA7DaD7SIv1R23KVIt9NyS1C7qNVf5xbhBrPaI/mLwsGfZKPxUB5jFxvmG0NokqQM61s2s5P7VzmCX9cPznHQQdTu4NlgPWfzFOOUkfKAQEfnhgwF5cAogjCTIgDk8fEh20IGF3fvqQKKxHXEkqcPzcMdfzEVJ6nGesaj5kv+bFVzChDyoNGzn6182aNfu99g9aSRT2/Fl/UwAAAABJRU5ErkJggg==") no-repeat center / contain;
+  color: #7e4d5b;
+}
+
+.fav.on .fav-star {
+  color: #de0050;
+  transform: scale(1.06);
+}
+
+.hero-copy {
+  position: absolute;
+  left: 40rpx;
+  right: 40rpx;
+  bottom: 34rpx;
+}
+
+.hero-tag {
+  display: inline-flex;
+  font-size: 19rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 240, 245, 0.22);
+  color: #fff0f5;
+  border: 1rpx solid rgba(255, 240, 245, 0.36);
+}
+
+.hero-name {
+  font-size: 54rpx;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.8rpx;
+  margin-top: 12rpx;
+  line-height: 1.2;
+}
+
+.hero-place {
+  font-size: 22rpx;
+  color: rgba(255, 253, 249, 0.76);
+  margin-top: 6rpx;
+}
+
+.content {
+  padding-top: 32rpx;
+}
+
+.open-info {
+  display: flex;
+  align-items: center;
+  margin-top: 32rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid var(--tint, #fff2f6);
+}
+
+.oi-seal {
+  width: 62rpx;
+  height: 62rpx;
+  border-radius: 12rpx;
+  background: var(--tint, #fff2f6);
+  color: var(--ink-3, #8a5b69);
+  font-family: var(--font-serif);
+  font-size: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 18rpx;
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.oi-title {
+  font-size: 25rpx;
+  font-weight: 650;
+  margin-bottom: 2rpx;
+}
+
+.god-row,
+.service-row {
+  display: flex;
+  align-items: center;
+  padding: 26rpx 0;
+  border-bottom: 1rpx solid var(--tint, #fff2f6);
+}
+
+.god-row:last-child,
+.service-row:last-child {
+  border-bottom: none;
+}
+
+.god-thumb {
+  width: 88rpx;
+  height: 112rpx;
+  border-radius: 10rpx;
+  overflow: hidden;
+  background: transparent;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.god-img {
+  width: 100%;
+  height: 100%;
+}
+
+.god-name {
+  font-size: 28rpx;
+  font-weight: 650;
+}
+
+.god-sub {
+  font-size: 20rpx;
+  color: var(--ink-3, #8c6c75);
+  margin-top: 4rpx;
+}
+
+.s-seal {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 14rpx;
+  border: 1rpx solid var(--line-soft, #f2cad9);
+  color: var(--primary-text, #DE0050);
+  font-family: var(--font-serif);
+  font-size: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.s-title {
+  font-size: 27rpx;
+  font-weight: 650;
+}
+
+.s-sub {
+  font-size: 20rpx;
+  color: var(--ink-3, #8c6c75);
+  margin-top: 6rpx;
+}
+
+.chev {
+  width: 12rpx;
+  height: 12rpx;
+  border-right: 2rpx solid currentColor;
+  border-bottom: 2rpx solid currentColor;
+  transform: rotate(-45deg);
+  opacity: 0.55;
+  flex-shrink: 0;
+  margin-left: 14rpx;
+}
+
+.chev.dark {
+  border-color: var(--ink, #33121d);
+}
+
+.local-sub {
+  font-size: 24rpx;
+  color: var(--ink-2, #6b4a55);
+  margin-bottom: 14rpx;
+}
+
+.local-row {
+  display: flex;
+  padding: 14rpx 0;
+  border-top: 1rpx solid var(--tint, #fff2f6);
+}
+
+.local-k {
+  width: 130rpx;
+  font-size: 22rpx;
+  color: var(--ink-3, #8c6c75);
+  flex-shrink: 0;
+}
+
+.local-v {
+  flex: 1;
+  font-size: 23rpx;
+  line-height: 1.7;
+  color: var(--ink, #3d1a26);
+}
+
+.gentle-note {
+  margin-top: 22rpx;
+  padding: 24rpx 26rpx;
+  border-radius: 20rpx;
+  background: var(--tint, #fff2f6);
+  font-size: 22rpx;
+  line-height: 1.7;
+  color: var(--ink-3, #7a5561);
+}
+
+/* ---------- 高保真标题排印（衬线，对应设计稿临海体） ---------- */
+.hero-name {
+  font-family: var(--font-serif);
+  letter-spacing: 1.2rpx;
+  font-weight: 600;
+}
+
+/* 字体统一：大标题与大字用思源宋体 */
+.hero-name { font-family: var(--font-serif); font-weight: 600; }
+
+/* ---------- 寺观沿革 ---------- */
+.story-row {
+  display: flex;
+  padding: 20rpx 0;
+}
+
+.story-row + .story-row {
+  border-top: 1rpx solid var(--tint, #fff2f6);
+}
+
+.story-row:first-child {
+  padding-top: 8rpx;
+}
+
+.story-k {
+  width: 82rpx;
+  flex-shrink: 0;
+  font-size: 21rpx;
+  letter-spacing: 2rpx;
+  color: var(--primary-text, #DE0050);
+  line-height: 1.75;
+}
+
+.story-v {
+  flex: 1;
+  min-width: 0;
+  font-size: 24rpx;
+  line-height: 1.72;
+  color: var(--ink-2, #5a3a45);
+}
+
+/* ---------- 目前活动 ---------- */
+.activity-lead {
+  font-size: 21rpx;
+  line-height: 1.65;
+  color: var(--ink-3, #8c6c75);
+  margin: -2rpx 0 8rpx;
+}
+
+.ev-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 22rpx 0 18rpx;
+  border-top: 1rpx solid var(--tint, #fff2f6);
+}
+
+.ev-phase {
+  flex-shrink: 0;
+  width: 54rpx;
+  height: 32rpx;
+  border-radius: 6rpx;
+  font-size: 18rpx;
+  line-height: 32rpx;
+  text-align: center;
+  margin-right: 18rpx;
+  margin-top: 1rpx;
+  letter-spacing: 1rpx;
+}
+
+.ev-phase.now {
+  background: var(--tint-2, #fbe7ee);
+  color: var(--primary-text, #DE0050);
+}
+
+.ev-phase.next {
+  border: 1rpx solid var(--line-soft, #f2cad9);
+  color: var(--ink-3, #8c6c75);
+}
+
+.ev-when {
+  font-size: 19rpx;
+  letter-spacing: 0.8rpx;
+  color: var(--ink-3, #8c6c75);
+}
+
+.ev-title {
+  font-size: 26rpx;
+  font-weight: 650;
+  line-height: 1.45;
+  margin-top: 3rpx;
+  color: var(--ink, #33121d);
+}
+
+.ev-note {
+  font-size: 21rpx;
+  line-height: 1.62;
+  color: var(--ink-3, #8c6c75);
+  margin-top: 5rpx;
+}
+
+.ev-link {
+  display: flex;
+  align-items: center;
+  margin-top: 10rpx;
+  font-size: 20rpx;
+  letter-spacing: 0.6rpx;
+  color: var(--primary-text, #DE0050);
+}
+
+.ev-link .chev {
+  display: inline-block;
+  margin-left: 6rpx;
+}
+
+.ev-row-press {
+  background: var(--tint, #fff2f6);
+}
+
+
+/* ---------- 神明介绍居中卡片 ---------- */
+.god-sheet-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 950;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 70rpx;
+}
+
+.god-sheet-mask {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(23, 15, 12, 0.46);
+  animation: gsMaskIn 0.2s ease both;
+}
+
+@keyframes gsMaskIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.god-sheet {
+  position: relative;
+  width: 100%;
+  max-height: 76vh;
+  overflow-y: auto;
+  padding: 34rpx 32rpx 28rpx;
+  border-radius: 28rpx;
+  background: #fffdfb;
+  box-shadow: 0 18rpx 70rpx rgba(45, 25, 20, 0.2);
+  animation: gsCardIn 0.26s cubic-bezier(0.22, 0.85, 0.3, 1) both;
+}
+
+@keyframes gsCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(16rpx) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.gs-head {
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding-right: 54rpx;
+}
+
+.gs-art {
+  width: 132rpx;
+  height: 168rpx;
+  flex-shrink: 0;
+  margin-right: 24rpx;
+  border-radius: 18rpx;
+  overflow: hidden;
+  background: var(--tint, #f9ece9);
+}
+
+.gs-art-img {
+  width: 100%;
+  height: 100%;
+}
+
+.gs-head-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.gs-eyebrow {
+  font-size: 18rpx;
+  letter-spacing: 3rpx;
+  color: var(--ink-3, #8c6c75);
+}
+
+.gs-name {
+  margin-top: 6rpx;
+  font-size: 40rpx;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--ink, #33121d);
+}
+
+.gs-matters {
+  display: inline-block;
+  margin-top: 12rpx;
+  padding: 5rpx 12rpx;
+  border-radius: 999rpx;
+  background: var(--tint-2, #fbe7ee);
+  color: var(--primary-text, #8f2b1f);
+  font-size: 18rpx;
+  line-height: 1.5;
+}
+
+.gs-close {
+  position: absolute;
+  right: 0;
+  top: -4rpx;
+  width: 88rpx;
+  height: 88rpx;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9d8880;
+  font-size: 38rpx;
+  font-weight: 300;
+  border-radius: 50%;
+}
+
+.gs-close-press {
+  background: rgba(120, 88, 78, 0.08);
+  color: #6d564f;
+}
+
+.gs-rule {
+  height: 1rpx;
+  margin: 26rpx 0 24rpx;
+  background: var(--line-soft, #f0ddd5);
+}
+
+.gs-label {
+  font-size: 18rpx;
+  letter-spacing: 3rpx;
+  color: var(--ink-3, #8c6c75);
+}
+
+.gs-intro {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  line-height: 1.88;
+  color: var(--ink, #33121d);
+}
+
+.gs-more {
+  margin-top: 14rpx;
+  font-size: 25rpx;
+  line-height: 1.88;
+  color: var(--ink-2, #5f4640);
+}
+
+.gs-note {
+  margin-top: 26rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx solid var(--line-soft, #f0ddd5);
+  font-size: 18rpx;
+  color: var(--ink-3, #a08b83);
+}
+
+/* 跨文化区查看提示：不自动切换，交给用户决定 */
+.region-hint {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: 26rpx;
+  padding: 20rpx 22rpx;
+  border-radius: 20rpx;
+  background: rgba(255, 253, 249, 0.92);
+  border: 1rpx solid var(--line-soft, #f0ddd5);
+}
+
+.region-hint-text {
+  flex: 1;
+  font-size: 22rpx;
+  line-height: 1.66;
+  color: var(--ink-2, #5f4640);
+}
+
+.region-hint-btn {
+  flex-shrink: 0;
+  padding: 10rpx 26rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  color: var(--on-primary, #fffaf2);
+  background: var(--primary, #8e2436);
+  font-family: var(--font-serif);
+}
+
+.region-hint-press {
+  opacity: 0.86;
+}
+
+/* 扫码到访：引导收藏 */
+/* 详情页直达拜拜 */
+.pray-btn {
+  margin-top: 30rpx;
+}
+
+
+/* ---------- 扫码到访：收藏引导弹窗 ---------- */
+.scan-mask {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 60rpx;
+  background: rgba(30, 15, 20, 0.44);
+  animation: scanFade 0.2s ease-out;
+}
+
+.scan-card {
+  width: 100%;
+  padding: 44rpx 40rpx 32rpx;
+  border-radius: 32rpx;
+  background: #fffdfa;
+  box-shadow: 0 26rpx 64rpx rgba(40, 16, 24, 0.26);
+  text-align: center;
+  animation: scanRise 0.26s cubic-bezier(0.22, 0.8, 0.32, 1);
+}
+
+.scan-emblem {
+  width: 86rpx;
+  height: 86rpx;
+  margin: 0 auto 20rpx;
+  border-radius: 50%;
+  background: #fdeef4;
+  color: #de0050;
+  font-size: 44rpx;
+  line-height: 86rpx;
+  text-align: center;
+}
+
+.scan-title {
+  font-family: var(--font-serif, "Songti SC", serif);
+  font-size: 33rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  color: var(--ink, #33121d);
+}
+
+.scan-text {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  line-height: 1.78;
+  color: var(--ink-2, #5f4049);
+  text-align: left;
+}
+
+.scan-pos {
+  display: flex;
+  margin-top: 20rpx;
+  padding: 18rpx 18rpx;
+  border-radius: 16rpx;
+  background: var(--tint, #fff2f6);
+  text-align: left;
+}
+
+.scan-pos-bar {
+  flex: none;
+  width: 4rpx;
+  margin-right: 16rpx;
+  border-radius: 4rpx;
+  background: var(--primary, #DE0050);
+  opacity: 0.45;
+}
+
+.scan-pos-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 22rpx;
+  line-height: 1.72;
+  color: var(--ink-3, #8c6c75);
+}
+
+.scan-pos-pink {
+  color: #de0050;
+  font-weight: 600;
+}
+
+.scan-pos-strong {
+  color: var(--primary-text, #DE0050);
+  font-weight: 600;
+}
+
+.scan-btn {
+  margin-top: 30rpx;
+  height: 86rpx;
+  border-radius: 999rpx;
+  background: var(--primary, #DE0050);
+  color: var(--on-primary, #ffffff);
+  font-size: 27rpx;
+  letter-spacing: 4rpx;
+  line-height: 86rpx;
+  text-align: center;
+}
+
+.scan-btn-press {
+  opacity: 0.88;
+}
+
+/* 关掉弹窗后，收藏按钮脉冲三下，指一下位置 */
+.fav-hint {
+  animation: favPulse 1.4s ease-out 3;
+}
+
+@keyframes favPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(var(--primary-rgb, 222, 0, 80), 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 22rpx rgba(var(--primary-rgb, 222, 0, 80), 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(var(--primary-rgb, 222, 0, 80), 0);
+  }
+}
+
+@keyframes scanFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scanRise {
+  from {
+    opacity: 0;
+    transform: translateY(26rpx) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- 本寺文创 ---------- */
+.ts-lead {
+  margin: -6rpx 0 18rpx;
+  font-size: 22rpx;
+  color: var(--ink-mute, #a98a93);
+}
+
+.ts-strip {
+  display: flex;
+  gap: 16rpx;
+}
+
+.ts-item {
+  flex: 1;
+  min-width: 0;
+}
+
+.ts-photo {
+  position: relative;
+  width: 100%;
+  height: 190rpx;
+  border-radius: 18rpx;
+  overflow: hidden;
+  background: #f3ece4;
+}
+
+.ts-img {
+  width: 100%;
+  height: 100%;
+}
+
+.ts-own {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 4rpx 12rpx;
+  border-radius: 0 0 12rpx 0;
+  background: rgba(43, 22, 30, 0.72);
+  color: #fdf6ee;
+  font-size: 18rpx;
+}
+
+.ts-name {
+  margin-top: 10rpx;
+  font-size: 20rpx;
+  line-height: 1.4;
+  height: 2.8em;
+  color: var(--ink-2, #6b4b56);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ts-price {
+  margin-top: 4rpx;
+  font-size: 23rpx;
+  font-weight: 700;
+  color: var(--primary-text, #DE0050);
+}
+
+.ts-go {
+  display: flex;
+  align-items: center;
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1px solid var(--line-soft, #f2cad9);
+}
+
+.ts-go-mark {
+  flex: none;
+  width: 56rpx;
+  height: 56rpx;
+  margin-right: 16rpx;
+  border-radius: 14rpx;
+  background: var(--primary-soft, #fde8ef);
+  color: var(--primary-text, #DE0050);
+  font-size: 24rpx;
+  line-height: 56rpx;
+  text-align: center;
+}
+
+.ts-go-title {
+  font-size: 25rpx;
+  font-weight: 600;
+}
+
+.ts-go-sub {
+  margin-top: 2rpx;
+  font-size: 20rpx;
+  color: var(--ink-mute, #a98a93);
+}
+
+/* ---------- 未找到寺观 ---------- */
+.nf-card {
+  margin-top: 40rpx;
+  padding: 40rpx 32rpx 32rpx;
+}
+
+.nf-title {
+  font-family: var(--font-serif);
+  font-size: 34rpx;
+  font-weight: 600;
+  color: var(--ink, #391422);
+}
+
+.nf-sub {
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: var(--ink-3, #965e72);
+}
+
+.nf-btn {
+  margin-top: 32rpx;
+}

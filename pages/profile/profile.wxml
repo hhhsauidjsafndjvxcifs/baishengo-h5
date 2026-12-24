@@ -1,0 +1,132 @@
+<view class="page profile" style="{{theme.vars}}">
+  <view class="hero" style="background:{{theme.primary}}">
+    <view class="hero-halo"></view>
+    <view class="hero-body">
+      <view class="avatar-illu">
+        <image class="avatar-illu-img" src="/images/profile/avatar.webp" mode="aspectFill" />
+      </view>
+      <view class="grow">
+        <view class="p-name">{{name}}</view>
+        <view class="p-sub">{{region.name}} · {{levelName}}</view>
+      </view>
+      <view class="edit-btn" bindtap="rename">编辑</view>
+    </view>
+
+    <view class="stat-row">
+      <view class="stat">
+        <view class="stat-num">{{stats.bless}}</view>
+        <view class="stat-cap">祈福次数</view>
+      </view>
+      <view class="stat">
+        <view class="stat-num">{{stats.fortune}}</view>
+        <view class="stat-cap">福气值</view>
+      </view>
+      <view class="stat">
+        <view class="stat-num">{{stats.fav}}</view>
+        <view class="stat-cap">收藏寺观</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="pad body">
+    <view class="card">
+      <view class="row-between">
+        <view class="panel-label">我的文化区</view>
+        <view class="text-btn" bindtap="switchRegion">切换<view class="chev dark"></view></view>
+      </view>
+      <view class="rg-row">
+        <view class="rg-dot" style="background:{{region.primary}}"></view>
+        <view class="grow">
+          <view class="rg-name">{{region.name}}</view>
+        </view>
+      </view>
+      <view class="rg-hint">{{region.place}} · 主神 {{region.god}} · 代表供品 {{region.offering}}</view>
+    </view>
+
+    <view class="card">
+      <view class="row-between">
+        <view class="panel-label">信仰偏好</view>
+        <view class="text-btn" bindtap="editFaith">调整<view class="chev dark"></view></view>
+      </view>
+      <view class="faith-row">
+        <view class="faith-chip" wx:for="{{faithLabels}}" wx:key="*this">{{item}}</view>
+      </view>
+    </view>
+
+    <view class="card menu">
+      <view class="tap-card menu-row" hover-class="tap-press" hover-start-time="0" hover-stay-time="80" bindtap="openBgm">
+        <image class="menu-ico" src="/images/icons/bgm.png" mode="aspectFit" />
+        <view class="grow">
+          <view class="menu-title">背景音乐</view>
+          <view class="menu-sub">{{bgmOn ? bgmSub : '已关闭，点这里开启'}}</view>
+        </view>
+        <view catchtap="noop">
+          <switch checked="{{bgmOn}}" color="{{theme.primary}}" style="transform:scale(0.8)" bindchange="onBgmSwitch" />
+        </view>
+        <view class="chev dark"></view>
+      </view>
+      <view class="tap-card menu-row" hover-class="tap-press" hover-start-time="0" hover-stay-time="80" bindtap="goHistory">
+        <image class="menu-ico" src="/images/icons/record.png" mode="aspectFit" />
+        <view class="grow">
+          <view class="menu-title">祈福记录</view>
+        </view>
+        <view class="chev dark"></view>
+      </view>
+      <view class="tap-card menu-row" hover-class="tap-press" hover-start-time="0" hover-stay-time="80" bindtap="goFavorites">
+        <image class="menu-ico" src="/images/icons/fav.png" mode="aspectFit" />
+        <view class="grow">
+          <view class="menu-title">收藏寺观</view>
+        </view>
+        <view class="chev dark"></view>
+      </view>
+      <view class="tap-card menu-row" hover-class="tap-press" hover-start-time="0" hover-stay-time="80" bindtap="contact">
+        <image class="menu-ico" src="/images/icons/contact.png" mode="aspectFit" />
+        <view class="grow">
+          <view class="menu-title">联系与反馈</view>
+        </view>
+        <view class="chev dark"></view>
+      </view>
+      <view class="tap-card menu-row" hover-class="tap-press" hover-start-time="0" hover-stay-time="80" bindtap="about">
+        <image class="menu-ico" src="/images/icons/about.png" mode="aspectFit" />
+        <view class="grow">
+          <view class="menu-title">关于拜神GO</view>
+        </view>
+        <view class="chev dark"></view>
+      </view>
+    </view>
+
+    <view class="danger" bindtap="clearData">清除本地数据</view>
+    <view class="foot-note">本小程序全部内容均为模拟体验，仅作文化展示，不提供真实的宗教、票务或商品交易服务。</view>
+    <view class="tab-gap"></view>
+  </view>
+
+  <view class="sheet-mask" wx:if="{{showBgm}}" bindtap="closeBgm">
+    <view class="bgm-sheet" catchtap="noop">
+      <view class="sheet-head">
+        <view class="h3">选择背景音乐</view>
+        <view class="text-btn" bindtap="closeBgm">收起</view>
+      </view>
+      <view class="bgm-list">
+        <view class="tap-card bgm-item {{bgmMode === 'auto' ? 'on' : ''}}" hover-class="tap-press" hover-start-time="0" hover-stay-time="80" bindtap="useAuto">
+          <view class="bgm-radio"><view wx:if="{{bgmMode === 'auto'}}" class="bgm-dot"></view></view>
+          <view class="grow">
+            <view class="bgm-name">跟随我的信仰偏好</view>
+            <view class="bgm-sub">按「{{faithLabels[0]}}」自动选一首</view>
+          </view>
+        </view>
+        <view class="tap-card bgm-item {{bgmMode === item.key ? 'on' : ''}}" wx:for="{{bgmTracks}}" wx:key="key" data-key="{{item.key}}" hover-class="tap-press" hover-start-time="0" hover-stay-time="80" bindtap="chooseTrack">
+          <view class="bgm-radio"><view wx:if="{{bgmMode === item.key}}" class="bgm-dot"></view></view>
+          <view class="grow">
+            <view class="bgm-name">{{item.name}}</view>
+          </view>
+        </view>
+        <view class="tap-card bgm-item" hover-class="tap-press" hover-start-time="0" hover-stay-time="80" bindtap="turnOff">
+          <view class="bgm-radio"><view wx:if="{{!bgmOn}}" class="bgm-dot"></view></view>
+          <view class="grow">
+            <view class="bgm-name">关闭音乐</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

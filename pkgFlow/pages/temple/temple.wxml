@@ -1,0 +1,186 @@
+<view class="page temple-detail" style="{{theme.vars}}">
+  <view class="hero" wx:if="{{!notFound}}">
+    <image class="hero-img" src="{{temple.img}}" mode="aspectFill" />
+    <view class="hero-shade"></view>
+    <view class="fav {{saved ? 'on' : ''}} {{favHint ? 'fav-hint' : ''}}" catchtap="toggleFav" hover-class="fav-press" hover-start-time="0" hover-stay-time="80" aria-label="{{saved ? '取消收藏' : '收藏这处寺观'}}">
+      <view class="fav-star"></view>
+    </view>
+    <view class="hero-copy">
+      <view class="hero-tag">{{temple.type}}</view>
+      <view class="hero-name">{{temple.name}}</view>
+      <view class="hero-place">{{temple.place}} · {{templeRegionName}}文化区</view>
+    </view>
+  </view>
+
+  <view class="pad" wx:if="{{notFound}}">
+    <view class="card nf-card">
+      <view class="nf-title">没有找到这处寺观</view>
+      <view class="nf-sub">二维码里缺少或写错了寺观名。可以让寺观把完整名称写进码里，例如「北京雍和宫」。</view>
+      <view class="btn btn-primary nf-btn" hover-class="btn-hover" bindtap="backToList">去寺观列表</view>
+    </view>
+  </view>
+
+  <view class="pad" wx:if="{{foreignRegion}}">
+    <view class="region-hint">
+      <view class="region-hint-text">
+        这处寺观属「{{foreignRegion}}」文化区，当前仍在「{{theme.name}}」。要不要切换过去？
+      </view>
+      <view
+        class="region-hint-btn"
+        hover-class="region-hint-press"
+        hover-start-time="0"
+        hover-stay-time="80"
+        bindtap="switchRegion"
+      >切换</view>
+    </view>
+  </view>
+
+  <view class="pad content">
+    <view class="card">
+      <view class="panel-label">寺观沿革</view>
+      <view class="story-row">
+        <view class="story-k">来历</view>
+        <view class="story-v">{{profile.origin}}</view>
+      </view>
+      <view class="story-row">
+        <view class="story-k">地位</view>
+        <view class="story-v">{{profile.standing}}</view>
+      </view>
+      <view class="story-row">
+        <view class="story-k">现状</view>
+        <view class="story-v">{{profile.present}}</view>
+      </view>
+    </view>
+
+    <view class="card activity-card">
+      <view class="panel-label">目前活动</view>
+      <view class="activity-lead">常规活动与节庆安排，具体以寺观现场公告为准。</view>
+      <view
+        class="ev-row"
+        wx:for="{{profile.events}}"
+        wx:key="title"
+        data-index="{{index}}"
+        hover-class="ev-row-press"
+        hover-start-time="0"
+        hover-stay-time="80"
+        bindtap="goEvent"
+      >
+        <view class="ev-phase {{item.phase === '当下' ? 'now' : 'next'}}">{{item.phase}}</view>
+        <view class="grow">
+          <view class="ev-when">{{item.when}}</view>
+          <view class="ev-title">{{item.title}}</view>
+          <view class="ev-note">{{item.note}}</view>
+          <view class="ev-link">查看详情 · 预约<view class="chev dark"></view></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="panel-label">殿内神明</view>
+      <view
+        class="tap-card god-row"
+        wx:for="{{gods}}"
+        wx:key="name"
+        data-index="{{index}}"
+        hover-class="tap-press" hover-start-time="0" hover-stay-time="80"
+        bindtap="openGod"
+      >
+        <view class="god-thumb">
+          <image class="god-img" src="{{item.img}}" mode="aspectFit" />
+        </view>
+        <view class="grow">
+          <view class="god-name">{{item.name}}</view>
+          <view class="god-sub">{{item.matters}}</view>
+        </view>
+        <view class="chev dark"></view>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{shop}}">
+      <view class="panel-label">本寺文创</view>
+      <view class="ts-lead">{{shop.subtitle}}</view>
+      <view class="ts-strip">
+        <view
+          class="ts-item"
+          wx:for="{{shopPreview}}"
+          wx:key="id"
+          hover-class="tap-press" hover-start-time="0" hover-stay-time="80"
+          bindtap="goShop"
+        >
+          <view class="ts-photo">
+            <image class="ts-img" src="{{item.img}}" mode="aspectFill" />
+            <view class="ts-own" wx:if="{{item.own}}">本寺限定</view>
+          </view>
+          <view class="ts-name">{{item.name}}</view>
+          <view class="ts-price">¥{{item.price}}</view>
+        </view>
+      </view>
+      <view class="tap-card ts-go" hover-class="tap-press" hover-start-time="0" hover-stay-time="80" bindtap="goShop">
+        <view class="ts-go-mark">铺</view>
+        <view class="grow">
+          <view class="ts-go-title">{{shop.temple}} · 文创小店</view>
+          <view class="ts-go-sub">共 {{shop.count}} 件 · 进店看看</view>
+        </view>
+        <view class="chev dark"></view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="panel-label">参访与预约</view>
+      <view class="tap-card service-row" hover-class="tap-press" hover-start-time="0" hover-stay-time="80" bindtap="bookTicket">
+        <view class="s-seal">票</view>
+        <view class="grow">
+          <view class="s-title">门票与时段预约</view>
+          <view class="s-sub">日期 · 时段 · 成人 / 学生 / 长者票</view>
+        </view>
+        <view class="chev dark"></view>
+      </view>
+    </view>
+
+    <view
+      class="btn btn-primary pray-btn"
+      hover-class="press"
+      hover-start-time="0"
+      hover-stay-time="80"
+      bindtap="goPray"
+    >在此寺观拜一拜</view>
+
+  </view>
+  <view class="tab-gap"></view>
+
+  <view class="god-sheet-wrap" wx:if="{{godOpen}}" catchtouchmove="noop">
+    <view class="god-sheet-mask" catchtap="closeGod"></view>
+    <view class="god-sheet" catchtap="noop">
+      <view class="gs-close" catchtap="closeGod" hover-class="gs-close-press" hover-start-time="0" hover-stay-time="60" aria-label="关闭">×</view>
+      <view class="gs-head">
+        <view class="gs-art">
+          <image class="gs-art-img" src="{{godSheet.img}}" mode="aspectFit" />
+        </view>
+        <view class="gs-head-copy">
+          <view class="gs-eyebrow">殿内神明</view>
+          <view class="gs-name">{{godSheet.name}}</view>
+          <view class="gs-matters">{{godSheet.matters}}</view>
+        </view>
+      </view>
+      <view class="gs-rule"></view>
+      <view class="gs-label">神明介绍</view>
+      <view class="gs-intro">{{godSheet.intro}}</view>
+      <view class="gs-more" wx:if="{{godSheet.more}}">{{godSheet.more}}</view>
+      <view class="gs-note">内容为传统文化科普</view>
+    </view>
+  </view>
+
+  <!-- 扫码到访：收藏引导弹窗 -->
+  <view class="scan-mask" wx:if="{{scanHint}}" catchtap="closeScanHint">
+    <view class="scan-card" catchtap="noop">
+      <view class="scan-emblem">☆</view>
+      <view class="scan-title">先收藏这处寺观</view>
+      <view class="scan-text">收藏后，线上祈福时能在「我的 · 收藏寺观」里直接选到{{temple.name}}，不必每次重新找。</view>
+      <view class="scan-pos">
+        <view class="scan-pos-bar"></view>
+        <view class="scan-pos-text">收藏按钮在本页<text class="scan-pos-strong">左上角的星标</text>，点一下变成<text class="scan-pos-pink">实心粉色</text>就是收藏好了。</view>
+      </view>
+      <view class="scan-btn" hover-class="scan-btn-press" hover-start-time="0" hover-stay-time="80" catchtap="closeScanHint">知道了</view>
+    </view>
+  </view>
+</view>

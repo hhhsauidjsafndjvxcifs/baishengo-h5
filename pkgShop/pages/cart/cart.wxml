@@ -1,0 +1,93 @@
+<view class="page pad cart-page" style="{{theme.vars}}">
+  <view class="head">
+    <view class="h1">购物车</view>
+    <view class="head-sub" wx:if="{{count}}">{{count}} 件 · 来自各寺观的文创</view>
+    <view class="head-sub" wx:else>还没挑好物</view>
+  </view>
+
+  <view class="cart-list" wx:if="{{count}}">
+    <view class="cart-row" wx:for="{{items}}" wx:key="key">
+      <view class="cart-thumb">
+        <image class="cart-img" src="{{item.img}}" mode="aspectFill" />
+      </view>
+      <view class="grow">
+        <view class="cart-name">{{item.name}}</view>
+        <view class="cart-from" wx:if="{{item.temple}}">{{item.temple}} 文创</view>
+        <view class="cart-from" wx:else>文创好物</view>
+        <view class="cart-ops">
+          <view class="qty-step" data-key="{{item.key}}" data-step="-1" bindtap="step">-</view>
+          <text class="qty-num">{{item.qty}}</text>
+          <view class="qty-step" data-key="{{item.key}}" data-step="1" bindtap="step">+</view>
+          <text class="cart-del" data-key="{{item.key}}" bindtap="remove">移除</text>
+        </view>
+      </view>
+      <view class="cart-line">¥{{item.line}}</view>
+    </view>
+
+    <view class="cart-clear" bindtap="clear">清空购物车</view>
+  </view>
+
+  <view class="cart-empty" wx:else>
+    <view class="ce-mark">购</view>
+    <view class="ce-title">购物车是空的</view>
+    <view class="ce-sub">进一座寺观，看看它自己的那份文创</view>
+    <view class="btn btn-primary ce-btn" hover-class="btn-hover" bindtap="goShop">去逛寺观文创</view>
+  </view>
+
+  <!-- 底部结算条 -->
+  <view class="pay-bar" wx:if="{{count}}">
+    <view class="grow">
+      <view class="pay-total">¥{{total}}</view>
+      <view class="pay-tip">共 {{count}} 件 · 可得福气 +{{gain}}</view>
+    </view>
+    <view class="btn btn-primary pay-go" hover-class="btn-hover" bindtap="toPay">去结算</view>
+  </view>
+
+  <!-- 收货信息 -->
+  <view class="sheet-mask" wx:if="{{paying}}" bindtap="closePay">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-head">
+        <view class="h3">填写收货信息</view>
+        <view class="text-btn" bindtap="closePay">收起</view>
+      </view>
+
+      <view class="addr-form">
+        <view class="field">
+          <text class="field-label">收件人</text>
+          <input class="field-input" placeholder="请输入收件人姓名" value="{{addr.name}}" data-field="name" bindinput="onAddrInput" maxlength="20" />
+        </view>
+        <view class="field">
+          <text class="field-label">手机号</text>
+          <input class="field-input" type="number" placeholder="11 位手机号" value="{{addr.phone}}" data-field="phone" bindinput="onAddrInput" maxlength="11" />
+        </view>
+        <view class="field">
+          <text class="field-label">所在地区</text>
+          <picker mode="region" bindchange="pickCity" value="{{addr.city}}">
+            <view class="field-input picker {{addr.city ? '' : 'ph'}}">{{addr.city || '选择省 / 市 / 区'}}</view>
+          </picker>
+        </view>
+        <view class="field">
+          <text class="field-label">详细地址</text>
+          <input class="field-input" placeholder="街道、门牌号等" value="{{addr.detail}}" data-field="detail" bindinput="onAddrInput" maxlength="60" />
+        </view>
+      </view>
+
+      <view class="order-brief">
+        <view class="ob-row" wx:for="{{items}}" wx:key="key">
+          <text class="ob-name">{{item.name}} ×{{item.qty}}</text>
+          <text class="ob-line">¥{{item.line}}</text>
+        </view>
+        <view class="ob-total">
+          <text>合计</text>
+          <text class="ob-sum">¥{{total}}</text>
+        </view>
+        <view class="ob-fortune">可得福气 +{{gain}}</view>
+      </view>
+
+      <view class="sheet-actions">
+        <view class="btn btn-ghost" bindtap="closePay">再想想</view>
+        <view class="btn btn-primary {{addrReady ? '' : 'btn-disabled'}}" hover-class="btn-hover" bindtap="submit">提交订单</view>
+      </view>
+    </view>
+  </view>
+</view>

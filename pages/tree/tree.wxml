@@ -1,0 +1,261 @@
+<view class="tree-page" style="{{theme.vars}};--status-top:{{statusTop}}px;--hud-right:{{hudRight}}px;">
+  <!-- 四阶段全屏插画场景：幼苗 / 小树 / 繁茂 / 结愿 -->
+  <view class="scene {{anim}}">
+    <image class="scene-art" src="{{stageArt}}" mode="widthFix" />
+    <image class="cloud-art" src="/images/tree/stages/clouds.webp" mode="widthFix" />
+    <view class="scene-wash"></view>
+
+    <!-- 漂浮的福气泡泡 -->
+    <view
+      class="bubble {{item.fly ? 'fly' : ''}}"
+      wx:for="{{bubbles}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="tapBubble"
+      style="left:{{item.left}}%;top:{{item.top}}%;--fx:{{item.fx}}rpx;--fy:{{item.fy}}rpx;animation-delay:{{item.delay}}ms"
+    >
+      <text class="bubble-num">{{item.value}}</text>
+      <text class="bubble-cap">福气</text>
+    </view>
+
+    <!-- 天幕祈愿：两行同轨横向滑动，卡片错落悬浮 -->
+    <view class="wish-stack">
+      <scroll-view
+        class="wish-scroll"
+        scroll-x
+        enhanced
+        show-scrollbar="{{false}}"
+      >
+        <view class="wish-track" style="width:{{wishTrackWidth}}rpx">
+          <view
+            class="wish-line"
+            wx:for="{{wishRows}}"
+            wx:for-item="row"
+            wx:key="key"
+            style="margin-top:{{row.mt}}rpx;padding-left:{{row.pad}}rpx"
+          >
+            <view
+              class="wish-card"
+              wx:for="{{row.cards}}"
+              wx:for-item="card"
+              wx:key="key"
+              style="margin-top:{{card.lift}}rpx;transform:rotate({{card.rot}}deg)"
+            >
+              <view class="wc-in" style="animation-delay:{{card.delay}}ms">
+                <view class="wc-text"><text class="wc-mark">“</text>{{card.text}}</view>
+                <view class="wc-from">— {{card.from}}</view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 顶部：等级 / 福气 -->
+  <view class="hud-top">
+    <view class="glass-chip level-chip" hover-class="chip-hover" bindtap="openLevels">
+      <text class="chip-lv">Lv.{{growth.level}}</text>
+      <text class="chip-name">{{growth.name}}</text>
+      <text class="chip-more">全部等级 ›</text>
+    </view>
+    <view class="glass-chip fortune">
+      <text class="fp-n">{{fortune}}</text>
+      <text class="fp-c">福气</text>
+    </view>
+  </view>
+
+  <!-- 底部：距下一级、下一级权益、入口 -->
+  <view class="hud-bottom">
+    <view class="grow-panel">
+      <view class="gp-head">
+        <view class="gp-left">
+          <view class="gp-cap" wx:if="{{next.level}}"><text class="gp-stage">{{stageName}}</text>下一级 · Lv.{{next.level}} {{next.name}}</view>
+          <view class="gp-cap" wx:else><text class="gp-stage">{{stageName}}</text>满愿福树 · 已圆满</view>
+          <view class="gp-remain" wx:if="{{next.level}}">还差 <text class="gp-num">{{remain}}</text> 福气</view>
+        </view>
+        <view class="gp-side">
+          <view class="gp-pct">{{progress}}%</view>
+          <view class="gp-bubble">福气泡 {{bubbleLeft}}/{{bubbleTotal}}<text wx:if="{{bags.length}}"> · 福袋 {{bags.length}}</text></view>
+        </view>
+      </view>
+
+      <view class="gl-track">
+        <view class="gl-fill" style="width:{{progress}}%;background:{{theme.primary}}"></view>
+      </view>
+
+      <view class="perk-row" wx:if="{{nextPerk}}">
+        <view class="perk-chip">
+          <text class="pk-k">供品</text>
+          <text class="pk-v">{{nextPerk.offering}}</text>
+        </view>
+        <view class="perk-chip">
+          <text class="pk-k">优惠券</text>
+          <text class="pk-v">{{nextPerk.coupon}}</text>
+        </view>
+      </view>
+
+      <view class="btn-row">
+        <view class="btn-main" hover-class="btn-hover" bindtap="openTasks">获取福气</view>
+        <view class="btn-sub" hover-class="btn-sub-hover" bindtap="openRecords">福气记录</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 等级总览 -->
+  <view class="modal-mask" wx:if="{{levelsOpen}}" bindtap="closeLevels" catchtouchmove="noop"></view>
+  <view class="modal levels-modal {{levelsOpen ? 'up' : ''}}">
+    <view class="modal-grip" bindtap="closeLevels"></view>
+    <view class="modal-head">
+      <view class="modal-titles">
+        <view class="modal-title">福树等级</view>
+      </view>
+      <view class="modal-close" bindtap="closeLevels">✕</view>
+    </view>
+    <scroll-view scroll-y class="levels-list" scroll-into-view="{{scrollTo}}">
+      <view
+        class="lvl-row {{item.current ? 'now' : ''}} {{item.reached ? 'got' : ''}}"
+        wx:for="{{levels}}"
+        wx:key="level"
+        id="lv-{{item.level}}"
+      >
+        <view class="lvl-side">
+          <view class="lvl-badge">Lv.{{item.level}}</view>
+          <view class="lvl-pts">{{item.points}}</view>
+        </view>
+        <view class="lvl-main">
+          <view class="lvl-name">{{item.name}}<text class="lvl-now-tag" wx:if="{{item.current}}">当前</text></view>
+          <view class="lvl-perk">{{item.perk}}</view>
+          <view class="lvl-gifts">
+            <text class="lvl-gift">供品 · {{item.offering}}</text>
+            <text class="lvl-gift">券 · {{item.coupon}}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+    <view class="modal-safe"></view>
+  </view>
+
+  <!-- 获取福气 -->
+  <view class="modal-mask" wx:if="{{taskOpen}}" bindtap="closeTasks" catchtouchmove="noop"></view>
+  <view class="modal task-modal {{taskOpen ? 'up' : ''}}">
+    <view class="modal-grip" bindtap="closeTasks"></view>
+    <view class="modal-head">
+      <view class="modal-titles">
+        <view class="modal-title">获取福气</view>
+      </view>
+      <view class="modal-close" bindtap="closeTasks">✕</view>
+    </view>
+    <scroll-view scroll-y class="task-list">
+      <view
+        class="tap-card task {{item.state === 'claimed' ? 'is-done' : ''}}"
+        wx:for="{{tasks}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        hover-class="tap-press" hover-start-time="0" hover-stay-time="80"
+        bindtap="doTask"
+      >
+        <view class="task-dot {{item.state === 'claimed' ? 'on' : ''}}"></view>
+        <view class="task-main">
+          <view class="task-title">{{item.title}}</view>
+          <view class="task-sub">{{item.sub}}</view>
+        </view>
+        <view class="task-right">
+          <view class="task-reward">+{{item.reward}} 福气</view>
+          <view class="task-btn {{item.state === 'claimed' ? 'done' : ''}}">{{item.stateText}}</view>
+        </view>
+      </view>
+    </scroll-view>
+    <view class="modal-safe"></view>
+  </view>
+
+  <!-- 福气记录 -->
+  <view class="modal-mask" wx:if="{{recOpen}}" bindtap="closeRecords" catchtouchmove="noop"></view>
+  <view class="modal rec-modal {{recOpen ? 'up' : ''}}">
+    <view class="modal-grip" bindtap="closeRecords"></view>
+    <view class="modal-head">
+      <view class="modal-titles">
+        <view class="modal-title">福气记录</view>
+      </view>
+      <view class="modal-close" bindtap="closeRecords">✕</view>
+    </view>
+    <scroll-view scroll-y class="rec-list">
+      <block wx:for="{{recordGroups}}" wx:key="day">
+        <view class="rec-day">{{item.dayText}}</view>
+        <view class="rec-item" wx:for="{{item.items}}" wx:for-item="r" wx:key="id">
+          <view class="rec-left">
+            <view class="rec-reason">{{r.reason}}</view>
+            <view class="rec-time">{{r.time}}</view>
+          </view>
+          <view class="rec-amt">+{{r.amount}}</view>
+        </view>
+      </block>
+      <view class="rec-empty" wx:if="{{!recordGroups.length}}">还没有福气记录，去收一颗福气吧。</view>
+    </scroll-view>
+    <view class="modal-safe"></view>
+  </view>
+
+  <view class="fly-num" wx:if="{{flyText}}">{{flyText}}</view>
+
+  <!-- 升级层 -->
+  <view class="lv-mask" wx:if="{{levelUp}}" catchtouchmove="noop">
+    <view class="lv-glow"></view>
+    <view class="lv-head">
+      <view class="lv-title">福树<text class="lv-mark">升级</text>啦</view>
+      <view class="lv-brush"><view class="lv-brush-b"></view></view>
+    </view>
+    <view class="lv-stage">
+      <view class="lv-ring"></view>
+      <view class="lv-ring r2"></view>
+      <view class="lv-frame">
+        <image class="lv-tree" src="{{levelUp.art}}" mode="widthFix" />
+        <view class="lv-frame-fade"></view>
+      </view>
+      <view class="lv-petals">
+        <view
+          class="pt p{{index % 3}}"
+          wx:for="{{levelUp.petals}}"
+          wx:key="*this"
+          style="left:{{item}}%;animation-delay:{{index * 0.42}}s"
+        ></view>
+      </view>
+    </view>
+    <view class="lv-unlock {{levelUp.showUnlock ? 'on' : ''}}">
+      <view class="lu-burst"></view>
+      <view class="lu-head">
+        <view class="lu-kicker">新权益解锁</view>
+        <view class="lu-perk">{{levelUp.perk}}</view>
+      </view>
+      <view class="lu-cards">
+        <view class="uc-card uc-offer">
+          <view class="uc-head">
+            <text class="uc-name">供品</text>
+            <text class="uc-tag">已解锁</text>
+          </view>
+          <view class="uc-main">
+            <text class="uc-v">{{levelUp.offering}}</text>
+            <text class="uc-seal">供</text>
+          </view>
+          <view class="uc-shine"></view>
+        </view>
+        <view class="uc-card uc-coupon">
+          <view class="uc-head">
+            <text class="uc-name">优惠券</text>
+            <text class="uc-tag">已解锁</text>
+          </view>
+          <view class="uc-main">
+            <text class="uc-v">{{levelUp.coupon}}</text>
+            <text class="uc-seal">券</text>
+          </view>
+          <view class="uc-shine"></view>
+        </view>
+      </view>
+    </view>
+    <view class="lv-btn {{levelUp.showClaim ? 'on' : ''}}" bindtap="claimLevelUp">
+      <text>领取升级奖励</text>
+      <text class="lv-btn-num">+{{levelUp.reward}}</text>
+      <text>福气</text>
+    </view>
+    <view class="lv-close" bindtap="closeLevelUp">✕</view>
+  </view>
+</view>

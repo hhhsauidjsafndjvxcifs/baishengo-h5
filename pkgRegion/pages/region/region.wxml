@@ -1,0 +1,48 @@
+<view class="region-page" style="{{theme.vars}}; background: {{theme.primary}}; padding-top: {{top}}px;">
+
+  <view class="rnav" style="height: {{navHeight}}px;">
+    <view class="back" wx:if="{{canBack}}" bindtap="back">
+      <image class="back-ico" src="/images/icons/back-thin-light.png" mode="aspectFit" />
+    </view>
+    <view class="rnav-title">选择文化区</view>
+  </view>
+
+  <view class="intro">
+    <view class="r-h1">一方水土，一方福气</view>
+  </view>
+
+  <view class="preview">
+    <view class="preview-god">
+      <image class="preview-img" src="{{pending.godImg}}" mode="aspectFill" />
+    </view>
+    <view class="grow">
+      <view class="p-name">{{pending.name}}</view>
+    </view>
+    <view class="p-seal" style="color: {{theme.accentText}}; border-color: {{theme.accentText}};">福</view>
+  </view>
+
+  <scroll-view scroll-y class="rlist">
+    <view class="rgrid">
+      <view
+        class="tap-card ropt {{index === pendingIndex ? 'selected' : ''}}"
+        hover-class="ropt-press"
+        hover-start-time="0"
+        hover-stay-time="120"
+        wx:for="{{regions}}"
+        wx:key="name"
+        data-index="{{index}}"
+        bindtap="choose"
+        style="{{index === pendingIndex ? 'border-color:' + item.accentText + ';' : ''}}"
+      >
+        <view class="swatch" style="background: {{item.primary}}; border-color: {{item.accentText}}; color: {{item.onPrimary}};">
+          <view class="swatch-num" wx:if="{{index !== pendingIndex}}">{{index + 1}}</view>
+          <view wx:if="{{index === pendingIndex}}" class="swatch-check">✓</view>
+          <view class="swatch-dot" style="background: {{item.accentText}};"></view>
+        </view>
+        <view class="ropt-copy">
+          <view class="ropt-name">{{item.name}}</view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

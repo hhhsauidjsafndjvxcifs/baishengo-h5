@@ -1,0 +1,188 @@
+<view class="page community-page" style="{{theme.vars}}">
+  <view class="community-head">
+    <view class="cm-search-btn" bindtap="toggleSearch">
+      <view class="cm-search-ico">
+        <view class="cm-search-ring"></view>
+        <view class="cm-search-line"></view>
+      </view>
+      <text>{{searchOpen ? '取消' : '搜索'}}</text>
+    </view>
+    <view class="cm-region">{{theme.name}}文化区</view>
+  </view>
+
+  <view class="cm-searchbar" wx:if="{{searchOpen}}">
+    <input
+      class="cm-search-input"
+      value="{{searchQuery}}"
+      focus="{{searchOpen}}"
+      bindinput="onSearchInput"
+      bindconfirm="onSearchConfirm"
+      confirm-type="search"
+      placeholder="搜帖子、作者或文化区"
+      placeholder-class="cm-search-ph"
+    />
+    <view class="cm-search-clear" wx:if="{{searchQuery}}" bindtap="clearSearch">清空</view>
+  </view>
+
+  <view class="tap-card cm-compose" hover-class="tap-press" hover-start-time="0" hover-stay-time="80" bindtap="openCompose">
+    <view class="grow cm-placeholder">说点什么，或发一张今天的照片…</view>
+    <view class="cm-publish"><view class="cm-pub-ico"></view>发布</view>
+  </view>
+
+  <view class="cm-tabs">
+    <view
+      class="cm-tab {{postFilter === item ? 'on' : ''}}"
+      wx:for="{{['全部','图文','视频']}}"
+      wx:key="*this"
+      data-type="{{item}}"
+      bindtap="filterPost"
+    >{{item}}</view>
+  </view>
+
+  <view class="cm-post" wx:for="{{posts}}" wx:key="id">
+    <view class="cm-user">
+      <view class="cm-avatar">
+        <image class="cm-avatar-img" src="{{item.avatar}}" mode="aspectFill" lazy-load="true" />
+      </view>
+      <view class="grow">
+        <view class="cm-name">{{item.author}}</view>
+        <view class="cm-meta">{{item.timeText}}</view>
+      </view>
+      <view class="cm-tag">{{item.regionName}}</view>
+    </view>
+
+    <view class="cm-text" wx:if="{{item.text}}">{{item.text}}</view>
+
+    <view class="tap-card cm-imgs" wx:if="{{item.images.length}}" hover-class="tap-press" hover-start-time="0" hover-stay-time="80" data-post="{{index}}" bindtap="openPostImages">
+      <image
+        class="cm-img {{item.images.length === 1 ? 'single' : ''}}"
+        wx:for="{{item.images}}"
+        wx:for-item="pic"
+        wx:key="*this"
+        src="{{pic}}"
+        mode="aspectFill"
+        lazy-load="true"
+      />
+    </view>
+
+    <view class="cm-video-box" wx:if="{{item.video}}">
+      <video
+        class="cm-video"
+        src="{{item.video}}"
+        poster="{{item.poster}}"
+        object-fit="cover"
+        controls
+        show-center-play-btn
+      ></video>
+      <view class="cm-video-tag">视频</view>
+    </view>
+
+    <view class="cm-ops">
+      <view class="cm-like {{item.liked ? 'on' : ''}}" data-id="{{item.id}}" bindtap="toggleLike" hover-class="cm-op-press" hover-start-time="0" hover-stay-time="80">
+        <view class="cm-ico ico-like"></view>
+        <text>{{item.likes}}</text>
+      </view>
+      <view class="cm-dislike {{item.disliked ? 'on' : ''}}" data-id="{{item.id}}" bindtap="toggleDislike" hover-class="cm-op-press" hover-start-time="0" hover-stay-time="80">
+        <view class="cm-ico ico-dislike"></view>
+        <text>不喜欢 {{item.dislikes}}</text>
+      </view>
+      <view class="cm-comment" data-id="{{item.id}}" bindtap="openComments" hover-class="cm-op-press" hover-start-time="0" hover-stay-time="80">
+        <view class="cm-ico ico-comment"></view>
+        <text>评论 {{item.commentCount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="cm-empty" wx:if="{{!posts.length}}">
+    <text wx:if="{{searchQuery}}">没找到「{{searchQuery}}」相关帖子</text>
+    <text wx:else>还没有{{postFilter === '全部' ? '' : postFilter}}帖子，来发第一条吧。</text>
+  </view>
+
+  <view class="tab-gap"></view>
+
+  <view class="sheet-mask" wx:if="{{showCompose}}" bindtap="closeCompose">
+    <view class="cm-sheet" catchtap="noop">
+      <view class="cm-sheet-head">
+        <view class="cm-title">发布到拜神社区</view>
+        <view class="text-btn" bindtap="closeCompose">收起</view>
+      </view>
+
+      <view class="cm-tagline">
+        <view class="cm-tag">{{regionName}}文化区</view>
+      </view>
+
+      <textarea
+        class="cm-input"
+        placeholder="今天去了哪座庙？许了什么愿？"
+        placeholder-class="cm-ph"
+        value="{{draft.text}}"
+        bindinput="onPostInput"
+        maxlength="200"
+        auto-height
+      />
+
+      <view class="cm-pickers">
+        <view class="tap-card cm-pick" hover-class="tap-press" hover-start-time="0" hover-stay-time="80" bindtap="pickImage"><text class="cm-pick-ico">图</text>图文</view>
+        <view class="tap-card cm-pick" hover-class="tap-press" hover-start-time="0" hover-stay-time="80" bindtap="pickVideo"><text class="cm-pick-ico">视</text>视频</view>
+        <view class="tap-card cm-pick" hover-class="tap-press" hover-start-time="0" hover-stay-time="80" bindtap="takePhoto"><text class="cm-pick-ico">拍</text>拍照</view>
+      </view>
+
+      <view class="cm-previews" wx:if="{{draft.images.length}}">
+        <view class="cm-thumb" wx:for="{{draft.images}}" wx:key="*this">
+          <image class="cm-thumb-img" src="{{item}}" mode="aspectFill" data-index="{{index}}" bindtap="previewImage" />
+          <view class="cm-del" data-index="{{index}}" catchtap="removeImage">×</view>
+        </view>
+      </view>
+
+      <view class="cm-video-preview" wx:if="{{draft.video}}">
+        <video class="cm-video" src="{{draft.video}}" poster="{{draft.poster}}" object-fit="cover" controls show-center-play-btn></video>
+        <view class="cm-video-del" bindtap="removeVideo">移除视频</view>
+      </view>
+
+      <view class="cm-actions">
+        <view class="btn btn-ghost" bindtap="closeCompose">取消</view>
+        <view class="btn btn-primary {{canPost ? '' : 'btn-disabled'}}" bindtap="publishPost">发布</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 评论面板 -->
+  <view class="sheet-mask" wx:if="{{showComments}}" bindtap="closeComments">
+    <view class="cm-comments" catchtap="noop">
+      <view class="cm-comments-head">
+        <view>
+          <view class="cm-comments-title">评论 · {{commentPost.author}}</view>
+          <view class="cm-comments-sub" wx:if="{{commentPost.text}}">{{commentPost.text}}</view>
+        </view>
+        <view class="text-btn" bindtap="closeComments">收起</view>
+      </view>
+
+      <view class="cm-comment-list">
+        <view class="cm-comment-row" wx:for="{{commentList}}" wx:key="id">
+          <image class="cm-comment-avatar" src="{{item.avatar}}" mode="aspectFill" lazy-load="true" />
+          <view class="grow">
+            <view class="cm-comment-meta">
+              <text class="cm-comment-name">{{item.author}}</text>
+              <text class="cm-comment-time">{{item.timeText}}</text>
+            </view>
+            <view class="cm-comment-body">{{item.text}}</view>
+          </view>
+        </view>
+        <view class="cm-comment-empty" wx:if="{{!commentList.length}}">还没有评论，来坐第一排。</view>
+      </view>
+
+      <view class="cm-comment-input-row">
+        <input
+          class="cm-comment-input"
+          value="{{commentText}}"
+          bindinput="onCommentInput"
+          bindconfirm="sendComment"
+          confirm-type="send"
+          placeholder="说一句…"
+          placeholder-class="cm-search-ph"
+        />
+      </view>
+      <view class="cm-comment-send {{commentText ? '' : 'off'}}" bindtap="sendComment">发送评论</view>
+    </view>
+  </view>
+</view>

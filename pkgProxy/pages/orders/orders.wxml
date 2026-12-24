@@ -1,0 +1,42 @@
+<view class="page pad orders" style="{{theme.vars}}">
+  <view class="head">
+    <view class="h1">代祈福进度</view>
+    <view class="head-sub" wx:if="{{count}}">
+      共 {{count}} 单 · 进行中 {{activeCount}} 单 · 已完成 {{doneCount}} 单
+    </view>
+  </view>
+
+  <view class="list" wx:if="{{count}}">
+    <view
+      class="tap-card od-card"
+      wx:for="{{list}}"
+      wx:key="no"
+      data-no="{{item.no}}"
+      hover-class="tap-press"
+      hover-start-time="0"
+      hover-stay-time="80"
+      bindtap="openOrder"
+    >
+      <view class="od-top">
+        <view class="od-name">{{item.temple}} · {{item.god}}</view>
+        <view class="od-badge {{item.statusKey}}">{{item.statusLabel}}</view>
+      </view>
+      <view class="od-bar">
+        <view class="od-bar-in {{item.statusKey}}" style="width: {{item.progress}}%"></view>
+      </view>
+      <view class="od-state">{{item.statusText}}</view>
+      <view class="od-foot">
+        <text class="od-time">{{item.timeText}}</text>
+        <text class="od-no">单号 {{item.no}}</text>
+      </view>
+      <view class="chev dark"></view>
+    </view>
+  </view>
+
+  <view class="empty-box" wx:else>
+    <view class="es-seal">代</view>
+    <view class="es-title">还没有代祈福订单</view>
+    <view class="es-sub">在寺观介绍页点「了解代祈福」，由在地法师、道长或师傅代你在殿前上香、诵念，现场影像会回传给你。</view>
+    <view class="btn btn-primary es-btn" hover-class="btn-hover" bindtap="goHome">回首页看看</view>
+  </view>
+</view>

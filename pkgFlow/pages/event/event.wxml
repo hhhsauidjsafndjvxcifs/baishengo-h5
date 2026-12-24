@@ -1,0 +1,116 @@
+<view class="page event-page" style="{{theme.vars}}">
+  <block wx:if="{{ready}}">
+    <view class="ev-hero">
+      <view class="ev-hero-phase {{ev.phase === '当下' ? 'now' : 'next'}}">{{ev.phase}}</view>
+      <view class="ev-hero-title">{{ev.title}}</view>
+      <view class="ev-hero-sub">{{ev.when}} · {{ev.temple}}</view>
+    </view>
+
+    <view class="pad body">
+      <view class="card">
+        <view class="panel-label">活动介绍</view>
+        <view class="para">{{ev.desc}}</view>
+        <view class="meta-list">
+          <view class="meta-row">
+            <text class="meta-k">地点</text>
+            <text class="meta-v">{{ev.place}}</text>
+          </view>
+          <view class="meta-row">
+            <text class="meta-k">时长</text>
+            <text class="meta-v">{{ev.duration}}</text>
+          </view>
+          <view class="meta-row">
+            <text class="meta-k">费用</text>
+            <text class="meta-v">{{ev.fee}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="card">
+        <view class="panel-label">参与流程</view>
+        <view class="step" wx:for="{{ev.steps}}" wx:key="*this">
+          <view class="step-no">{{index + 1}}</view>
+          <view class="step-txt">{{item}}</view>
+        </view>
+      </view>
+
+      <view class="card">
+        <view class="panel-label">参与须知</view>
+        <view class="tip" wx:for="{{ev.tips}}" wx:key="*this">
+          <view class="tip-dot"></view>
+          <view class="tip-txt">{{item}}</view>
+        </view>
+      </view>
+
+      <view class="card book" wx:if="{{!booked}}">
+        <view class="panel-label">预约参与</view>
+
+        <view class="field-label">选择日期</view>
+        <view class="chip-wrap">
+          <view
+            class="chip {{dateIdx === index ? 'on' : ''}}"
+            wx:for="{{dates}}"
+            wx:key="key"
+            data-index="{{index}}"
+            bindtap="pickDate"
+          >
+            <view class="chip-b">{{item.label}}</view>
+            <view class="chip-s">{{item.sub}}</view>
+          </view>
+        </view>
+
+        <view class="field-label">选择时段</view>
+        <view class="chip-wrap">
+          <view
+            class="chip sm {{slotIdx === index ? 'on' : ''}}"
+            wx:for="{{slots}}"
+            wx:key="*this"
+            data-index="{{index}}"
+            bindtap="pickSlot"
+          >{{item}}</view>
+        </view>
+
+        <view class="field-label">同行人数</view>
+        <view class="chip-wrap">
+          <view
+            class="chip sm {{people === item ? 'on' : ''}}"
+            wx:for="{{peopleOptions}}"
+            wx:key="*this"
+            data-value="{{item}}"
+            bindtap="pickPeople"
+          >{{item}} 人</view>
+        </view>
+
+        <view class="field-label">预约人</view>
+        <input
+          class="field-input"
+          value="{{name}}"
+          placeholder="填写姓名，到场报此姓名"
+          placeholder-class="field-ph"
+          maxlength="12"
+          bindinput="onName"
+        />
+
+        <view class="book-btn" bindtap="submit" hover-class="book-btn-press">提交预约</view>
+        <view class="book-note">{{ev.notice}}</view>
+      </view>
+
+      <view class="card done" wx:if="{{booked}}">
+        <view class="done-top">
+          <view class="done-badge">已预约</view>
+          <view class="done-no">预约号 {{booked.no}}</view>
+        </view>
+        <view class="done-title">{{ev.title}}</view>
+        <view class="done-meta">{{ev.temple}} · {{booked.dateText}} · {{booked.slot}}</view>
+        <view class="done-meta">{{booked.people}} 人 · 预约人 {{booked.name}}</view>
+        <view class="done-tip">到场后到客堂报预约号即可，迟到 15 分钟名额自动释放。</view>
+        <view class="done-actions">
+          <view class="done-btn ghost" bindtap="cancel" hover-class="done-btn-press">取消预约</view>
+          <view class="done-btn" bindtap="callTemple" hover-class="done-btn-press">联系寺观</view>
+        </view>
+      </view>
+
+      <view class="tab-gap"></view>
+    </view>
+  </block>
+</view>

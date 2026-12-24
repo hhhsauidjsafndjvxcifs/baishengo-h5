@@ -1,0 +1,173 @@
+// 福树等级权益表：等级 / 权益 / 解锁供品 / 优惠券
+// points 与 utils/util.js 的 growthLevels 保持一致
+const LEVELS = [
+  {
+    level: 1,
+    name: "初心种子",
+    points: 0,
+    perk: "每日 3 枚福气泡、签到 +10 福气",
+    offering: "清香、清水",
+    coupon: "暂无",
+  },
+  {
+    level: 2,
+    name: "破土萌芽",
+    points: 80,
+    perk: "福气气泡每日 +1 枚",
+    offering: "时令水果",
+    coupon: "文创满 30 减 3",
+  },
+  {
+    level: 3,
+    name: "双叶迎风",
+    points: 220,
+    perk: "每日首次拜拜多加 5 福气",
+    offering: "糕点、米糕",
+    coupon: "文创满 50 减 5",
+  },
+  {
+    level: 4,
+    name: "嫩枝初展",
+    points: 420,
+    perk: "文创订单免配送费",
+    offering: "清茶、素饼",
+    coupon: "代祈福立减 5",
+  },
+  {
+    level: 5,
+    name: "绿意成荫",
+    points: 700,
+    perk: "福树进入开花期，花冠多一层云朵",
+    offering: "鲜花供",
+    coupon: "文创满 60 减 8",
+  },
+  {
+    level: 6,
+    name: "枝叶舒展",
+    points: 1080,
+    perk: "每日首次完成祈福额外 +5 福气",
+    offering: "果盘",
+    coupon: "文创包邮券 1 张",
+  },
+  {
+    level: 7,
+    name: "清风常伴",
+    points: 1580,
+    perk: "每日拜拜额外 +5 福气",
+    offering: "香烛",
+    coupon: "文创满 80 减 12",
+  },
+  {
+    level: 8,
+    name: "繁枝映愿",
+    points: 2230,
+    perk: "福气泡每日 +2 枚",
+    offering: "素斋",
+    coupon: "代祈福立减 8",
+  },
+  {
+    level: 9,
+    name: "福荫初成",
+    points: 3080,
+    perk: "首次分享祈福笔记额外 +5 福气",
+    offering: "花供",
+    coupon: "文创满 100 减 15",
+  },
+  {
+    level: 10,
+    name: "青翠满庭",
+    points: 4180,
+    perk: "解锁「福荫满庭」庭院背景",
+    offering: "长明灯供",
+    coupon: "文创包邮券 2 张",
+  },
+  {
+    level: 11,
+    name: "岁岁长青",
+    points: 5580,
+    perk: "福树开出第一层花冠",
+    offering: "金纸莲花",
+    coupon: "文创满 120 减 20",
+  },
+  {
+    level: 12,
+    name: "花信初至",
+    points: 7350,
+    perk: "专属券「文创满 99 减 15」",
+    offering: "五果盘",
+    coupon: "代祈福立减 10",
+  },
+  {
+    level: 13,
+    name: "花开见喜",
+    points: 9580,
+    perk: "每日签到福气翻倍",
+    offering: "花篮",
+    coupon: "文创满 150 减 25",
+  },
+  {
+    level: 14,
+    name: "芳华满枝",
+    points: 12380,
+    perk: "帮亲友祈福额外 +10 福气",
+    offering: "灯供",
+    coupon: "文创包邮券 3 张",
+  },
+  {
+    level: 15,
+    name: "福花盈树",
+    points: 15880,
+    perk: "福袋可换上自定义挂饰",
+    offering: "金箔供",
+    coupon: "文创满 180 减 30",
+  },
+  {
+    level: 16,
+    name: "金枝结愿",
+    points: 20230,
+    perk: "心愿优先回向，24 小时内完成",
+    offering: "供灯组",
+    coupon: "代祈福立减 15",
+  },
+  {
+    level: 17,
+    name: "心愿成林",
+    points: 25630,
+    perk: "福气泡每日 +3 枚",
+    offering: "香塔",
+    coupon: "文创满 200 减 35",
+  },
+  {
+    level: 18,
+    name: "福荫相连",
+    points: 32330,
+    perk: "邀请好友照料，双方各得 10 福气",
+    offering: "全供陈列",
+    coupon: "文创包邮券 5 张",
+  },
+  {
+    level: 19,
+    name: "长乐未央",
+    points: 40630,
+    perk: "福树专属金色光环",
+    offering: "大供",
+    coupon: "文创满 250 减 50",
+  },
+  {
+    level: 20,
+    name: "满愿福树",
+    points: 50930,
+    perk: "「满愿」称号，代祈福优先受理",
+    offering: "满愿大供",
+    coupon: "代祈福免费 1 次",
+  },
+];
+
+function indexOfLevel(level) {
+  for (let i = 0; i < LEVELS.length; i++) {
+    if (LEVELS[i].level === level) return i;
+  }
+  return 0;
+}
+
+module.exports = { LEVELS: LEVELS, indexOfLevel: indexOfLevel };

@@ -1,0 +1,395 @@
+.cal-page {
+  padding-top: 26rpx;
+  padding-bottom: 20rpx;
+}
+
+.head-p {
+  margin-top: 12rpx;
+}
+
+.day-card {
+  margin-top: 30rpx;
+  border-radius: 30rpx;
+  padding: 34rpx 32rpx 26rpx;
+  color: var(--on-primary, #fffaf2);
+  position: relative;
+  overflow: hidden;
+}
+
+.day-card::after {
+  content: "";
+  position: absolute;
+  right: -100rpx;
+  top: -100rpx;
+  width: 320rpx;
+  height: 320rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--on-primary-rgb, 255, 250, 242), 0.2), rgba(var(--on-primary-rgb, 255, 250, 242), 0));
+}
+
+.dc-top {
+  font-size: 23rpx;
+  letter-spacing: 2rpx;
+  color: rgba(var(--on-primary-rgb, 255, 250, 242), 0.82);
+  position: relative;
+  z-index: 2;
+}
+
+.sun {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  border: 1rpx solid rgba(var(--on-primary-rgb, 255, 250, 242), 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sun-core {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: rgba(var(--on-primary-rgb, 255, 250, 242), 0.8);
+}
+
+.day-number {
+  font-size: 116rpx;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 0.8rpx;
+  margin-top: 10rpx;
+  position: relative;
+  z-index: 2;
+}
+
+.date-detail {
+  display: flex;
+  align-items: center;
+  font-size: 23rpx;
+  color: rgba(var(--on-primary-rgb, 255, 250, 242), 0.8);
+  margin-top: 2rpx;
+}
+
+.dot-div {
+  margin: 0 12rpx;
+  opacity: 0.5;
+}
+
+.yi-badge {
+  display: inline-flex;
+  width: 46rpx;
+  height: 46rpx;
+  border-radius: 10rpx;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  font-weight: 700;
+  background: var(--tint, #FDEEF4);
+  color: var(--ink, #33121d);
+}
+
+.yi-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-top: 12rpx;
+  color: var(--on-primary, #fffaf2);
+}
+
+.yi-p {
+  font-size: 21rpx;
+  line-height: 1.7;
+  color: rgba(var(--on-primary-rgb, 255, 250, 242), 0.7);
+  margin-top: 8rpx;
+}
+
+.ji-row {
+  display: flex;
+  align-items: center;
+  margin-top: 24rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid rgba(var(--on-primary-rgb, 255, 250, 242), 0.22);
+  position: relative;
+  z-index: 2;
+}
+
+.ji-badge {
+  font-size: 20rpx;
+  padding: 2rpx 10rpx;
+  border-radius: 6rpx;
+  background: rgba(0, 0, 0, 0.22);
+  color: rgba(255, 250, 242, 0.92);
+  margin-right: 12rpx;
+}
+
+.ji-text {
+  font-size: 22rpx;
+  color: rgba(var(--on-primary-rgb, 255, 250, 242), 0.8);
+  flex: 1;
+}
+
+.weather {
+  font-size: 20rpx;
+  color: rgba(var(--on-primary-rgb, 255, 250, 242), 0.62);
+}
+
+.dc-foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18rpx;
+  font-size: 19rpx;
+  color: rgba(var(--on-primary-rgb, 255, 250, 242), 0.55);
+  position: relative;
+  z-index: 2;
+}
+
+/* 周条与月历 */
+.week-card {
+  margin-top: 24rpx;
+}
+
+.text-btn {
+  font-size: 23rpx;
+  color: var(--primary-text, #DE0050);
+  font-weight: 600;
+}
+
+.week-strip {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24rpx;
+}
+
+.week-day {
+  width: 82rpx;
+  height: 116rpx;
+  border-radius: 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink, #33121d);
+}
+
+.wd-label {
+  font-size: 19rpx;
+  color: var(--ink-3, #8c6c75);
+}
+
+.week-day.selected .wd-label {
+  color: rgba(var(--on-primary-rgb, 255, 250, 242), 0.75);
+}
+
+.wd-num {
+  font-size: 28rpx;
+  font-weight: 700;
+  margin-top: 4rpx;
+}
+
+.wd-tag {
+  font-size: 17rpx;
+  color: var(--ink-mute, #a98a93);
+  margin-top: 2rpx;
+}
+
+.week-day.selected .wd-tag {
+  color: rgba(var(--on-primary-rgb, 255, 250, 242), 0.7);
+}
+
+.month-head {
+  margin-top: 26rpx;
+}
+
+.mnav {
+  width: 54rpx;
+  height: 54rpx;
+  border-radius: 50%;
+  border: 1rpx solid var(--line-soft, var(--line-soft, #f6dfe7));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mnav .chev {
+  transform: rotate(-135deg);
+  border-color: var(--ink-2, #6b4a55);
+}
+
+.mnav.next .chev {
+  transform: rotate(45deg);
+}
+
+.month-label {
+  font-size: 26rpx;
+  font-weight: 650;
+}
+
+.month-week {
+  display: flex;
+  margin-top: 20rpx;
+}
+
+.month-week text {
+  flex: 1;
+  text-align: center;
+  font-size: 19rpx;
+  color: var(--ink-3, #8c6c75);
+}
+
+.month-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 8rpx;
+}
+
+.cell {
+  width: 14.28%;
+  height: 76rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  border-radius: 14rpx;
+  box-sizing: border-box;
+}
+
+.cell.blank {
+  visibility: hidden;
+}
+
+.cell.selected {
+  font-weight: 700;
+}
+
+/* 入口卡片 */
+.event-card,
+.culture-card {
+  display: block;
+  padding: 28rpx;
+  border-radius: 26rpx;
+  background: #ffffff;
+  border: 1rpx solid var(--line-soft, var(--line-soft, #f6dfe7));
+  margin-top: 22rpx;
+}
+
+.event-seal {
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 14rpx;
+  background: var(--primary, #DE0050);
+  color: var(--on-primary, #fffaf2);
+  font-family: var(--font-serif);
+  font-size: 38rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 22rpx;
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.small-seal {
+  width: 54rpx;
+  height: 54rpx;
+  border-radius: 10rpx;
+  border: 1rpx solid var(--line-soft, #e3c6cf);
+  color: var(--ink-3, #8a5b69);
+  font-family: var(--font-serif);
+  font-size: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.card-kicker {
+  font-size: 19rpx;
+  letter-spacing: 2rpx;
+  color: var(--ink-3, #8c6c75);
+}
+
+.event-title {
+  font-size: 28rpx;
+  font-weight: 650;
+  margin-top: 4rpx;
+  color: var(--ink, #33121d);
+}
+
+.event-p {
+  font-size: 21rpx;
+  color: var(--ink-3, #8c6c75);
+  margin-top: 2rpx;
+  line-height: 1.6;
+}
+
+.chev {
+  width: 12rpx;
+  height: 12rpx;
+  border-right: 2rpx solid currentColor;
+  border-top: 2rpx solid currentColor;
+  transform: rotate(45deg);
+  opacity: 0.6;
+  flex-shrink: 0;
+  margin-left: 12rpx;
+}
+
+.chev.dark {
+  border-color: var(--ink, #33121d);
+}
+
+/* ---------- 民俗小记卡 ---------- */
+.cc-head {
+  display: flex;
+  align-items: center;
+}
+
+.cc-more {
+  font-size: 19rpx;
+  color: var(--primary-text, #DE0050);
+  flex-shrink: 0;
+}
+
+.cc-list {
+  margin-top: 18rpx;
+  padding-top: 14rpx;
+  border-top: 1rpx dashed #e6d9cc;
+}
+
+.cc-item {
+  display: flex;
+  align-items: baseline;
+  padding: 6rpx 0;
+}
+
+.cc-month {
+  width: 128rpx;
+  font-size: 18rpx;
+  color: var(--ink-mute, #a98a93);
+  flex-shrink: 0;
+}
+
+.cc-name {
+  flex: 1;
+  font-size: 21rpx;
+  color: var(--ink, #3a1a24);
+}
+
+.cc-phrase {
+  margin-top: 10rpx;
+  font-size: 19rpx;
+  color: var(--ink-3, #8a5b69);
+  line-height: 1.6;
+}
+
+/* ---------- 高保真标题排印（衬线，对应设计稿临海体） ---------- */
+.month-head {
+  font-family: var(--font-serif);
+  letter-spacing: 1.2rpx;
+  font-weight: 600;
+}
+
+/* 字体统一：大标题与大字用思源宋体 */
+.day-number { font-family: var(--font-serif); font-weight: 600; }
+.yi-title { font-family: var(--font-serif); font-weight: 600; }

@@ -1,0 +1,48 @@
+<view class="page pad faith-page" style="{{theme.vars}}">
+  <view class="progress">
+    <view class="p-step done">
+      <view class="p-dot">✓</view>
+      <view class="p-text">{{regionName}}文化区</view>
+    </view>
+    <view class="p-line"></view>
+    <view class="p-step active">
+      <view class="p-dot">2</view>
+      <view class="p-text">文化偏好</view>
+    </view>
+  </view>
+
+  <view class="head">
+    <view class="h1">让心愿，<br />找到熟悉的归处</view>
+  </view>
+
+  <view class="row-between instruction">
+    <view class="muted small">可多选 · 至少选择一种</view>
+    <view class="ins-actions">
+      <view class="text-btn" bindtap="toggleAll">{{allSelected ? '取消全选' : '我都想了解'}}</view>
+      <view class="text-btn done {{selected.length ? '' : 'off'}}" bindtap="finish">完成</view>
+    </view>
+  </view>
+
+  <view class="options">
+    <view
+      class="tap-card option {{item.checked ? 'selected' : ''}}"
+      wx:for="{{options}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      hover-class="tap-press" hover-start-time="0" hover-stay-time="80"
+      bindtap="toggle"
+    >
+      <view class="opt-art">
+        <image class="opt-img" src="{{item.img}}" mode="aspectFit" />
+      </view>
+      <view class="grow opt-copy">
+        <view class="row-between">
+          <view class="opt-name">{{item.name}}</view>
+          <view class="check {{item.checked ? 'on' : ''}}">{{item.checked ? '✓' : ''}}</view>
+        </view>
+        <view class="opt-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+</view>

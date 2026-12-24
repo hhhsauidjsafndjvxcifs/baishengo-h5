@@ -1,0 +1,101 @@
+{
+  "pages": [
+    "pages/splash/splash",
+    "pages/home/home",
+    "pages/community/community",
+    "pages/tree/tree",
+    "pages/temples/temples",
+    "pages/profile/profile",
+    "pages/favorites/favorites",
+    "pages/service/service"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FDEEF4",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "拜神GO",
+    "backgroundColor": "#FDEEF4",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#8c6c75",
+    "selectedColor": "#DE0050",
+    "backgroundColor": "#FDEEF4",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/temples/temples",
+        "text": "寺观",
+        "iconPath": "images/tab/temples.png",
+        "selectedIconPath": "images/tab/temples-on.png"
+      },
+      {
+        "pagePath": "pages/tree/tree",
+        "text": "福树",
+        "iconPath": "images/tab/tree.png",
+        "selectedIconPath": "images/tab/tree-on.png"
+      },
+      {
+        "pagePath": "pages/home/home",
+        "text": "拜拜",
+        "iconPath": "images/tab/home.png",
+        "selectedIconPath": "images/tab/home-on.png"
+      },
+      {
+        "pagePath": "pages/community/community",
+        "text": "社区",
+        "iconPath": "images/tab/community.png",
+        "selectedIconPath": "images/tab/community-on.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tab/me.png",
+        "selectedIconPath": "images/tab/me-on.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "subPackages": [
+    {
+      "root": "pkgFlow",
+      "pages": [
+        "pages/flow/flow",
+        "pages/temple/temple",
+        "pages/event/event"
+      ]
+    },
+    {
+      "root": "pkgProxy",
+      "pages": [
+        "pages/orders/orders",
+        "pages/proxy/proxy"
+      ]
+    },
+    {
+      "root": "pkgRegion",
+      "pages": [
+        "pages/region/region",
+        "pages/faith/faith",
+        "pages/calendar/calendar",
+        "pages/culture/culture",
+        "pages/history/history"
+      ]
+    },
+    {
+      "root": "pkgShop",
+      "pages": [
+        "pages/shop/shop",
+        "pages/cart/cart"
+      ]
+    },
+    {
+      "root": "pkgPhoto",
+      "pages": [
+        "pages/blank/blank"
+      ]
+    }
+  ]
+}

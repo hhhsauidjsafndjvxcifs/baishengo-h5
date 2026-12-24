@@ -1,0 +1,276 @@
+/* 拜神GO · 购物车 */
+.cart-page {
+  padding-bottom: 200rpx;
+}
+
+.head-sub {
+  margin-top: -6rpx;
+  font-size: 24rpx;
+  opacity: 0.72;
+}
+
+.cart-list {
+  margin-top: 12rpx;
+}
+
+.cart-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 18rpx;
+  padding: 20rpx;
+  border-radius: 24rpx;
+  background: #fffaf4;
+}
+
+.cart-thumb {
+  flex: none;
+  width: 140rpx;
+  height: 140rpx;
+  margin-right: 20rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  background: #f3ece4;
+}
+
+.cart-img {
+  width: 100%;
+  height: 100%;
+}
+
+.cart-name {
+  font-size: 27rpx;
+  font-weight: 550;
+  line-height: 1.45;
+}
+
+.cart-from {
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  opacity: 0.55;
+}
+
+.cart-ops {
+  display: flex;
+  align-items: center;
+  margin-top: 14rpx;
+}
+
+.qty-step {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: rgba(43, 22, 30, 0.06);
+  font-size: 28rpx;
+  line-height: 48rpx;
+  text-align: center;
+}
+
+.qty-num {
+  min-width: 56rpx;
+  font-size: 26rpx;
+  text-align: center;
+}
+
+.cart-del {
+  margin-left: 24rpx;
+  font-size: 21rpx;
+  opacity: 0.5;
+  text-decoration: underline;
+}
+
+.cart-line {
+  flex: none;
+  margin-left: 16rpx;
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.cart-clear {
+  margin-top: 8rpx;
+  text-align: center;
+  font-size: 22rpx;
+  opacity: 0.5;
+  text-decoration: underline;
+}
+
+/* 空态 */
+.cart-empty {
+  padding-top: 120rpx;
+  text-align: center;
+}
+
+.ce-mark {
+  width: 108rpx;
+  height: 108rpx;
+  margin: 0 auto 22rpx;
+  border-radius: 50%;
+  border: 2rpx dashed rgba(43, 22, 30, 0.2);
+  font-size: 34rpx;
+  line-height: 108rpx;
+  opacity: 0.5;
+}
+
+.ce-title {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.ce-sub {
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  opacity: 0.6;
+}
+
+.ce-btn {
+  margin: 40rpx auto 0;
+  width: 380rpx;
+}
+
+/* 结算条 */
+.pay-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  padding: 20rpx 32rpx calc(20rpx + env(safe-area-inset-bottom));
+  background: var(--page-bg, #FDEEF4);
+  border-top: 1rpx solid var(--line-soft, #F4C7D9);
+  box-shadow: 0 -8rpx 24rpx rgba(43, 22, 30, 0.06);
+  z-index: 20;
+}
+
+.pay-total {
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.pay-tip {
+  margin-top: 2rpx;
+  font-size: 21rpx;
+  opacity: 0.6;
+}
+
+.pay-go {
+  flex: none;
+  width: 240rpx;
+}
+
+/* 收货弹层 */
+.sheet-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(30, 16, 22, 0.45);
+  z-index: 40;
+}
+
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 88vh;
+  padding: 30rpx 32rpx calc(30rpx + env(safe-area-inset-bottom));
+  border-radius: 32rpx 32rpx 0 0;
+  background: #fffaf4;
+  overflow-y: auto;
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.text-btn {
+  font-size: 23rpx;
+  opacity: 0.6;
+}
+
+.addr-form {
+  margin-top: 18rpx;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1px solid rgba(43, 22, 30, 0.08);
+}
+
+.field-label {
+  flex: none;
+  width: 150rpx;
+  font-size: 25rpx;
+  opacity: 0.7;
+}
+
+.field-input {
+  flex: 1;
+  font-size: 26rpx;
+}
+
+.field-input.ph {
+  opacity: 0.45;
+}
+
+.picker {
+  padding: 2rpx 0;
+}
+
+.order-brief {
+  margin-top: 22rpx;
+  padding: 20rpx;
+  border-radius: 18rpx;
+  background: rgba(43, 22, 30, 0.04);
+}
+
+.ob-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6rpx 0;
+  font-size: 23rpx;
+  opacity: 0.8;
+}
+
+.ob-name {
+  flex: 1;
+  margin-right: 20rpx;
+}
+
+.ob-total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10rpx;
+  padding-top: 12rpx;
+  border-top: 1px solid rgba(43, 22, 30, 0.1);
+  font-size: 26rpx;
+}
+
+.ob-sum {
+  font-weight: 700;
+}
+
+.ob-fortune {
+  margin-top: 8rpx;
+  font-size: 21rpx;
+  opacity: 0.6;
+}
+
+.sheet-actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 26rpx;
+}
+
+.sheet-actions .btn {
+  flex: 1;
+}
+
+.btn-disabled {
+  opacity: 0.45;
+}

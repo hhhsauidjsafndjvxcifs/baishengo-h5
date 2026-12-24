@@ -1,0 +1,7 @@
+<view class="splash" style="background:{{theme.splashBg}}">
+  <view class="splash-body">
+    <image class="splash-hands" src="/images/brand/hands.webp" mode="widthFix" />
+    <image class="splash-logo" src="/images/brand/logo.webp" mode="widthFix" />
+  </view>
+  <view class="splash-foot">随手许个愿，心安即是福</view>
+</view>

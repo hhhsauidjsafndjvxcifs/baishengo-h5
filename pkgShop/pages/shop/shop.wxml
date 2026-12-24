@@ -1,0 +1,119 @@
+<view class="page shop" style="{{theme.vars}}">
+  <view class="pad head">
+    <view class="h1" wx:if="{{shop}}">{{shop.title}}</view>
+    <view class="h1" wx:else>寺观文创</view>
+    <view class="head-sub" wx:if="{{shop}}">{{shop.subtitle}}</view>
+    <view class="head-sub" wx:else>每座寺观有自己的一份心意，挑一座进去看看</view>
+
+    <view class="tap-card wish-bar" hover-class="tap-press" hover-start-time="0" hover-stay-time="80" bindtap="openCart">
+      <view class="wish-icon bag">
+        <image class="bag-img" src="/images/icons/cart.png" mode="aspectFit" />
+        <text class="bag-num" wx:if="{{cartCount}}">{{cartCount}}</text>
+      </view>
+      <view class="grow">
+        <view class="wish-title">购物车</view>
+        <view class="wish-sub" wx:if="{{cartCount}}">{{cartCount}} 件 · ¥{{cartTotal}}</view>
+        <view class="wish-sub" wx:else>还没有挑好物</view>
+      </view>
+      <view class="chev dark"></view>
+    </view>
+  </view>
+
+  <!-- 没指定寺观：先挑一座 -->
+  <view class="pad" wx:if="{{!shop}}">
+    <view class="shop-list">
+      <view
+        class="tap-card shop-row"
+        wx:for="{{shops}}"
+        wx:key="name"
+        hover-class="tap-press" hover-start-time="0" hover-stay-time="80"
+        data-name="{{item.name}}"
+        bindtap="pickShop"
+      >
+        <image class="sr-cover" src="{{item.cover}}" mode="aspectFill" lazy-load="true" />
+        <view class="grow">
+          <view class="sr-name">{{item.name}}</view>
+          <view class="sr-sub">{{item.place}} · {{item.type}}</view>
+        </view>
+        <view class="sr-go">{{item.count}} 件<view class="chev dark"></view></view>
+      </view>
+    </view>
+    <view class="tab-gap"></view>
+  </view>
+
+  <!-- 指定寺观：本店货架 -->
+  <view class="pad" wx:if="{{shop}}">
+    <scroll-view scroll-x class="chips cat-chips">
+      <view
+        class="chip {{active === item ? 'selected' : ''}}"
+        wx:for="{{cats}}"
+        wx:key="*this"
+        data-cat="{{item}}"
+        bindtap="filterCat"
+        style="{{active === item ? 'background:' + theme.primary + ';color:' + theme.onPrimary + ';border-color:' + theme.primary : ''}}"
+      >{{item}}</view>
+    </scroll-view>
+
+    <view class="goods-grid">
+      <view class="tap-card goods" wx:for="{{list}}" wx:key="id" hover-class="tap-press" hover-start-time="0" hover-stay-time="80" data-id="{{item.id}}" bindtap="openDetail">
+        <view class="g-photo">
+          <image class="g-img" src="{{item.img}}" mode="aspectFill" lazy-load="true" />
+          <view class="g-own" wx:if="{{item.own}}">本寺限定</view>
+        </view>
+        <view class="g-name">{{item.name}}</view>
+        <view class="g-sub">{{item.sub}}</view>
+        <view class="g-foot">
+          <text class="g-price">¥{{item.price}}</text>
+          <text class="g-cat">{{item.cat}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="shop-foot">以上为本寺文创，线下取货可到客堂询问</view>
+    <view class="tab-gap"></view>
+  </view>
+
+  <!-- 购物车悬浮条 -->
+  <view class="tap-card cart-bar" wx:if="{{cartCount > 0}}" hover-class="tap-press" hover-start-time="0" hover-stay-time="80" bindtap="openCart">
+    <view class="cart-bag">
+      <view class="cart-bag-body"></view>
+      <text class="cart-bag-num">{{cartCount}}</text>
+    </view>
+    <view class="grow">
+      <view class="cart-total">¥{{cartTotal}}</view>
+      <view class="cart-tip">{{cartCount}} 件 · 去结算</view>
+    </view>
+    <view class="cart-go">结算</view>
+  </view>
+
+  <!-- 客服 -->
+  <view class="kf-btn" wx:if="{{shop}}" hover-class="kf-press" bindtap="openService">
+    <view class="kf-ico">客</view>
+    <view class="kf-text">客服</view>
+  </view>
+
+  <!-- 商品详情 -->
+  <view class="sheet-mask" wx:if="{{detail}}" bindtap="closeDetail">
+    <view class="detail" catchtap="noop">
+      <view class="d-photo">
+        <image class="d-img" src="{{detail.img}}" mode="aspectFill" />
+      </view>
+
+      <view class="d-name">{{detail.name}}</view>
+      <view class="d-sub">{{detail.sub}}</view>
+      <view class="d-price">¥{{detail.price}}<text class="d-cat">{{detail.cat}}</text></view>
+      <view class="d-desc">{{detail.desc}}</view>
+
+      <view class="d-qty">
+        <text class="qty-label">数量</text>
+        <view class="qty-step" data-step="-1" bindtap="numStep">-</view>
+        <text class="qty-num">{{detail.num}}</text>
+        <view class="qty-step" data-step="1" bindtap="numStep">+</view>
+      </view>
+
+      <view class="d-actions">
+        <view class="btn btn-primary cart-add" hover-class="btn-hover" bindtap="addCart"><view class="cart-add-ico"></view>加入购物车</view>
+      </view>
+    </view>
+  </view>
+</view>

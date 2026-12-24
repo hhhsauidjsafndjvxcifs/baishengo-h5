@@ -1,0 +1,170 @@
+<view class="page pad temples-page" style="{{theme.vars}}">
+  <view class="head">
+    <view class="h1">一方寺观，<br />一方心安</view>
+  </view>
+
+  <view class="search">
+    <view class="mag"><view class="mag-glass"></view><view class="mag-handle"></view></view>
+    <input
+      class="search-input"
+      placeholder="寻找心中的那座寺观"
+      placeholder-class="ph"
+      value="{{search}}"
+      bindinput="onSearch"
+    />
+    <view wx:if="{{search}}" class="clear" bindtap="clearSearch">×</view>
+  </view>
+
+  <view class="tap-card shop-entry" hover-class="tap-press" hover-start-time="0" hover-stay-time="80" bindtap="goCart">
+    <image class="se-ico" src="/images/icons/cart.png" mode="aspectFit" />
+    <view class="grow">
+      <view class="se-title">购物车</view>
+      <view class="se-sub" wx:if="{{cartCount}}">{{cartCount}} 件 · ¥{{cartTotal}}</view>
+      <view class="se-sub" wx:else>寺观文创挑的好物都在这里</view>
+    </view>
+    <view class="se-go">{{cartCount ? '去结算' : '去看看'}}</view>
+  </view>
+
+  <view class="filters">
+    <view class="filter {{filterArea !== '全部地区' ? 'active' : ''}}" bindtap="pickArea">
+      <text>{{filterArea}}</text>
+      <view class="chev"></view>
+    </view>
+    <view class="filter {{filterType !== '全部类型' ? 'active' : ''}}" bindtap="pickType">
+      <text>{{filterType}}</text>
+      <view class="chev"></view>
+    </view>
+    <view class="filter {{filterMatter !== '全部祈愿' ? 'active' : ''}}" bindtap="pickMatter">
+      <text>{{filterMatter}}</text>
+      <view class="chev"></view>
+    </view>
+  </view>
+
+  <view class="row-between list-head">
+    <view class="h3">在地寺观</view>
+  </view>
+
+  <view class="temple-list">
+    <view
+      class="temple-card"
+      wx:for="{{list}}"
+      wx:key="name"
+      data-name="{{item.name}}"
+      data-region="{{item.regionName}}"
+      hover-class="press"
+      hover-start-time="0"
+      hover-stay-time="80"
+      bindtap="openTemple"
+    >
+      <view class="tc-photo">
+        <image class="tc-img" src="{{item.img}}" mode="aspectFill" lazy-load="true" />
+
+        <view
+          class="tc-fav {{item.saved ? 'on' : ''}}"
+          data-name="{{item.name}}"
+          data-region="{{item.regionName}}"
+          data-index="{{index}}"
+          catchtap="toggleFav"
+          hover-class="tc-fav-press"
+          hover-start-time="0"
+          hover-stay-time="80"
+          aria-label="{{item.saved ? '取消收藏' : '收藏这处寺观'}}"
+        >
+          <view class="tc-fav-star"></view>
+        </view>
+        <view class="photo-tag">{{item.type}}</view>
+      </view>
+      <view class="tc-body">
+        <view class="row-between">
+          <view class="tc-name">{{item.name}}</view>
+          <view class="chev dark"></view>
+        </view>
+        <view class="tc-place">{{item.place}}</view>
+        <view class="tc-desc">{{item.desc}}</view>
+        <view class="tc-tags">
+          <text class="tag" wx:for="{{item.matterTags}}" wx:for-item="m" wx:key="*this">{{m}}祈愿</text>
+          <text class="tag quiet" wx:if="{{item.vegetarian}}">清供</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <block wx:if="{{others.length}}">
+    <view class="list-head other-head">
+      <view class="h3">其他文化区</view>
+    </view>
+    <view class="temple-list">
+      <view
+        class="temple-card"
+        wx:for="{{others}}"
+        wx:key="name"
+        data-name="{{item.name}}"
+        data-region="{{item.regionName}}"
+        hover-class="press"
+        hover-start-time="0"
+        hover-stay-time="80"
+        bindtap="openTemple"
+      >
+        <view class="tc-photo">
+          <image class="tc-img" src="{{item.img}}" mode="aspectFill" lazy-load="true" />
+
+          <view
+            class="tc-fav {{item.saved ? 'on' : ''}}"
+            data-name="{{item.name}}"
+            data-region="{{item.regionName}}"
+            data-index="{{index}}"
+            catchtap="toggleFav"
+            hover-class="tc-fav-press"
+            hover-start-time="0"
+            hover-stay-time="80"
+            aria-label="{{item.saved ? '取消收藏' : '收藏这处寺观'}}"
+          >
+            <view class="tc-fav-star"></view>
+          </view>
+          <view class="photo-tag">{{item.type}}</view>
+          <view class="tc-region">{{item.regionName}}</view>
+        </view>
+        <view class="tc-body">
+          <view class="row-between">
+            <view class="tc-name">{{item.name}}</view>
+            <view class="chev dark"></view>
+          </view>
+          <view class="tc-place">{{item.place}}</view>
+          <view class="tc-desc">{{item.desc}}</view>
+          <view class="tc-tags">
+            <text class="tag" wx:for="{{item.matterTags}}" wx:for-item="m" wx:key="*this">{{m}}祈愿</text>
+            <text class="tag quiet" wx:if="{{item.vegetarian}}">清供</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view class="empty" wx:if="{{!list.length && !others.length}}">
+    <view class="empty-title">暂未找到这份心安</view>
+    <view class="btn btn-ghost reset-btn" bindtap="reset">重置筛选</view>
+  </view>
+
+  <view class="tab-gap"></view>
+
+  <view class="sheet-mask" wx:if="{{sheetOpen}}" bindtap="closeSheet">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-title">{{sheetTitle}}</view>
+      <scroll-view scroll-y class="sheet-list">
+        <view
+          class="tap-card sheet-item {{item === sheetCurrent ? 'on' : ''}}"
+          wx:for="{{sheetOptions}}"
+          wx:key="*this"
+          data-value="{{item}}"
+          hover-class="tap-press"
+          hover-start-time="0"
+          hover-stay-time="80"
+          bindtap="chooseSheet"
+        >
+          <text>{{item}}</text>
+          <text wx:if="{{item === sheetCurrent}}" class="sheet-check">✓</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

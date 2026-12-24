@@ -1,0 +1,64 @@
+<view class="page svc" style="{{theme.vars}}">
+  <view class="svc-head">
+    <view class="svc-title">寺观客服</view>
+    <view class="svc-sub">{{temple ? temple + ' · ' : ''}}{{orderNo ? '订单 ' + orderNo : '在线'}} · 通常在 5 分钟内回复</view>
+  </view>
+
+  <scroll-view
+    class="svc-body"
+    scroll-y
+    scroll-into-view="{{anchor}}"
+    scroll-with-animation
+  >
+    <view class="svc-day">今天</view>
+
+    <view
+      class="msg {{item.from === 'me' ? 'me' : ''}}"
+      wx:for="{{msgs}}"
+      wx:key="id"
+      id="msg-{{item.id}}"
+    >
+      <view class="ava" wx:if="{{item.from === 'cs'}}">客</view>
+      <view class="bubble">{{item.text}}</view>
+    </view>
+
+    <view class="msg" wx:if="{{typing}}" id="typing">
+      <view class="ava">客</view>
+      <view class="bubble typing">
+        <view class="dot"></view>
+        <view class="dot d2"></view>
+        <view class="dot d3"></view>
+      </view>
+    </view>
+
+    <view class="svc-tail"></view>
+  </scroll-view>
+
+  <scroll-view class="svc-quick" scroll-x wx:if="{{showQuick}}">
+    <view
+      class="q-chip"
+      wx:for="{{quick}}"
+      wx:key="*this"
+      data-text="{{item}}"
+      hover-class="q-press"
+      hover-start-time="0"
+      hover-stay-time="80"
+      bindtap="tapQuick"
+    >{{item}}</view>
+  </scroll-view>
+
+  <view class="svc-bar">
+    <input
+      class="svc-input"
+      value="{{draft}}"
+      placeholder="说说你遇到的问题…"
+      placeholder-class="svc-ph"
+      confirm-type="send"
+      bindinput="onInput"
+      bindconfirm="send"
+      cursor-spacing="24"
+      adjust-position
+    />
+    <view class="svc-send {{draft ? '' : 'off'}}" bindtap="send">发送</view>
+  </view>
+</view>

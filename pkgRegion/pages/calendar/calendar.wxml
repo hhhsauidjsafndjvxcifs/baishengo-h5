@@ -1,0 +1,91 @@
+<view class="page pad cal-page" style="{{theme.vars}}">
+  <view class="head fade-up">
+    <view class="h1">日日是好日</view>
+  </view>
+
+  <view class="day-card fade-up" style="background: {{theme.primary}};">
+    <view class="row-between dc-top">
+      <text>{{sel.year}} 年 {{sel.month + 1}} 月</text>
+      <view class="sun"><view class="sun-core"></view></view>
+    </view>
+    <view class="day-number">{{sel.dayText}}</view>
+    <view class="date-detail">
+      <text>{{weekText}}</text>
+      <text class="dot-div">·</text>
+      <text>岁次 {{ganZhi}}</text>
+    </view>
+
+    <view class="ji-row">
+      <text class="ji-badge">忌</text>
+      <text class="ji-text">{{jiText}}</text>
+      <text class="weather">{{weather.condition}} {{weather.temperature}}°C · {{weather.wind}}</text>
+    </view>
+
+  </view>
+
+  <view class="card week-card">
+    <view class="row-between">
+      <view class="h3">把好日子记在心上</view>
+      <view class="text-btn" bindtap="toggleMonth">{{calendarMode ? '收起' : '展开月历'}}</view>
+    </view>
+
+    <view class="week-strip">
+      <view
+        class="tap-card week-day {{item.selected ? 'selected' : ''}}"
+        wx:for="{{weekDays}}"
+        wx:key="key"
+        data-key="{{item.key}}" hover-class="tap-press" hover-start-time="0" hover-stay-time="80"
+        bindtap="pickWeek"
+        style="{{item.selected ? 'background:' + theme.primary + ';color:' + theme.onPrimary : ''}}"
+      >
+        <text class="wd-label">{{item.label}}</text>
+        <text class="wd-num">{{item.num}}</text>
+        <text class="wd-tag">{{item.isToday ? '今' : '·'}}</text>
+      </view>
+    </view>
+
+    <view class="month-calendar" wx:if="{{calendarMode}}">
+      <view class="row-between month-head">
+        <view class="mnav" data-step="-1" bindtap="shiftMonth"><view class="chev"></view></view>
+        <text class="month-label">{{monthLabel}}</text>
+        <view class="mnav next" data-step="1" bindtap="shiftMonth"><view class="chev"></view></view>
+      </view>
+      <view class="month-week">
+        <text wx:for="{{weekLabels}}" wx:key="*this">{{item}}</text>
+      </view>
+      <view class="month-grid">
+        <view
+          class="tap-card cell {{item.day === 0 ? 'blank' : ''}} {{item.selected ? 'selected' : ''}}"
+          wx:for="{{cells}}"
+          wx:key="index"
+          data-day="{{item.day}}"
+          hover-class="tap-press" hover-start-time="0" hover-stay-time="80"
+          bindtap="pickCell"
+          style="{{item.selected ? 'background:' + theme.primary + ';color:' + theme.onPrimary : ''}}"
+        >
+          <text wx:if="{{item.day}}">{{item.day}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="tap-card culture-card" hover-class="tap-press" hover-start-time="0" hover-stay-time="80" bindtap="openCulture">
+    <view class="cc-head">
+      <view class="small-seal">俗</view>
+      <view class="grow">
+        <view class="event-title">{{theme.name}}民俗小记</view>
+        <view class="event-p">{{subtitle}}</view>
+      </view>
+      <view class="cc-more">读全文<view class="chev-r"></view></view>
+    </view>
+    <view class="cc-list">
+      <view class="cc-item" wx:for="{{teasers}}" wx:key="t">
+        <text class="cc-month">{{item.m}}</text>
+        <text class="cc-name">{{item.t}}</text>
+      </view>
+      <view class="cc-phrase">「{{phrase.text}}」 · {{phrase.mean}}</view>
+    </view>
+  </view>
+
+  <view class="tab-gap"></view>
+</view>

@@ -1,0 +1,244 @@
+<view class="page history" style="{{theme.vars}}">
+  <view class="pad hr-head">
+    <view class="row-between hr-top">
+      <view class="grow">
+        <view class="hr-date">{{dateLine}}</view>
+        <view class="hr-hello">{{greeting}}，<text class="hr-name">{{name}}</text></view>
+      </view>
+      <view
+        class="hr-seal"
+        hover-class="seal-press"
+        hover-start-time="0"
+        hover-stay-time="80"
+        bindtap="openBook"
+        aria-role="button"
+        aria-label="打开心愿簿"
+      >
+        <text class="hr-seal-char">愿</text>
+        <view class="hr-dot" wx:if="{{count}}"></view>
+      </view>
+    </view>
+    <view class="hr-sub">愿心常安，所求皆有回响</view>
+  </view>
+
+  <view class="pad quick-row">
+    <view
+      class="quick rhythm-mini tap-card"
+      hover-class="quick-press"
+      hover-start-time="0"
+      hover-stay-time="80"
+      bindtap="openRhythm"
+      aria-role="button"
+      aria-label="查看心愿节奏详情"
+    >
+      <view class="rm-head">
+        <view class="rm-title">心愿节奏</view>
+        <view class="rm-pill">近 7 天 ›</view>
+      </view>
+      <view class="rm-chart">
+        <view class="rm-col" wx:for="{{trend}}" wx:key="key">
+          <view class="rm-bar {{item.today ? 'is-today' : ''}}" style="height:{{item.miniH}}rpx"></view>
+        </view>
+      </view>
+      <view class="rm-foot">
+        <text class="rm-num">{{weekCount}}</text>
+        <text class="rm-cap">本周</text>
+        <text class="rm-sep">·</text>
+        <text class="rm-cap">累计 {{count}}</text>
+      </view>
+    </view>
+    <view class="quick quick-temple tap-card" hover-class="quick-press" hover-start-time="0" hover-stay-time="80" bindtap="goTemples">
+      <text class="quick-ghost">观</text>
+      <view class="quick-copy">
+        <view class="quick-title">去寺观看看</view>
+        <view class="quick-sub">找一座有缘的寺观</view>
+      </view>
+      <view class="quick-arrow light">→</view>
+    </view>
+  </view>
+
+  <view class="pad">
+    <view class="word-card">
+      <view class="wc-head">
+        <view class="grow">
+          <view class="wc-title">心愿词云</view>
+          <view class="wc-sub">写下的心愿，长成一棵树</view>
+        </view>
+        <view class="wc-pill">{{count}} 条</view>
+      </view>
+
+      <view class="tree-stage" wx:if="{{wishWords.length}}">
+        <view
+          class="tree-word t{{item.tone}} {{item.dir}}"
+          wx:for="{{wishWords}}"
+          wx:key="word"
+          style="left:{{item.left}}%;top:{{item.top}}%;font-size:{{item.size}}rpx;opacity:{{item.opacity}}"
+        >{{item.word}}</view>
+      </view>
+
+      <view class="tree-empty" wx:else>
+        <text class="ce-char">愿</text>
+        <text class="ce-text">还没有足够的心愿，去写下第一句</text>
+      </view>
+
+      <view class="wc-foot">
+        <text class="wc-note">字越大，心越常念</text>
+      </view>
+    </view>
+
+    <view class="offer-card">
+      <view class="wc-head">
+        <view class="grow">
+          <view class="wc-title">供品偏好</view>
+          <view class="wc-sub">按带过的次数排一排</view>
+        </view>
+        <view class="wc-pill">{{offeringTotal}} 份</view>
+      </view>
+
+      <view class="offer-list" wx:if="{{offeringRows.length}}">
+        <view class="offer-row" wx:for="{{offeringRows}}" wx:key="name">
+          <view class="offer-rank {{item.isTop ? 'is-top' : ''}}">{{item.rank}}</view>
+          <view class="offer-main">
+            <view class="offer-line">
+              <text class="offer-name">{{item.name}}</text>
+              <text class="offer-count">{{item.count}} 次</text>
+            </view>
+            <view class="offer-track">
+              <view class="offer-fill {{item.isTop ? 'is-top' : ''}}" style="width:{{item.width}}%"></view>
+            </view>
+          </view>
+        </view>
+        <view class="offer-more" wx:if="{{offeringMore}}">还有 {{offeringMore}} 种供品没有列出</view>
+      </view>
+
+      <view class="offer-empty" wx:else>
+        <text class="ce-char">供</text>
+        <text class="ce-text">还没有供品记录，下一次祈福会留在这里</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="rhythm-mask" wx:if="{{showRhythm}}" catchtap="closeRhythm" catchtouchmove="noop">
+    <view class="rhythm-panel" catchtap="noop">
+      <view class="rhythm-head">
+        <view class="grow">
+          <view class="rhythm-eyebrow">近 7 天</view>
+          <view class="rhythm-title">心愿节奏</view>
+        </view>
+        <view class="rhythm-close" hover-class="seal-press" hover-start-time="0" hover-stay-time="80" catchtap="closeRhythm">×</view>
+      </view>
+
+      <view class="rhythm-sum">
+        <text class="rhythm-sum-num">{{weekCount}}</text>
+        <text class="rhythm-sum-cap">次心愿，留在这一周</text>
+      </view>
+
+      <view class="rhythm-chart">
+        <view class="rhythm-col" wx:for="{{trend}}" wx:key="key">
+          <view class="rhythm-count">{{item.value}}</view>
+          <view class="rhythm-bar-area">
+            <view class="rhythm-bar {{item.today ? 'is-today' : ''}} {{item.value ? '' : 'is-empty'}}" style="height:{{item.h}}rpx"></view>
+          </view>
+          <view class="rhythm-week">{{item.week}}</view>
+          <view class="rhythm-date">{{item.dateText}}</view>
+        </view>
+      </view>
+
+      <view class="rhythm-metrics">
+        <view class="rhythm-metric">
+          <text class="rhythm-metric-num">{{monthCount}}</text>
+          <text class="rhythm-metric-cap">本月</text>
+        </view>
+        <view class="rhythm-metric">
+          <text class="rhythm-metric-num">{{count}}</text>
+          <text class="rhythm-metric-cap">累计</text>
+        </view>
+        <view class="rhythm-metric">
+          <text class="rhythm-metric-num">{{templeCount}}</text>
+          <text class="rhythm-metric-cap">寺观</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="book-mask" wx:if="{{showBook}}" catchtap="closeBook" catchtouchmove="noop">
+    <view class="book-panel" catchtap="noop">
+      <view class="book-head">
+        <view class="grow">
+          <view class="book-title">心愿簿</view>
+          <view class="book-sub">共 {{count}} 条 · 轻触再拜，长按删除</view>
+        </view>
+        <view class="book-close" hover-class="seal-press" hover-start-time="0" hover-stay-time="80" catchtap="closeBook">×</view>
+      </view>
+
+      <scroll-view class="book-tabs" scroll-x enhanced show-scrollbar="{{false}}">
+        <view class="tab-row book-tab-row">
+          <view
+            class="matter-tab {{filter === item.name ? 'active' : ''}}"
+            wx:for="{{matters}}"
+            wx:key="name"
+            data-name="{{item.name}}"
+            bindtap="pickMatter"
+          >
+            <text>{{item.name}}</text>
+            <text class="tab-count">{{item.count}}</text>
+          </view>
+        </view>
+      </scroll-view>
+
+      <scroll-view class="book-list" scroll-y enhanced show-scrollbar="{{false}}">
+        <view class="book-inner" wx:if="{{visible.length}}">
+          <view
+            class="tap-card bless-card"
+            wx:for="{{visible}}"
+            wx:key="id"
+            data-temple="{{item.temple}}"
+            data-god="{{item.deity}}"
+            hover-class="tap-press" hover-start-time="0" hover-stay-time="80"
+            bindtap="again"
+            bindlongpress="remove"
+            data-id="{{item.id}}"
+          >
+            <view class="bc-top">
+              <view class="bc-art">
+                <image class="bc-img" src="{{item.deityImg}}" mode="aspectFit" lazy-load="true" />
+              </view>
+              <view class="grow bc-copy">
+                <view class="bc-god">{{item.deity}}</view>
+                <view class="bc-temple">{{item.temple}} · {{item.region}}</view>
+                <view class="bc-time">{{item.time}}</view>
+              </view>
+              <view class="bc-no">NO.{{item.no}}</view>
+            </view>
+            <view class="bc-wish">「{{item.wish}}」</view>
+            <view class="bc-foot">
+              <view class="bc-tags">
+                <view class="bc-tag">{{item.target}}{{item.relation ? ' · ' + item.relation : ''}}</view>
+                <view class="bc-tag ghost" wx:if="{{item.matter}}">{{item.matter}}</view>
+              </view>
+              <view class="bc-go">再拜 <text class="bc-go-arrow">→</text></view>
+            </view>
+            <view class="bc-offer" wx:if="{{item.offeringsText}}">{{item.offeringsText}}</view>
+          </view>
+
+          <view class="foot-note">轻触记录可再拜一次，长按可删除本条记录。</view>
+          <view class="tab-gap"></view>
+        </view>
+
+        <view class="filter-empty" wx:elif="{{count}}">
+          <view class="fe-char">愿</view>
+          <view class="fe-title">「{{filter}}」下还没有心愿</view>
+          <view class="fe-p">换个分类看看，或再添一愿。</view>
+        </view>
+
+        <view class="empty-wrap" wx:else>
+          <view class="empty-seal">愿</view>
+          <view class="empty-title">还没有心愿记录</view>
+          <view class="empty-p">去上一炷香，让第一份心愿留在这里。</view>
+          <view class="btn btn-primary" hover-class="btn-hover" bindtap="goFlow">开始第一次祈福</view>
+          <view class="tab-gap"></view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

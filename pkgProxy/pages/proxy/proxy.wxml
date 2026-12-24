@@ -1,0 +1,306 @@
+<view class="page proxy status-page" wx:if="{{mode === 'status'}}" style="{{theme.vars}}">
+  <view class="status-hero">
+    <view class="hero-halo"></view>
+    <view class="hero-seal">
+      <view wx:for="{{status.sealLines}}" wx:key="*this">{{item}}</view>
+    </view>
+    <view class="hero-kicker">{{regionName}} · 代祈福 · {{status.statusLabel}}</view>
+    <view class="hero-title">{{order.temple}}<text class="hero-mid"> · </text>{{order.god}}</view>
+    <view class="hero-sub">订单 {{order.no}} · {{createdText}}</view>
+  </view>
+
+  <view class="status-body">
+    <!-- 完成后的现场影像：整页最有存在感的一块，证明祈福确实发生 -->
+    <view class="video-card" id="replayCard" wx:if="{{status.statusKey === 'done'}}">
+      <view class="vc-caption">代祈福视频记录</view>
+      <view class="vc-stage">
+        <video
+          wx:if="{{showVideo}}"
+          class="vc-video"
+          src="{{replaySrc}}"
+          poster="{{replayPoster}}"
+          controls
+          autoplay
+          object-fit="cover"
+          show-center-play-btn="{{false}}"
+          binderror="onReplayError"
+        ></video>
+        <view wx:else class="vc-poster" bindtap="playReplay">
+          <image class="vc-img" src="{{replayPoster}}" mode="aspectFill"></image>
+          <view class="vc-shade"></view>
+          <view class="vc-loc">{{order.temple}} · 殿前</view>
+          <view class="vc-play"><view class="vc-tri"></view></view>
+          <view class="vc-hint">点击回放</view>
+          <view class="vc-stamp">{{videoIsDemo ? '演示' : '现场'}}</view>
+          <view class="vc-time">{{replayDuration}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 全过程留痕：进度条 + 五段节点，每一步写清楚 -->
+    <view class="process-card">
+      <view class="pc-head">
+        <view class="pc-head-l">
+          <view class="pc-eyebrow">流程留痕</view>
+        </view>
+        <view class="pc-count">{{status.doneCount}} / {{status.timeline.length}}</view>
+      </view>
+
+      <view class="progress-wrap">
+        <view class="pg-head">
+          <text class="pg-label">祈福进程</text>
+          <text class="pg-num">{{status.progress}}%</text>
+        </view>
+        <view class="pg-track">
+          <view class="pg-fill" style="width: {{status.progress}}%;"></view>
+          <view class="pg-knob" style="left: {{status.progress}}%;"></view>
+        </view>
+        <view class="pg-labels">
+          <text>受理</text>
+          <text>到殿</text>
+          <text>上香</text>
+          <text>回向</text>
+          <text>影像</text>
+        </view>
+      </view>
+
+      <view class="timeline">
+        <view
+          class="tl-item {{item.done ? 'done' : ''}} {{item.active ? 'active' : ''}} {{!item.done && !item.active ? 'pending' : ''}} {{index === status.timeline.length - 1 ? 'last' : ''}}"
+          wx:for="{{status.timeline}}"
+          wx:key="key"
+        >
+          <view class="tl-rail">
+            <view class="tl-node">{{item.done ? '✓' : item.no}}</view>
+            <view class="tl-line" wx:if="{{index < status.timeline.length - 1}}"></view>
+          </view>
+          <view class="tl-body">
+            <view class="tl-head">
+              <text class="tl-title">{{item.title}}</text>
+              <text class="tl-state">{{item.state}}</text>
+            </view>
+            <view class="tl-desc">{{item.desc}}</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="pc-note">每一步都由{{order.temple}}在地{{role}}完成，影像与心愿记录留存可查。</view>
+    </view>
+
+    <!-- 心愿与费用：从信息表改成一张可保留的心愿笺 -->
+    <view class="letter-card">
+      <view class="lc-title">代祈福内容</view>
+
+      <view class="lc-meta">
+        <view class="lc-row"><text class="lc-k">心愿</text><text class="lc-v">“{{order.wish || '愿家人平安健康，日子温暖有光。'}}”</text></view>
+        <view class="lc-row"><text class="lc-k">祈愿人</text><text class="lc-v">{{order.name || '有福之人'}}</text></view>
+        <view class="lc-row"><text class="lc-k">寺观</text><text class="lc-v">{{order.temple}}</text></view>
+        <view class="lc-row"><text class="lc-k">神明</text><text class="lc-v">{{order.god}}</text></view>
+        <view class="lc-row"><text class="lc-k">基础包含</text><text class="lc-v">上香 · 供品 · 诵念 · 影像回传</text></view>
+      </view>
+
+      <view class="lc-cost">
+        <view class="lc-cost-head">
+          <text class="lc-cost-title">费用明细</text>
+          <text class="lc-cost-note">已支付</text>
+        </view>
+        <view class="lc-price-row" wx:for="{{priceRows}}" wx:key="label">
+          <text class="lc-price-name">{{item.label}}</text>
+          <text class="lc-price-num">¥{{item.price}}</text>
+        </view>
+        <view class="lc-total-row">
+          <text>实付</text>
+          <text class="lc-total">¥{{order.total}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="status-actions">
+      <view class="act-ghost" bindtap="goService" hover-class="act-hover">联系客服</view>
+    </view>
+    <view class="status-note">如需修改心愿或查询影像，点上方按钮联系客服。</view>
+    <view class="tab-gap"></view>
+  </view>
+</view>
+
+<view class="page proxy" wx:else style="{{theme.vars}}">
+  <!-- 一、动画开场 -->
+  <view class="intro" wx:if="{{step === 'intro'}}">
+    <view class="vid">
+      <image
+        wx:for="{{introPhotos}}"
+        wx:key="*this"
+        class="vid-img sc{{scene}} {{index === scene ? 'cur' : ''}}"
+        src="{{item}}"
+        mode="aspectFill"
+      />
+      <view class="vid-smoke sm1" wx:if="{{scene >= 1}}"></view>
+      <view class="vid-smoke sm2" wx:if="{{scene >= 1}}"></view>
+      <view class="vid-smoke sm3" wx:if="{{scene >= 2}}"></view>
+      <view class="vid-grain"></view>
+      <view class="vid-shade"></view>
+      <view class="vid-tag">{{introTag}}</view>
+      <view class="vid-scene" wx:for="{{scenes}}" wx:key="*this" wx:if="{{index === scene}}">
+        <view class="vs-line"></view>
+        <view class="vs-text">{{item}}</view>
+      </view>
+      <view class="vid-seal" wx:if="{{scene >= 2}}">代</view>
+    </view>
+
+    <view class="vid-bar"><view class="vid-bar-in" style="width: {{progress}}%;"></view></view>
+    <view class="vid-foot">
+      <view class="vid-note">{{templeName}} · 在地{{introRole}}代你上香</view>
+      <view class="vid-skip" bindtap="skipIntro">跳过<view class="chev-r"></view></view>
+    </view>
+  </view>
+
+  <!-- 二、确认这份心意 -->
+  <view class="pad" wx:if="{{step === 'confirm'}}">
+    <view class="sec-title">确认这份心意</view>
+
+    <view class="card">
+      <view class="kv-row"><text class="kv-k">寺观</text><text class="kv-v">{{templeName}}</text></view>
+      <view class="kv-row"><text class="kv-k">神明</text><text class="kv-v">{{godName}}</text></view>
+      <view class="kv-row"><text class="kv-k">基础代祈福</text><text class="kv-v">30元/次</text></view>
+      <view class="kv-row"><text class="kv-k">基础包含</text><text class="kv-v">现场影像回传</text></view>
+    </view>
+
+    <view class="card">
+      <view class="panel-label">写一句要说的话</view>
+      <textarea
+        class="wish-input"
+        value="{{wish}}"
+        maxlength="60"
+        placeholder="如：愿家人平安，父亲身体康健"
+        placeholder-class="ph"
+        bindinput="onWishInput"
+      />
+      <view class="panel-label mt">落款</view>
+      <input
+        class="line-input"
+        value="{{name}}"
+        maxlength="12"
+        placeholder="可留空，写「有福之人」"
+        placeholder-class="ph"
+        bindinput="onNameInput"
+      />
+    </view>
+
+    <view class="btn btn-primary" hover-class="btn-hover" bindtap="toExtras">确认这份心意</view>
+  </view>
+
+  <!-- 三、增值服务 -->
+  <view class="pad" wx:if="{{step === 'extras'}}">
+    <view class="sec-title">为心意，加一点温度</view>
+
+    <view class="card base-card">
+      <view class="bc-head">
+        <view class="grow">
+          <view class="bc-name">基础代祈福</view>
+          <view class="bc-desc">上香 · 陈设供品 · 诵念心愿 · 在地{{introRole}}代劳</view>
+        </view>
+        <view class="bc-price">30元<text class="bc-unit">/次</text></view>
+      </view>
+      <view class="bc-live">
+        <view class="bc-live-tag">每单都含</view>
+        <view class="grow">
+          <view class="bc-live-title">现场影像回传</view>
+          <view class="bc-live-desc">代你上香时拍一段，24 小时内发你，不另收费。</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="panel-label">可选增值服务</view>
+      <view
+        class="tap-card ex-row {{item.on ? 'on' : ''}}"
+        wx:for="{{extras}}"
+        wx:key="k"
+        data-index="{{index}}"
+        hover-class="tap-press" hover-start-time="0" hover-stay-time="80"
+        bindtap="toggleExtra"
+      >
+        <view class="ex-check"><view class="ex-dot" wx:if="{{item.on}}"></view></view>
+        <view class="grow">
+          <view class="ex-head">
+            <text class="ex-name">{{item.name}}</text>
+            <text class="ex-price">+¥{{item.price}}</text>
+          </view>
+          <view class="ex-desc">{{item.desc}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{needAddress}}">
+      <view class="panel-label">寄回地址</view>
+      <input class="line-input" value="{{addr.name}}" placeholder="收件人" placeholder-class="ph" data-k="name" bindinput="onAddr" />
+      <input class="line-input" value="{{addr.phone}}" type="number" maxlength="11" placeholder="手机号" placeholder-class="ph" data-k="phone" bindinput="onAddr" />
+      <input class="line-input" value="{{addr.detail}}" placeholder="详细地址（省市区 + 街道门牌）" placeholder-class="ph" data-k="detail" bindinput="onAddr" />
+    </view>
+
+    <view class="total-bar">
+      <view class="grow">
+        <view class="tb-label">合计</view>
+        <view class="tb-sub">基础 30元{{extraCount ? ' + 增值 ' + extraCount + ' 项' : ''}}</view>
+      </view>
+      <view class="tb-price">¥{{total}}</view>
+    </view>
+
+    <view class="btn btn-primary" hover-class="btn-hover" bindtap="goPay">去付款 ¥{{total}}</view>
+    <view class="tab-gap"></view>
+  </view>
+
+  <!-- 四、付款 -->
+  <view class="pad" wx:if="{{step === 'pay'}}">
+    <view class="sec-title">确认付款</view>
+
+    <view class="pay-card">
+      <view class="pc-label">支付金额</view>
+      <view class="pc-money">¥{{total}}</view>
+      <view class="pc-line"></view>
+      <view class="pc-row"><text>收款方</text><text>{{templeName}}（代祈福服务）</text></view>
+      <view class="pc-row"><text>支付方式</text><text>微信支付</text></view>
+      <view class="pc-row"><text>服务内容</text><text>基础代祈福（含影像回传）{{extraCount ? ' + ' + extraCount + ' 项增值' : ''}}</text></view>
+    </view>
+
+    <view class="btn btn-primary" hover-class="btn-hover" bindtap="confirmPay" wx:if="{{!paying}}">确认支付 ¥{{total}}</view>
+    <view class="btn btn-primary paying" wx:else>支付处理中…</view>
+    <view class="text-btn center" bindtap="backExtras" wx:if="{{!paying}}">返回修改</view>
+    <view class="tab-gap"></view>
+  </view>
+
+  <!-- 五、完成 -->
+  <view class="pad" wx:if="{{step === 'done'}}">
+    <view class="done-mark">✓</view>
+    <view class="done-title">付款完成，心意已托付</view>
+    <view class="done-sub">{{templeName}} 已收到你的代祈福请求，会在这两日于殿前完成，完成后把现场影像发给你。</view>
+
+    <view class="card">
+      <view class="kv-row"><text class="kv-k">订单号</text><text class="kv-v">{{order.no}}</text></view>
+      <view class="kv-row"><text class="kv-k">寺观</text><text class="kv-v">{{order.temple}}</text></view>
+      <view class="kv-row"><text class="kv-k">神明</text><text class="kv-v">{{order.god}}</text></view>
+      <view class="kv-row"><text class="kv-k">基础包含</text><text class="kv-v">现场影像回传</text></view>
+      <view class="kv-row"><text class="kv-k">实付</text><text class="kv-v">¥{{order.total}}</text></view>
+      <view class="kv-row"><text class="kv-k">增值服务</text><text class="kv-v">{{order.extrasText || '未加选'}}</text></view>
+    </view>
+
+    <view class="card">
+      <view class="panel-label">接下来</view>
+      <view class="st-row" wx:for="{{status.steps}}" wx:key="*this">
+        <view class="st-dot {{index <= status.step ? 'on' : ''}}"></view>
+        <view class="st-name {{index <= status.step ? 'on' : ''}}">{{item}}</view>
+      </view>
+      <view class="st-note">{{status.statusText}}</view>
+    </view>
+
+    <view class="btn btn-primary" hover-class="btn-hover" bindtap="backHome">返回首页</view>
+    <view class="tab-gap"></view>
+  </view>
+
+  <view class="pay-mask" wx:if="{{paying}}">
+    <view class="pm-box">
+      <view class="pm-spin"></view>
+      <view class="pm-text">正在处理支付…</view>
+    </view>
+  </view>
+</view>

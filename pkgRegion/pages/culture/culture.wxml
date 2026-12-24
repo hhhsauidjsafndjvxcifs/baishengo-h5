@@ -1,0 +1,62 @@
+<view class="page culture" style="{{theme.vars}}">
+  <view class="ch" style="background: {{theme.primary}};">
+    <view class="ch-mask"></view>
+    <view class="ch-body">
+      <view class="ch-title">{{cultureTitle}}</view>
+    </view>
+  </view>
+
+  <view class="pad">
+    <view class="card">
+      <view class="panel-label">从哪里来</view>
+      <view class="body">{{culture.intro}}</view>
+    </view>
+
+    <view class="card">
+      <view class="panel-label">一年里的节俗 · {{theme.name}}</view>
+      <view class="fx-row" wx:for="{{culture.festivals}}" wx:key="t">
+        <view class="fx-month">{{item.m}}</view>
+        <view class="grow">
+          <view class="fx-name">{{item.t}}</view>
+          <view class="fx-desc">{{item.d}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="panel-label">供桌上的讲究</view>
+      <view class="of-item" wx:for="{{culture.offerings}}" wx:key="t">
+        <view class="of-seal">{{index + 1}}</view>
+        <view class="grow">
+          <view class="of-name">{{item.t}}</view>
+          <view class="of-desc">{{item.d}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="panel-label">进庙的礼数</view>
+      <view class="et-row" wx:for="{{culture.etiquette}}" wx:key="*this">
+        <view class="et-dot"></view>
+        <text class="et-text">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="card phrase-card">
+      <view class="ph-head">
+        <view class="panel-label">一句乡音</view>
+        <view class="ph-tag">方言读音参考</view>
+      </view>
+      <view class="ph-line">
+        <view class="ph-syl" wx:for="{{culture.phrase.syllables}}" wx:key="c">
+          <text class="ph-py">{{item.p}}</text>
+          <text class="ph-zi {{item.p ? '' : 'ph-punc'}}">{{item.c}}</text>
+        </view>
+      </view>
+      <view class="ph-mean">{{culture.phrase.mean}}</view>
+    </view>
+
+    <view class="note-card">{{culture.tip}}</view>
+  </view>
+  <view class="tab-gap"></view>
+</view>

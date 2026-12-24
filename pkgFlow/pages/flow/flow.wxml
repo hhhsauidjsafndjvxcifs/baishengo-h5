@@ -1,0 +1,509 @@
+<view class="page flow {{step === 3 || step === 4 ? 'dark-step' : ''}} {{isCover ? 'card-dark' : ''}}" style="{{theme.vars}}{{step === 3 || step === 4 ? ';background:' + theme.primary : ''}}">
+  <view
+    wx:if="{{activeDeckIndex >= 0 || activeDeckIndexForGod >= 0}}"
+    class="deck-dim"
+    catchtap="closeDeckCard"
+    catchtouchmove="noop"
+  ></view>
+  <view class="flow-head {{step === 4 ? 'no-title' : ''}}" style="padding-top:{{top}}px">
+    <view class="row-between nav-row">
+      <view class="back-btn {{step === 3 || step === 4 || isCover ? 'light' : ''}}" hover-class="press" hover-start-time="0" hover-stay-time="80" bindtap="prevStep">
+        <image
+          class="back-ico"
+          src="{{step === 3 || step === 4 || isCover ? '/images/icons/back-light.png' : '/images/icons/back-dark.png'}}"
+          mode="aspectFit"
+        />
+        <text>上一步</text>
+      </view>
+    </view>
+
+    <view class="flow-title {{step === 3 || step === 4 || isCover ? 'light' : ''}}" wx:if="{{step !== 4}}">{{title}}</view>
+
+    <view class="steps">
+      <view class="s-dot {{index <= step ? 'on' : ''}} {{step === 3 || step === 4 || isCover ? 'light' : ''}}" wx:for="{{stepDots}}" wx:key="*this"></view>
+    </view>
+  </view>
+
+  <!-- 第 0 步：祈福对象 -->
+  <view class="step-body" wx:if="{{step === 0}}">
+    <view class="target-stage">
+      <view class="target-grid">
+        <view class="target-card {{targetName === '自己' ? 'selected' : ''}}" hover-class="press" hover-start-time="0" hover-stay-time="80" data-name="自己" bindtap="chooseTarget">
+          <view class="target-art"><image class="target-img" src="/images/ui/self.webp" mode="aspectFit" /></view>
+          <view class="target-copy">
+            <view class="target-name">为自己祈福</view>
+            <view class="target-tip"><view>祝福先留</view><view>给自己</view></view>
+          </view>
+          <view class="radio"><view wx:if="{{targetName === '自己'}}" class="radio-dot"></view></view>
+        </view>
+        <view class="target-card {{targetName === '亲友' ? 'selected' : ''}}" hover-class="press" hover-start-time="0" hover-stay-time="80" data-name="亲友" bindtap="chooseTarget">
+          <view class="target-art"><image class="target-img" src="/images/ui/friend.webp" mode="aspectFit" /></view>
+          <view class="target-copy">
+            <view class="target-name">为亲友祈福</view>
+            <view class="target-tip"><view>祝福寄给</view><view>牵挂的人</view></view>
+          </view>
+          <view class="radio"><view wx:if="{{targetName === '亲友'}}" class="radio-dot"></view></view>
+        </view>
+      </view>
+      <view class="btn btn-primary target-next" hover-class="press" hover-start-time="0" hover-stay-time="80" bindtap="toStep1">带着心愿，继续</view>
+    </view>
+  </view>
+
+  <!-- 第 1 步：路径与神明 -->
+  <view class="step-body" wx:if="{{step === 1}}">
+    <view wx:if="{{stage === 'source'}}" class="paths">
+      <view
+        class="path-card {{startFrom === 'fav' ? 'selected' : ''}} {{favTemples.length ? '' : 'is-empty'}}"
+        hover-class="press" hover-start-time="0" hover-stay-time="80"
+        data-source="fav" bindtap="pickSource"
+      >
+        <view class="path-art"><view class="src-seal">藏</view></view>
+        <view class="path-copy">
+          <view class="path-title">从收藏里选</view>
+          <view class="path-sub" wx:if="{{favTemples.length}}">已收 {{favTemples.length}} 处</view>
+          <view class="path-sub" wx:else>还没有收藏</view>
+          <view class="path-kicker" wx:if="{{favTemples.length}}">旧地，再续一炷香</view>
+        </view>
+        <view class="path-radio"><view wx:if="{{startFrom === 'fav'}}" class="path-radio-dot"></view></view>
+      </view>
+      <view
+        class="path-card {{startFrom === 'region' ? 'selected' : ''}}"
+        hover-class="press" hover-start-time="0" hover-stay-time="80"
+        data-source="region" bindtap="pickSource"
+      >
+        <view class="path-art"><view class="src-seal">寺</view></view>
+        <view class="path-copy">
+          <view class="path-title">本区自由选</view>
+          <view class="path-sub">{{regionName}}</view>
+          <view class="path-kicker">共 {{temples.length}} 处寺观</view>
+        </view>
+        <view class="path-radio"><view wx:if="{{startFrom === 'region'}}" class="path-radio-dot"></view></view>
+      </view>
+    </view>
+    <view wx:if="{{stage === 'source'}}" class="btn btn-primary path-next {{startFrom ? '' : 'is-disabled'}}" hover-class="press" hover-start-time="0" hover-stay-time="80" bindtap="confirmSource">继续</view>
+
+    <view wx:if="{{stage === 'method'}}" class="paths">
+      <view class="path-card {{pathMode === 'temple' ? 'selected' : ''}}" hover-class="press" hover-start-time="0" hover-stay-time="80" data-mode="temple" bindtap="choosePath">
+        <view class="path-art">
+          <image class="path-img" src="/images/ui/temple.webp" mode="aspectFit" />
+        </view>
+        <view class="path-copy">
+          <view class="path-title">按寺观选择</view>
+          <view class="path-sub">先选一座寺观，再选殿内神明</view>
+        </view>
+        <view class="path-radio"><view wx:if="{{pathMode === 'temple'}}" class="path-radio-dot"></view></view>
+      </view>
+      <view class="path-card {{pathMode === 'matter' ? 'selected' : ''}}" hover-class="press" hover-start-time="0" hover-stay-time="80" data-mode="matter" bindtap="choosePath">
+        <view class="path-art">
+          <image class="path-img" src="/images/ui/matter.webp" mode="aspectFit" />
+        </view>
+        <view class="path-copy">
+          <view class="path-title">按祈福事项选择</view>
+          <view class="path-sub">先说心愿，再找对应神明</view>
+        </view>
+        <view class="path-radio"><view wx:if="{{pathMode === 'matter'}}" class="path-radio-dot"></view></view>
+      </view>
+    </view>
+    <view wx:if="{{stage === 'method'}}" class="btn btn-primary path-next {{pathMode ? '' : 'is-disabled'}}" hover-class="press" hover-start-time="0" hover-stay-time="80" bindtap="confirmPath">继续</view>
+
+    <view wx:if="{{stage === 'list' && mode === 'temple'}}" class="list-block">
+      <view class="deck-tabs">
+        <view
+          class="deck-tab {{deckSource === 'region' ? 'on' : ''}}"
+          hover-class="press" hover-start-time="0" hover-stay-time="80"
+          data-source="region" bindtap="switchDeckSource"
+        >本区寺观</view>
+        <view
+          class="deck-tab {{deckSource === 'fav' ? 'on' : ''}}"
+          hover-class="press" hover-start-time="0" hover-stay-time="80"
+          data-source="fav" bindtap="switchDeckSource"
+        >
+          <text>我的收藏</text>
+          <text wx:if="{{favTemples.length}}" class="deck-tab-num">{{favTemples.length}}</text>
+        </view>
+      </view>
+      <view wx:if="{{deckSource === 'fav' && !deckTemples.length}}" class="deck-empty">
+        还没有收藏的寺观。在寺观介绍页点右上角的收藏，这里就能直接选。
+      </view>
+      <view class="temple-deck">
+        <view
+          class="mini-temple {{activeDeckIndex === index ? 'is-open' : ''}}"
+          hover-class="press" hover-start-time="0" hover-stay-time="80"
+          wx:for="{{deckTemples}}" wx:key="name" data-name="{{item.name}}" data-index="{{index}}" bindtap="tapTempleCard"
+          style="margin-top:{{index === 0 || index === activeDeckIndex + 1 ? 0 : -56}}rpx;z-index:{{activeDeckIndex === index ? 99 : index + 1}}"
+        >
+          <view class="mt-copy">
+            <view class="mt-top">
+              <text class="mt-place">{{item.place}}</text>
+              <text wx:if="{{item.regionName && deckSource === 'fav'}}" class="mt-region">{{item.regionName}}</text>
+              <text class="mt-num">{{index + 1}} / {{deckTemples.length}}</text>
+            </view>
+            <view class="mt-name">{{item.name}}</view>
+            <view class="mt-meta">{{item.type}} · 殿内 {{item.gods.length}} 位神明</view>
+            <view wx:if="{{item.desc}}" class="mt-desc">{{item.desc}}</view>
+          </view>
+          <view class="mt-photo"><image class="mt-img" src="{{item.img}}" mode="aspectFill" lazy-load="true" /></view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{stage === 'list' && mode === 'matter'}}" class="list-block">
+      <scroll-view scroll-x class="chips">
+        <view
+          class="chip {{matter === item ? 'selected' : ''}}" hover-class="press" hover-start-time="0" hover-stay-time="80"
+          wx:for="{{categories}}"
+          wx:key="*this"
+          data-matter="{{item}}"
+          bindtap="pickMatter"
+          style="{{matter === item ? 'background:' + theme.primary + ';color:' + theme.onPrimary + ';border-color:' + theme.primary : ''}}"
+        >{{item}}</view>
+      </scroll-view>
+      <view class="god-grid">
+        <view class="god-card" hover-class="press" hover-start-time="0" hover-stay-time="80" wx:for="{{gods}}" wx:key="name" data-name="{{item.name}}" bindtap="pickGodByEvent">
+          <view class="god-card-img"><image class="gc-img" src="{{item.img}}" mode="aspectFit" lazy-load="true" /></view>
+          <view class="god-card-name">{{item.name}}</view>
+          <view wx:if="{{item.wishText}}" class="god-card-tag">可祈 {{item.wishText}}</view>
+          <view wx:if="{{item.intro}}" class="god-card-p">{{item.intro}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{stage === 'gods'}}" class="list-block">
+      <view class="sel-temple">
+        <view class="st-seal">庙</view>
+        <view class="grow">
+          <view class="st-name">{{temple.name}}</view>
+          <view class="st-meta">{{temple.place}} · {{temple.type}}</view>
+        </view>
+        <view class="st-hint">选择一位神明</view>
+      </view>
+      <view wx:if="{{regionBorrowed}}" class="st-region-tip">这位寺观属「{{templeRegionName}}」文化区，本流程内已换成该区配色，离开后仍是本区。</view>
+      <view class="god-grid">
+        <view class="god-card" hover-class="press" hover-start-time="0" hover-stay-time="80" wx:for="{{templeGods}}" wx:key="name" data-name="{{item.name}}" bindtap="pickGodByEvent">
+          <view class="god-card-img"><image class="gc-img" src="{{item.img}}" mode="aspectFit" lazy-load="true" /></view>
+          <view class="god-card-name">{{item.name}}</view>
+          <view wx:if="{{item.wishText}}" class="god-card-tag">可祈 {{item.wishText}}</view>
+          <view wx:if="{{item.intro}}" class="god-card-p">{{item.intro}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{stage === 'templesForGod'}}" class="list-block">
+      <view class="link-back with-chev" hover-class="press" hover-start-time="0" hover-stay-time="80" bindtap="changePath">
+        <view class="chev-back"></view>
+        <text>重新选择祈愿</text>
+      </view>
+      <view class="temple-deck">
+        <view
+          class="mini-temple {{activeDeckIndexForGod === index ? 'is-open' : ''}}"
+          hover-class="press" hover-start-time="0" hover-stay-time="80"
+          wx:for="{{templesForGod}}" wx:key="name" data-name="{{item.name}}" data-index="{{index}}" bindtap="tapTempleForGodCard"
+          style="margin-top:{{index === 0 || index === activeDeckIndexForGod + 1 ? 0 : -56}}rpx;z-index:{{activeDeckIndexForGod === index ? 99 : index + 1}}"
+        >
+          <view class="mt-copy">
+            <view class="mt-top">
+              <text class="mt-place">{{item.place}}</text>
+              <text class="mt-num">{{index + 1}} / {{templesForGod.length}}</text>
+            </view>
+            <view class="mt-name">{{item.name}}</view>
+            <view class="mt-meta">{{item.type}} · 殿内 {{item.gods.length}} 位神明</view>
+            <view wx:if="{{item.desc}}" class="mt-desc">{{item.desc}}</view>
+          </view>
+          <view class="mt-photo"><image class="mt-img" src="{{item.img}}" mode="aspectFill" lazy-load="true" /></view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{stage === 'confirmed'}}" class="confirm-stage">
+      <view class="confirm-list">
+        <view class="confirm-panel">
+          <view class="cp-photo">
+            <image class="cp-img" src="{{temple.img}}" mode="aspectFill" lazy-load="true" />
+          </view>
+          <view class="cp-body">
+            <view class="cp-eyebrow">
+              <view class="cp-seal">庙</view>
+              <text>已选择的寺观</text>
+            </view>
+            <view class="cp-name">{{temple.name}}</view>
+            <view class="cp-meta">{{temple.place}} · {{temple.type}}</view>
+            <view class="cp-desc">{{temple.desc}}</view>
+          </view>
+        </view>
+
+        <view class="confirm-panel god-panel">
+          <view class="cp-god-art">
+            <image class="cp-god-img" src="{{godImg}}" mode="aspectFit" />
+          </view>
+          <view class="cp-body">
+            <view class="cp-eyebrow">
+              <view class="cp-seal wish">神</view>
+              <text>已选择的神明</text>
+            </view>
+            <view class="cp-name">{{godName}}</view>
+            <view wx:if="{{godWish}}" class="cp-wish">可祈 {{godWish}}</view>
+            <view class="cp-desc">{{godIntro}}</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="confirm-actions">
+        <view class="btn btn-primary confirm-next" hover-class="press" hover-start-time="0" hover-stay-time="80" bindtap="toStep2">确认，准备供品</view>
+        <view class="link-back center confirm-change" hover-class="press" hover-start-time="0" hover-stay-time="80" bindtap="changeSelection">返回修改选择</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 第 2 步：供品 -->
+  <view class="step-body" wx:if="{{step === 2}}">
+    <view class="rule-banner">
+      <view class="rb-seal">!</view>
+      <view class="grow">
+        <view class="rb-title">{{temple.name}} · 供品指引</view>
+        <view class="rb-p">{{ruleText}}</view>
+      </view>
+    </view>
+
+    <view class="row-between offering-tools">
+      <scroll-view scroll-x class="chips grow">
+        <view
+          class="chip {{offeringFilter === item ? 'selected' : ''}}" hover-class="press" hover-start-time="0" hover-stay-time="80"
+          wx:for="{{offeringKinds}}"
+          wx:key="*this"
+          data-kind="{{item}}"
+          bindtap="filterOffering"
+          style="{{offeringFilter === item ? 'background:' + theme.primary + ';color:' + theme.onPrimary + ';border-color:' + theme.primary : ''}}"
+        >{{item}}</view>
+      </scroll-view>
+    </view>
+    <view class="selected-count">已选 <text class="sc-num">{{chosenCount}}</text> / 9</view>
+
+    <view class="meat-note" wx:if="{{meatNote && !meatBlocked && offeringFilter === '肉食'}}">
+      <view class="mn-tag">荤食</view>
+      <view class="mn-body">
+        <view class="mn-text">{{meatNote}}</view>
+      </view>
+    </view>
+
+    <view class="offering-empty" wx:if="{{!offerings.length}}">这一类本次不开放，换一类清供，同样是一片心意。</view>
+
+    <view class="offering-grid">
+      <view
+        class="offering-card {{item.selected ? 'selected' : ''}} {{item.locked ? 'locked' : ''}} {{item.disallowed ? 'disallowed' : ''}}" hover-class="press" hover-start-time="0" hover-stay-time="80"
+        wx:for="{{offerings}}"
+        wx:key="name"
+        data-name="{{item.name}}"
+        bindtap="pickOffering"
+      >
+        <view class="oc-art" style="{{item.selected ? 'border-color:' + theme.primary : ''}}">
+          <image wx:if="{{item.art}}" class="oc-img" src="{{item.art}}" mode="aspectFit" lazy-load="true" />
+          <view wx:else class="oc-glyph" style="{{item.selected ? 'color:' + theme.primary + ';border-color:' + theme.primary : ''}}">{{item.glyph}}</view>
+          <view wx:if="{{item.locked}}" class="oc-lock">Lv.{{item.lv}}</view>
+          <view wx:if="{{item.selected}}" class="oc-check">✓</view>
+        </view>
+        <view class="oc-name">{{item.name}}</view>
+        <view class="oc-desc" wx:if="{{item.disallowed}}">{{item.disallowReason}}</view>
+        <view class="oc-desc" wx:elif="{{item.locked}}">Lv.{{item.lv}} 解锁</view>
+        <view class="oc-desc" wx:elif="{{item.desc}}">{{item.desc}}</view>
+      </view>
+    </view>
+
+    <view class="incense-picker">
+      <view class="ip-head">
+        <view class="ip-title">选一炷香</view>
+        <view class="ip-req">必选 · 限一炷</view>
+      </view>
+      <view class="ip-sub">当前福树 Lv.{{level}} · 香随等级解锁</view>
+      <view class="ip-grid">
+        <view
+          class="ip-card {{item.selected ? 'selected' : ''}} {{item.locked ? 'locked' : ''}}" hover-class="press" hover-start-time="0" hover-stay-time="80"
+          wx:for="{{incenseOptions}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="pickIncense"
+        >
+          <view class="ip-art" style="{{item.selected ? 'border-color:' + theme.primary : ''}}">
+            <image class="ip-img" src="{{item.art}}" mode="heightFix" lazy-load="true" />
+            <view wx:if="{{item.locked}}" class="ip-lock">Lv.{{item.lv}}</view>
+            <view wx:if="{{item.selected}}" class="ip-check">✓</view>
+          </view>
+          <view class="ip-name">{{item.name}}</view>
+          <view class="ip-desc {{item.locked ? 'muted' : ''}}">{{item.stateText}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="flow-footer">
+      <view class="btn btn-primary {{chosenCount && incenseId ? '' : 'btn-disabled'}}" hover-class="{{chosenCount && incenseId ? 'press' : 'none'}}" hover-start-time="0" hover-stay-time="80" bindtap="toStep3">供品备好了，去拜拜</view>
+    </view>
+  </view>
+
+  <!-- 第 3 步：诚心一拜（手持手机，连续摇晃三秒） -->
+  <view class="step-body gesture-step" wx:if="{{step === 3}}">
+    <view class="gesture-scene">
+      <view class="gesture-halo"></view>
+      <view class="gesture-art {{shaking ? 'is-shaking' : ''}} {{bowing ? 'is-bowing' : ''}}">
+        <image class="ga-img" src="{{gestureImg}}" mode="aspectFit" />
+      </view>
+    </view>
+
+    <view class="gesture-guide {{bowing ? 'is-done' : ''}}">{{bowing ? '一拜礼成' : '双手合十，把手机合在掌心'}}</view>
+    <view class="gesture-sub">{{bowing ? '香火将起，静心片刻' : shaking ? (bowTip || '继续摇晃，静心祈福') : '轻轻摇晃 3 秒，静心祈福'}}</view>
+    <view class="gesture-bar"><view class="gesture-fill" style="width: {{shakePercent}}%"></view></view>
+
+    <view class="gesture-fallback-wrap" wx:if="{{!bowing}}">
+      <view class="gesture-fallback" hover-class="press" hover-start-time="0" hover-stay-time="80" bindtap="tapBowFallback">如果不方便双手合十，可以直接点击</view>
+    </view>
+  </view>
+
+  <!-- 第 4 步：敬香（香在神像与供品之间，供品贴底） -->
+  <view class="step-body incense-screen" wx:if="{{step === 4}}" bindtap="incenseNext">
+    <view class="ritual-scene">
+      <view class="ritual-focus">
+        <view class="ritual-halo"></view>
+        <view class="ritual-shrine" wx:if="{{shrineImg}}">
+          <image class="rs-img" src="{{shrineImg}}" mode="aspectFit" />
+        </view>
+        <view class="ritual-plain" wx:elif="{{plainArt}}">
+          <image class="rp-img" src="{{godImg}}" mode="aspectFit" />
+        </view>
+        <view class="ritual-frame" wx:else>
+          <image class="ritual-img" src="{{godImg}}" mode="aspectFill" />
+        </view>
+      </view>
+
+      <view class="ritual-incense {{incensing ? 'lit' : ''}}">
+        <view class="ri-glow"></view>
+        <view class="incense-art" wx:if="{{incenseBurnArt}}">
+          <view class="ia-glow"></view>
+          <image class="ia-img" src="{{incenseBurnArt}}" mode="aspectFit" />
+          <view class="ia-smoke ia-sm1"></view>
+          <view class="ia-smoke ia-sm2"></view>
+          <view class="ia-smoke ia-sm3"></view>
+        </view>
+        <view class="ri-burner">
+          <view class="ri-sticks" wx:if="{{!incenseBurnArt}}">
+            <view class="ri-stick s1"><view class="ri-tip"></view><view class="ri-smoke sm1"></view></view>
+            <view class="ri-stick s2"><view class="ri-tip"></view><view class="ri-smoke sm2"></view></view>
+            <view class="ri-stick s3"><view class="ri-tip"></view><view class="ri-smoke sm3"></view></view>
+          </view>
+          <view class="ri-bowl" wx:if="{{!burnerImg}}"></view>
+          <image class="ri-burner-img" wx:if="{{burnerImg}}" src="{{burnerImg}}" mode="aspectFit" />
+        </view>
+      </view>
+
+      <view class="incense-caption {{incensing ? 'is-lit' : ''}}">香火已起，静心片刻</view>
+      <view class="incense-sub">心愿正在送往神明</view>
+
+      <view class="altar-stage">
+        <view class="altar-row {{row.cls}}" wx:for="{{altarRows}}" wx:for-item="row" wx:key="cls">
+          <view class="ao-item" wx:for="{{row.items}}" wx:for-item="it" wx:key="name">
+            <image wx:if="{{it.art}}" class="ao-img" src="{{it.art}}" mode="aspectFit" />
+            <view wx:else class="ao-glyph">{{it.name}}</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="incense-next" wx:if="{{incenseReady}}">
+        <view class="in-ripple"><view class="in-dot"></view></view>
+        <text class="in-text">点击画面任意位置进行下一步</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 第 5 步：心愿 -->
+  <view class="step-body wish-page" wx:if="{{step === 5}}">
+    <view class="wish-card">
+      <image class="wish-card-bg" src="/images/ui/wish-card.webp" mode="widthFix" />
+      <view class="wish-card-inner {{targetName === '亲友' ? 'has-relation' : ''}}">
+        <view class="field-label" wx:if="{{targetName === '亲友'}}">
+          <view class="fl-text">把祝福送给谁？</view>
+          <input class="field-input" placeholder="填写称呼或关系，如：妈妈" placeholder-class="ph" value="{{relation}}" maxlength="20" bindinput="onRelation" />
+        </view>
+        <view class="field-label wish-field">
+          <view class="fl-text">我的心愿</view>
+          <textarea
+            class="field-textarea wish-script"
+            placeholder="愿家人平安喜乐，愿自己从容坚定。把你的心愿写在这里……"
+            placeholder-class="wish-ph"
+            maxlength="200"
+            value="{{wish}}"
+            bindinput="onWish"
+          ></textarea>
+        </view>
+      </view>
+    </view>
+
+    <view class="wish-prompts">
+      <view class="prompt-title">灵感小笺，点一下就能用</view>
+      <view class="prompt-list">
+        <view class="template" hover-class="press" hover-start-time="0" hover-stay-time="80" wx:for="{{templates}}" wx:key="*this" data-text="{{item}}" bindtap="useTemplate">{{item}}</view>
+      </view>
+    </view>
+
+    <view class="wish-footer">
+      <view class="btn btn-primary {{canContinue ? '' : 'btn-disabled'}}" hover-class="{{canContinue ? 'press' : 'none'}}" hover-start-time="0" hover-stay-time="80" bindtap="toFinish">心愿写好了，完成祈福</view>
+    </view>
+  </view>
+
+  <!-- 第 6 步：完成 -->
+  <view class="step-body success-step" wx:if="{{step === 6}}">
+    <view class="success-emblem"><view class="se-check"></view></view>
+    <view class="success-reward">祈福完成 · 福气 +30</view>
+    <view class="success-name">{{summary.deity}} · {{summary.temple}}</view>
+
+    <view class="card">
+      <view class="panel-label">这一次的心意</view>
+      <view class="sum-row"><text class="sk">心愿</text><text class="sv">{{summary.wish}}</text></view>
+      <view class="sum-row"><text class="sk">对象</text><text class="sv">{{summary.target}}{{summary.relation ? ' · ' + summary.relation : ''}}</text></view>
+      <view class="sum-row"><text class="sk">供品</text><text class="sv">{{summary.offeringsText}}</text></view>
+      <view class="sum-row"><text class="sk">香</text><text class="sv">{{summary.incenseText}}</text></view>
+      <view class="sum-row"><text class="sk">时间</text><text class="sv">{{summary.time}}</text></view>
+    </view>
+
+    <view class="card proxy-card">
+      <view class="panel-label">让心意，再走近一点</view>
+      <view class="proxy-title">让 {{summary.temple}} 的师傅，代你在殿前上香</view>
+      <view class="proxy-price">30元 <text>/ 次</text></view>
+      <view class="proxy-actions">
+        <view class="btn btn-ghost" hover-class="press" hover-start-time="0" hover-stay-time="80" bindtap="finishAll">结束祈福</view>
+        <view class="btn btn-primary" hover-class="press" hover-start-time="0" hover-stay-time="80" bindtap="goProxy">了解代祈福</view>
+      </view>
+    </view>
+
+    <view class="success-links">
+      <view class="text-btn" hover-class="press" hover-start-time="0" hover-stay-time="80" bindtap="goHistory">看看过往的心愿<view class="chev-r"></view></view>
+    </view>
+  </view>
+
+  <view class="tab-gap"></view>
+
+  <!-- 心愿上树过场：完成祈福后，把祝福卡系到福树 -->
+  <view class="tie-screen {{wishTieOut ? 'is-out' : ''}}" wx:if="{{wishTying}}" catchtap="noop" catchtouchmove="noop">
+    <view class="tie-wash"></view>
+    <view class="tie-spark s1"></view>
+    <view class="tie-spark s2"></view>
+    <view class="tie-spark s3"></view>
+    <view class="tie-spark s4"></view>
+    <view class="tie-spark s5"></view>
+    <view class="tie-spark s6"></view>
+
+    <view class="tie-copy">
+      <view class="tie-eyebrow">心愿正在上树</view>
+      <view class="tie-title">把心愿，系上福树</view>
+      <view class="tie-sub">红绳系好，福气就会慢慢长出来</view>
+    </view>
+
+    <view class="tie-stage">
+      <view class="tie-halo"></view>
+      <image class="tie-tree" src="/images/tree/fortune-tree.webp" mode="widthFix" />
+      <view class="tie-branch-glow"></view>
+      <view class="tie-card">
+        <image class="tie-card-img" src="/images/ui/wish-card.webp" mode="widthFix" />
+        <view class="tie-card-wish">{{wishTieText}}</view>
+      </view>
+      <view class="tie-pin"></view>
+    </view>
+  </view>
+
+</view>

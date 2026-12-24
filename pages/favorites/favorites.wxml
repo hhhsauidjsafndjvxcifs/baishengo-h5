@@ -1,0 +1,53 @@
+<view class="page pad fav-page" style="{{theme.vars}}">
+  <view class="head">
+    <view class="h1">收藏寺观</view>
+    <view class="head-sub" wx:if="{{count}}">共 {{count}} 处 · 点开可在寺观页拜一拜</view>
+  </view>
+
+  <view class="temple-list" wx:if="{{count}}">
+    <view
+      class="temple-card"
+      wx:for="{{list}}"
+      wx:key="name"
+      data-name="{{item.name}}"
+      data-region="{{item.regionName}}"
+      hover-class="press"
+      hover-start-time="0"
+      hover-stay-time="80"
+      bindtap="openTemple"
+    >
+      <view class="tc-photo">
+        <image class="tc-img" src="{{item.img}}" mode="aspectFill" lazy-load="true" />
+        <view class="tc-region">{{item.regionName}}</view>
+        <view class="photo-tag">{{item.type}}</view>
+      </view>
+      <view class="tc-body">
+        <view class="row-between">
+          <view class="tc-name">{{item.name}}</view>
+          <view class="chev dark"></view>
+        </view>
+        <view class="tc-place">{{item.place}}</view>
+        <view class="tc-foot">
+          <text class="tag">{{item.type}}</text>
+          <text
+            class="unfav"
+            data-name="{{item.name}}"
+            catchtap="removeFav"
+            hover-class="unfav-press"
+            hover-start-time="0"
+            hover-stay-time="80"
+          >取消收藏</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-box" wx:else>
+    <view class="es-seal">藏</view>
+    <view class="es-title">还没有收藏的寺观</view>
+    <view class="es-sub">在「一方寺观」点图片左上角的星标即可收藏。拜拜时能在「我的收藏」里直接选，跨文化区也行。</view>
+    <view class="btn btn-primary es-btn" hover-class="btn-hover" bindtap="goTemples">去一方寺观看看</view>
+  </view>
+
+  <view class="foot-note">收藏只保存在这台手机上，换设备或清除数据会丢失。</view>
+</view>

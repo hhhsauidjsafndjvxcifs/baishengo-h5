@@ -1,0 +1,101 @@
+<view class="home" style="{{theme.vars}}; background: {{theme.primary}}; padding-top: {{top}}px;">
+  <view class="hnav" style="height: {{navHeight}}px;">
+    <image class="wordmark-logo" src="/images/brand/logo.webp" mode="heightFix" />
+  </view>
+
+  <view class="greeting">
+    <view class="grow">
+      <view class="h1 h1-light">心有所愿，福有所应</view>
+    </view>
+    <view
+      class="scan-btn"
+      hover-class="scan-press"
+      hover-start-time="0"
+      hover-stay-time="80"
+      bindtap="onScan"
+      aria-label="扫一扫寺观二维码"
+    >
+      <view class="scan-glyph"></view>
+      <text class="scan-text">扫一扫</text>
+    </view>
+  </view>
+
+  <!-- 老式日历纸：日期、宜忌、周历与民俗小记都排在同一张纸上 -->
+  <view class="almanac calendar-sheet">
+    <image class="cal-bg" src="/images/calendar/old-calendar.webp" mode="widthFix" />
+
+    <view class="cal-topline">
+      <text>岁次 {{ganZhi}}</text>
+      <text>{{weather.condition}} {{weather.temperature}}°C</text>
+    </view>
+
+    <view class="cal-main">
+      <view class="al-top">
+        <view class="al-date">
+          <view class="al-day">{{sel.dayText}}</view>
+          <view class="al-side">
+            <view class="al-meta">{{sel.month + 1}} 月 · {{weekText}}</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="al-rows">
+        <view class="al-row">
+          <view class="al-badge yi">宜</view>
+          <text class="al-text">{{yiText}}</text>
+        </view>
+        <view class="al-row">
+          <view class="al-badge ji">忌</view>
+          <text class="al-text">{{jiText}}</text>
+        </view>
+      </view>
+
+      <view class="al-week">
+        <view
+          class="tap-card awd {{item.selected ? 'on' : ''}}"
+          wx:for="{{weekDays}}"
+          wx:key="key"
+          data-key="{{item.key}}"
+          hover-class="tap-press" hover-start-time="0" hover-stay-time="80"
+          bindtap="pickWeek"
+        >
+          <text class="awd-label">{{item.label}}</text>
+          <text class="awd-num">{{item.num}}</text>
+        </view>
+      </view>
+
+    </view>
+
+    <view class="cal-culture" bindtap="openCulture">
+      <view class="cal-culture-chev"></view>
+      <view class="cn-list">
+        <view class="cn-item" wx:for="{{teasers}}" wx:key="t">
+          <text class="cn-month">{{item.m}}</text>
+          <text class="cn-name">{{item.t}}</text>
+        </view>
+      </view>
+      <view class="cn-phrase">「{{phrase.text}}」 · {{phrase.mean}}</view>
+    </view>
+  </view>
+
+  <view class="callout">
+    <view class="pray-btn" hover-class="pray-hover" bindtap="goPray">
+      <text>开始拜神之旅</text>
+    </view>
+  </view>
+
+  <view class="flex-fill"></view>
+
+  <view class="proxy-board" wx:if="{{proxyOrders.length}}">
+    <view class="tap-card pb-entry" hover-class="tap-press" hover-start-time="0" hover-stay-time="80" bindtap="goProxyOrders">
+      <view class="pb-seal"><view class="pb-ico"></view></view>
+      <view class="grow">
+        <view class="pb-title">代祈福进度</view>
+        <view class="pb-entry-sub">{{proxySub}}</view>
+      </view>
+      <view class="chev"></view>
+    </view>
+  </view>
+
+  <view class="tab-gap"></view>
+</view>
