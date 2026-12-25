@@ -148,8 +148,8 @@ img { display: block; max-width: 100%; }
 .sv { -webkit-overflow-scrolling: touch; }
 .sv-x { overflow-x: auto; overflow-y: hidden; }
 .sv-y { overflow-y: auto; overflow-x: hidden; }
-.sv::-webkit-scrollbar, .scroll::-webkit-scrollbar { display: none; }
-.sv { scrollbar-width: none; }
+.sv::-webkit-scrollbar, .sv-x::-webkit-scrollbar, .sv-y::-webkit-scrollbar, .scroll::-webkit-scrollbar { width: 0; height: 0; display: none; }
+.sv, .sv-x, .sv-y { scrollbar-width: none; }
 picker { display: block; }
 textarea { resize: none; }
 video { display: block; max-width: 100%; }
@@ -164,6 +164,24 @@ video { display: block; max-width: 100%; }
 /* 桌面机身壳已含 48px 模拟状态栏，流程自定义头部不再叠加业务状态栏留白，避免内容被下移裁切 */
 @media (min-width: 480px) {
   .wx-page[data-p="pkgFlow/pages/flow/flow"] .flow-head { padding-top: 10rpx !important; }
+}
+
+/* 联系客服：整页 flex、消息区内部滚动。H5 模拟导航栏在滚动容器之外占位，
+   源码 100vh 被编译成含导航栏的 --app-h，会把底部快捷问题与输入栏顶出机身；
+   改为相对滚动容器铺满，让消息区收缩、输入栏完整贴底（仅 H5，不影响微信端）。 */
+.wx-page[data-p="pages/service/service"] { height: 100%; }
+.wx-page[data-p="pages/service/service"] .svc {
+  height: 100%;
+  /* 根节点同时带全局 .page，其 min-height:100vh 会把页面重新撑成含导航栏的整屏高，需一并解除 */
+  min-height: 0;
+}
+/* 源码输入框无边框（微信原生默认无边框），去掉 H5 浏览器默认立体边框与聚焦轮廓 */
+.wx-page[data-p="pages/service/service"] .svc-input,
+.wx-page[data-p="pages/service/service"] .svc-input:focus {
+  border: 0;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 /* 模拟原生 switch */
