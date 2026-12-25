@@ -641,7 +641,7 @@
         }
         const back = nav.querySelector(".nav-back");
         const isTab = tabPaths.has(inst.__key);
-        back.style.visibility = !isTab && stack.length > 1 ? "visible" : "hidden";
+        back.style.visibility = !isTab ? "visible" : "hidden";
       }
       function showOnly(pane) {
         Array.prototype.forEach.call(stageEl.children, (c) => {
@@ -777,7 +777,11 @@
           history.replaceState({ n: 1 }, "", "#" + path);
         },
         navigateBack(delta) {
-          const n = Math.max(1, delta || 1);
+          if (stack.length <= 1) {
+            R.switchTab("/pages/home/home");
+            return;
+          }
+          const n = Math.min(Math.max(1, delta || 1), stack.length - 1);
           popEntries(n);
           if (history.state && history.state.n > 1) {
             histLock = true;
