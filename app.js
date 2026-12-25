@@ -433,15 +433,17 @@
         };
         return inst;
       }
+      var renderHoldUntil = 0;
       function scheduleRender(inst, cb) {
-        if (inst.__renderScheduled) {
-          if (cb) inst.__cbs.push(cb);
-          return;
-        }
-        inst.__renderScheduled = true;
         inst.__cbs = inst.__cbs || [];
         if (cb) inst.__cbs.push(cb);
-        Promise.resolve().then(() => {
+        if (inst.__renderScheduled) return;
+        inst.__renderScheduled = true;
+        const flush = () => {
+          if (Date.now() < renderHoldUntil) {
+            setTimeout(flush, 30);
+            return;
+          }
           inst.__renderScheduled = false;
           renderInto(inst);
           const cbs = inst.__cbs || [];
@@ -453,7 +455,8 @@
               console.error(e);
             }
           });
-        });
+        };
+        Promise.resolve().then(flush);
       }
       function renderInto(inst) {
         const pageEl = inst.__pane && inst.__pane.querySelector(".wx-page");
@@ -890,6 +893,21 @@
       }
       var longPressFiredAt = 0;
       function bindEvents() {
+        const HOLD_TAP_SEL = "[data-tap],[data-picker-mode],.nav-back,.tab-item";
+        stageEl.addEventListener("pointerdown", (e) => {
+          if (e.target.closest && e.target.closest(HOLD_TAP_SEL)) {
+            renderHoldUntil = Date.now() + 600;
+          }
+        }, { passive: true, capture: true });
+        window.addEventListener("pointerup", () => {
+          if (renderHoldUntil) renderHoldUntil = Date.now() + 120;
+        }, { passive: true, capture: true });
+        window.addEventListener("pointercancel", () => {
+          renderHoldUntil = 0;
+        }, { passive: true });
+        window.addEventListener("click", () => {
+          renderHoldUntil = 0;
+        }, { capture: true });
         let hoverEl = null, hoverAddTimer = 0, hoverRemoveTimer = 0;
         const hoverClasses = (el) => {
           const raw = el.getAttribute("data-hover-class");
