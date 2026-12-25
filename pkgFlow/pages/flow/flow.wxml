@@ -361,7 +361,8 @@
     <view class="ritual-scene">
       <view class="ritual-focus">
         <view class="ritual-halo"></view>
-        <view class="ritual-shrine" wx:if="{{shrineImg}}">
+        <view class="ritual-shrine {{shrineFrame ? 'has-frame' : ''}}" wx:if="{{shrineImg}}">
+          <image class="rs-frame" wx:if="{{shrineFrame}}" src="{{shrineFrame}}" mode="aspectFit" />
           <image class="rs-img" src="{{shrineImg}}" mode="aspectFit" />
         </view>
         <view class="ritual-plain" wx:elif="{{plainArt}}">

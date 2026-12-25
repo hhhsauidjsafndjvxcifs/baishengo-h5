@@ -51,9 +51,27 @@ const ART = {
   },
 };
 
+// 三类空神龛框（屋檐/立柱/龛座），神像叠放在中间留白区
+const FRAME = {
+  buddhist: "/pkgFlow/images/shrines/buddhist.png",
+  tao: "/pkgFlow/images/shrines/tao.png",
+  folk: "/pkgFlow/images/shrines/folk.png",
+};
+
+function categoryOf(name) {
+  if (!name) return "folk";
+  if (ART.buddhist[name]) return "buddhist";
+  if (ART.tao[name]) return "tao";
+  return "folk";
+}
+
 function forDeity(name) {
   if (!name) return "";
   return ART.buddhist[name] || ART.tao[name] || ART.folk[name] || "";
 }
 
-module.exports = { ART, forDeity };
+function frameFor(name) {
+  return FRAME[categoryOf(name)] || "";
+}
+
+module.exports = { ART, FRAME, forDeity, frameFor, categoryOf };

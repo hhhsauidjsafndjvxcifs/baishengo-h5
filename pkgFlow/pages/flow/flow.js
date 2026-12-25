@@ -130,6 +130,7 @@ Page({
     godImg: "",
     godWish: "",
     shrineImg: "",
+    shrineFrame: "",
     plainArt: false,
     godIntro: "",
     // 第 2 步
@@ -677,6 +678,7 @@ Page({
       // 寺观专属插图只出素像，不再叠神龛
       plainArt: ownArt,
       shrineImg: ownArt ? "" : shrineArt.forDeity(name),
+      shrineFrame: ownArt ? "" : shrineArt.frameFor(name),
       godIntro: d ? d.intro : data.godInfo[name] || "承载一方民俗记忆。",
       title: this.data.mode === "matter" ? TITLES[1] : "确认寺观及神明",
       subtitle:

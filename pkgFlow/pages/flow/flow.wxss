@@ -1472,6 +1472,30 @@
   filter: drop-shadow(0 16rpx 26rpx rgba(86, 8, 32, 0.26));
 }
 
+/* 有神龛框时：框满铺，神像收进龛内留白区（比例按龛图内沿标定） */
+.ritual-shrine.has-frame {
+  width: 452rpx;
+  height: 520rpx;
+}
+
+.ritual-shrine.has-frame .rs-frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.ritual-shrine.has-frame .rs-img {
+  position: absolute;
+  left: 15%;
+  top: 19%;
+  width: 70%;
+  height: 68%;
+  z-index: 2;
+}
+
 /* 寺观专属素像：不加神龛、不加圆拱粉底，只给透明图一层投影 */
 .ritual-plain {
   position: relative;
