@@ -1010,6 +1010,105 @@
   color: var(--ink-mute, #bda3ab);
 }
 
+/* ---------- 右卡：供品偏好（由下方独立卡片迁入） ---------- */
+.quick-offer {
+  background: #ffffff;
+  border: 1rpx solid var(--line-soft, #F4C7D9);
+  color: var(--ink, #33121d);
+  justify-content: flex-start;
+}
+
+.qo-head {
+  flex-shrink: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.qo-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.qo-total {
+  font-size: 17rpx;
+  color: var(--ink-mute, #bda3ab);
+}
+
+.qo-scroll {
+  flex: 1;
+  min-height: 0;
+  margin-top: 4rpx;
+  scrollbar-width: none;
+}
+
+.qo-scroll::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+.quick-offer .offer-row {
+  padding: 6rpx 0;
+}
+
+.quick-offer .offer-name {
+  font-size: 21rpx;
+}
+
+.quick-offer .offer-count {
+  font-size: 16rpx;
+}
+
+.quick-offer .offer-track {
+  height: 6rpx;
+  margin-top: 4rpx;
+}
+
+.quick-offer .offer-more {
+  margin-top: 8rpx;
+  font-size: 15rpx;
+}
+
+.qo-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 19rpx;
+  line-height: 1.6;
+  color: var(--ink-mute, #bda3ab);
+}
+
+/* ---------- 心愿节奏：最早 / 最晚祈福时间 ---------- */
+.rhythm-range {
+  margin-top: 16rpx;
+  padding-top: 14rpx;
+  border-top: 1rpx solid var(--tint, #FAE9F0);
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.rr-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rr-label {
+  font-size: 18rpx;
+  color: var(--ink-3, #8c6c75);
+}
+
+.rr-time {
+  font-size: 19rpx;
+  color: var(--ink, #33121d);
+  font-variant-numeric: tabular-nums;
+}
+
 @keyframes rhythmPanelIn {
   from {
     opacity: 0;

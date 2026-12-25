@@ -47,13 +47,31 @@
         <text class="rm-cap">累计 {{count}}</text>
       </view>
     </view>
-    <view class="quick quick-temple tap-card" hover-class="quick-press" hover-start-time="0" hover-stay-time="80" bindtap="goTemples">
-      <text class="quick-ghost">观</text>
-      <view class="quick-copy">
-        <view class="quick-title">去寺观看看</view>
-        <view class="quick-sub">找一座有缘的寺观</view>
+    <view class="quick quick-offer">
+      <view class="qo-head">
+        <text class="qo-title">供品偏好</text>
+        <text class="qo-total">{{offeringTotal}} 份</text>
       </view>
-      <view class="quick-arrow light">→</view>
+
+      <scroll-view scroll-y class="qo-scroll" wx:if="{{offeringRows.length}}">
+        <view class="offer-row" wx:for="{{offeringRows}}" wx:key="name">
+          <view class="offer-rank {{item.isTop ? 'is-top' : ''}}">{{item.rank}}</view>
+          <view class="offer-main">
+            <view class="offer-line">
+              <text class="offer-name">{{item.name}}</text>
+              <text class="offer-count">{{item.count}} 次</text>
+            </view>
+            <view class="offer-track">
+              <view class="offer-fill {{item.isTop ? 'is-top' : ''}}" style="width:{{item.width}}%"></view>
+            </view>
+          </view>
+        </view>
+        <view class="offer-more" wx:if="{{offeringMore}}">还有 {{offeringMore}} 种供品没有列出</view>
+      </scroll-view>
+
+      <view class="qo-empty" wx:else>
+        <text>还没有供品记录</text>
+      </view>
     </view>
   </view>
 
@@ -83,37 +101,6 @@
 
       <view class="wc-foot">
         <text class="wc-note">字越大，心越常念</text>
-      </view>
-    </view>
-
-    <view class="offer-card">
-      <view class="wc-head">
-        <view class="grow">
-          <view class="wc-title">供品偏好</view>
-          <view class="wc-sub">按带过的次数排一排</view>
-        </view>
-        <view class="wc-pill">{{offeringTotal}} 份</view>
-      </view>
-
-      <view class="offer-list" wx:if="{{offeringRows.length}}">
-        <view class="offer-row" wx:for="{{offeringRows}}" wx:key="name">
-          <view class="offer-rank {{item.isTop ? 'is-top' : ''}}">{{item.rank}}</view>
-          <view class="offer-main">
-            <view class="offer-line">
-              <text class="offer-name">{{item.name}}</text>
-              <text class="offer-count">{{item.count}} 次</text>
-            </view>
-            <view class="offer-track">
-              <view class="offer-fill {{item.isTop ? 'is-top' : ''}}" style="width:{{item.width}}%"></view>
-            </view>
-          </view>
-        </view>
-        <view class="offer-more" wx:if="{{offeringMore}}">还有 {{offeringMore}} 种供品没有列出</view>
-      </view>
-
-      <view class="offer-empty" wx:else>
-        <text class="ce-char">供</text>
-        <text class="ce-text">还没有供品记录，下一次祈福会留在这里</text>
       </view>
     </view>
   </view>
@@ -156,6 +143,17 @@
         <view class="rhythm-metric">
           <text class="rhythm-metric-num">{{templeCount}}</text>
           <text class="rhythm-metric-cap">寺观</text>
+        </view>
+      </view>
+
+      <view class="rhythm-range" wx:if="{{earliestTime || latestTime}}">
+        <view class="rr-row">
+          <text class="rr-label">最早祈福</text>
+          <text class="rr-time">{{earliestTime}}</text>
+        </view>
+        <view class="rr-row">
+          <text class="rr-label">最晚祈福</text>
+          <text class="rr-time">{{latestTime}}</text>
         </view>
       </view>
     </view>

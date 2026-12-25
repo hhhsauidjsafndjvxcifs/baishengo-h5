@@ -459,6 +459,8 @@ Page({
     filter: "全部",
     showBook: false,
     showRhythm: false,
+    earliestTime: "",
+    latestTime: "",
   },
 
   onShow() {
@@ -568,6 +570,13 @@ Page({
     const wishWords = wishTreeOf(list);
     const offerStats = offeringStatsOf(list);
 
+    const timeList = list
+      .map(function (b) { return b.time || ""; })
+      .filter(Boolean)
+      .sort();
+    const earliestTime = timeList.length ? timeList[0].slice(0, 16) : "";
+    const latestTime = timeList.length ? timeList[timeList.length - 1].slice(0, 16) : "";
+
     this.setData({
       name: USERNAME,
       greeting: greetingOf(now.getHours()),
@@ -587,6 +596,8 @@ Page({
       matters: matters,
       filter: filter,
       fortune: store.get("fortune"),
+      earliestTime: earliestTime,
+      latestTime: latestTime,
     });
   },
 

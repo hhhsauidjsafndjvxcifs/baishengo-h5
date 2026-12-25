@@ -28,12 +28,13 @@ body { display: grid; place-items: center; overflow: hidden; transition: backgro
 @media (min-width: 480px) {
   /* 桌面机身外背景为纯色，由运行时按当前页面/文化区主色写入 --ambient */
 
-  /* 钛金属机身 */
+  /* 钛金属机身：高度受视口高/宽共同约束，宽度按机身比例自适应，避免矮窗口压扁屏幕 */
   #device {
     display: flex;
     position: relative;
     padding: 12px;
-    height: min(868px, 96vh);
+    height: min(868px, 96vh, calc((100vw - 32px) * 868 / 414));
+    aspect-ratio: 414 / 868;
     border-radius: 64px;
     background: linear-gradient(145deg, #414145 0%, #171719 34%, #2e2e32 58%, #0b0b0c 100%);
     box-shadow:
@@ -51,7 +52,7 @@ body { display: grid; place-items: center; overflow: hidden; transition: backgro
   #device::after  { right: -3px; top: 214px; width: 4px; height: 96px; }
 
   #phone {
-    width: min(390px, calc(100vw - 48px));
+    width: 100%;
     height: 100%;
     border-radius: 52px;
     box-shadow:
@@ -150,8 +151,20 @@ img { display: block; max-width: 100%; }
 .sv::-webkit-scrollbar, .scroll::-webkit-scrollbar { display: none; }
 .sv { scrollbar-width: none; }
 picker { display: block; }
+textarea { resize: none; }
 video { display: block; max-width: 100%; }
 .wx-picker { cursor: pointer; }
+
+/* H5 专属：寺观详情不展示内容流末尾的“在此寺观拜一拜”按钮（微信端保留原入口） */
+.wx-page[data-p="pkgFlow/pages/temple/temple"] .pray-btn { display: none !important; }
+
+/* 福树过场图按设计为 1040rpx 超宽、负偏移水平居中，不能被全局 img max-width 压回屏宽 */
+.wx-page[data-p="pkgFlow/pages/flow/flow"] .tie-tree { max-width: none; }
+
+/* 桌面机身壳已含 48px 模拟状态栏，流程自定义头部不再叠加业务状态栏留白，避免内容被下移裁切 */
+@media (min-width: 480px) {
+  .wx-page[data-p="pkgFlow/pages/flow/flow"] .flow-head { padding-top: 10rpx !important; }
+}
 
 /* 模拟原生 switch */
 switch {
@@ -12273,6 +12286,105 @@ switch[checked]::after { transform: translateX(20px); }
   margin-top: calc(3*var(--rpx));
   font-size: calc(16*var(--rpx));
   color: var(--ink-mute, #bda3ab);
+}
+
+/* ---------- 右卡：供品偏好（由下方独立卡片迁入） ---------- */
+[data-p="pkgRegion/pages/history/history"] .quick-offer {
+  background: #ffffff;
+  border: calc(1*var(--rpx)) solid var(--line-soft, #F4C7D9);
+  color: var(--ink, #33121d);
+  justify-content: flex-start;
+}
+
+[data-p="pkgRegion/pages/history/history"] .qo-head {
+  flex-shrink: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+[data-p="pkgRegion/pages/history/history"] .qo-title {
+  font-size: calc(26*var(--rpx));
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+[data-p="pkgRegion/pages/history/history"] .qo-total {
+  font-size: calc(17*var(--rpx));
+  color: var(--ink-mute, #bda3ab);
+}
+
+[data-p="pkgRegion/pages/history/history"] .qo-scroll {
+  flex: 1;
+  min-height: 0;
+  margin-top: calc(4*var(--rpx));
+  scrollbar-width: none;
+}
+
+[data-p="pkgRegion/pages/history/history"] .qo-scroll::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+[data-p="pkgRegion/pages/history/history"] .quick-offer .offer-row {
+  padding: calc(6*var(--rpx)) 0;
+}
+
+[data-p="pkgRegion/pages/history/history"] .quick-offer .offer-name {
+  font-size: calc(21*var(--rpx));
+}
+
+[data-p="pkgRegion/pages/history/history"] .quick-offer .offer-count {
+  font-size: calc(16*var(--rpx));
+}
+
+[data-p="pkgRegion/pages/history/history"] .quick-offer .offer-track {
+  height: calc(6*var(--rpx));
+  margin-top: calc(4*var(--rpx));
+}
+
+[data-p="pkgRegion/pages/history/history"] .quick-offer .offer-more {
+  margin-top: calc(8*var(--rpx));
+  font-size: calc(15*var(--rpx));
+}
+
+[data-p="pkgRegion/pages/history/history"] .qo-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: calc(19*var(--rpx));
+  line-height: 1.6;
+  color: var(--ink-mute, #bda3ab);
+}
+
+/* ---------- 心愿节奏：最早 / 最晚祈福时间 ---------- */
+[data-p="pkgRegion/pages/history/history"] .rhythm-range {
+  margin-top: calc(16*var(--rpx));
+  padding-top: calc(14*var(--rpx));
+  border-top: calc(1*var(--rpx)) solid var(--tint, #FAE9F0);
+  display: flex;
+  flex-direction: column;
+  gap: calc(10*var(--rpx));
+}
+
+[data-p="pkgRegion/pages/history/history"] .rr-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+[data-p="pkgRegion/pages/history/history"] .rr-label {
+  font-size: calc(18*var(--rpx));
+  color: var(--ink-3, #8c6c75);
+}
+
+[data-p="pkgRegion/pages/history/history"] .rr-time {
+  font-size: calc(19*var(--rpx));
+  color: var(--ink, #33121d);
+  font-variant-numeric: tabular-nums;
 }
 
 @keyframes rhythmPanelIn {
