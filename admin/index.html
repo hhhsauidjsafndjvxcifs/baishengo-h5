@@ -1,0 +1,1372 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f7f6">
+<title>拜神GO · 寺庙运营台</title>
+<style>
+:root{--primary:#286D74;--primary2:#205A60;--accent:#F2C34F;--paper:#fff;--canvas:#F1F6F6;--tint:#E4F0EF;--ink:#283638;--muted:#7C898A;--line:#E5ECEB;--warm:#E8A280;--shadow:0 10px 28px #263f4010;--radius:16px}
+body[data-theme="chaoshan"]{--primary:#DE0050;--primary2:#BA0645;--accent:#FFDA42;--canvas:#FDEEF4;--tint:#F9DCE7;--warm:#E74738}
+body[data-theme="minnan"]{--primary:#229BC2;--primary2:#18799D;--accent:#E74738;--canvas:#F1F8FB;--tint:#DEF0F7;--warm:#E74738}
+body[data-theme="kejia"]{--primary:#286D74;--primary2:#205A60;--accent:#F2C34F;--canvas:#F1F6F6;--tint:#E4F0EF;--warm:#BD6844}
+body[data-theme="jiangzhe"]{--primary:#257D58;--primary2:#1D6247;--accent:#D9CC86;--canvas:#F1F7F4;--tint:#E2EFE8;--warm:#BC8368}
+body[data-theme="lianghu"]{--primary:#272830;--primary2:#16171D;--accent:#E74738;--canvas:#F1F1F2;--tint:#E6E6E8;--warm:#E74738}
+body[data-theme="bashu"]{--primary:#2C9A70;--primary2:#237D5B;--accent:#BD6844;--canvas:#E8F6F6;--tint:#D9EFEB;--warm:#BD6844}
+body[data-theme="huabei"]{--primary:#C57A31;--primary2:#985A24;--accent:#A31E32;--canvas:#F8F6F2;--tint:#F1E7DC;--warm:#A31E32}
+body[data-theme="xibei"]{--primary:#E8B53E;--primary2:#BD8D25;--accent:#A7412E;--canvas:#FFFAF2;--tint:#FBF0D8;--warm:#A7412E}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;transition:background .3s}button,input,select,textarea{font:inherit}button{cursor:pointer}svg{display:block}
+#login{min-height:100vh;display:grid;grid-template-columns:minmax(300px,1fr) minmax(420px,520px);background:var(--canvas)}
+.login-brand{padding:34px 5vw 44px;background:linear-gradient(145deg,var(--primary) 0%,var(--primary2) 100%);color:#fff;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.login-brand:before,.login-brand:after{content:"";position:absolute;border-radius:50%;border:1px solid #ffffff25;width:460px;height:460px;right:-130px;top:19%;box-shadow:0 0 0 38px #ffffff0a,0 0 0 86px #ffffff08}
+.login-brand:after{width:310px;height:310px;right:6%;top:27%;box-shadow:none}
+.brand-logo{display:flex;align-items:center;gap:11px;font-weight:750;font-size:17px;letter-spacing:.3px;position:relative;z-index:1}.logo-mark{width:40px;height:40px;border-radius:13px;background:#ffffff22;display:grid;place-items:center;border:1px solid #ffffff44}.brand-logo small{display:block;font-size:9px;letter-spacing:1.6px;font-weight:500;color:#ffffffb8}
+.login-copy{position:relative;z-index:1;margin:auto 0;max-width:560px}.login-copy .overline{font-size:11px;letter-spacing:2px;color:#ffffffb7}.login-copy h1{font-size:clamp(34px,4.3vw,58px);line-height:1.25;font-weight:650;letter-spacing:1px;margin:17px 0 13px}.login-copy p{font-size:14px;max-width:420px;line-height:1.9;color:#ffffffcf;margin:0}.login-points{display:flex;gap:22px;margin-top:34px;color:#ffffffdf;font-size:12px}.login-points span{display:flex;align-items:center;gap:7px}.login-points i{width:6px;height:6px;border-radius:50%;background:var(--accent)}.palette-preview{position:relative;z-index:1;display:flex;gap:7px;margin-top:auto}.palette-preview i{width:26px;height:5px;border-radius:4px;background:var(--accent)}.palette-preview i:nth-child(2){background:#fff9}.palette-preview i:nth-child(3){background:#fff5}.login-card-wrap{display:grid;place-items:center;padding:35px}.login-card{width:min(100%,390px)}.login-card h2{font-size:26px;margin:0 0 6px;letter-spacing:.2px}.login-card>p{color:var(--muted);font-size:13px;margin:0 0 27px}.form-field{margin-bottom:16px}.form-field label{display:block;font-size:12px;color:#566567;font-weight:600;margin-bottom:7px}.input-wrap{position:relative}.input-wrap svg{position:absolute;left:13px;top:12px;width:17px;height:17px;stroke:#90a0a0;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.form-field input,.form-field select{width:100%;height:43px;border-radius:10px;border:1px solid #dce5e3;background:#fff;color:var(--ink);outline:0;padding:0 12px 0 40px}.form-field input:focus,.form-field select:focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 12%,transparent)}.form-field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#849293 50%),linear-gradient(135deg,#849293 50%,transparent 50%);background-position:calc(100% - 17px) 18px,calc(100% - 12px) 18px;background-size:5px 5px;background-repeat:no-repeat}.login-btn{width:100%;height:46px;border:0;border-radius:11px;background:var(--primary);color:#fff;font-weight:650;margin-top:6px;box-shadow:0 7px 16px color-mix(in srgb,var(--primary) 23%,transparent);transition:.2s}.login-btn:hover{background:var(--primary2);transform:translateY(-1px)}.login-foot{margin-top:18px;color:#94a0a0;font-size:10px;text-align:center}.culture-color{display:flex;align-items:center;gap:8px;padding:11px 12px;background:#fff;border:1px solid #e5ecea;border-radius:10px;margin-top:17px;font-size:11px;color:#778586}.color-dot{width:10px;height:10px;border-radius:50%;background:var(--primary)}.culture-color strong{margin-left:auto;color:#59696a;font-weight:600}
+#workspace{display:none;min-height:100vh}.shell{min-height:100vh;display:flex}.side{width:242px;flex:none;background:#fff;border-right:1px solid var(--line);height:100vh;position:sticky;top:0;padding:22px 13px 15px;display:flex;flex-direction:column}.side-brand{display:flex;gap:10px;align-items:center;padding:0 10px 23px;font-size:15px;font-weight:750}.side-brand .logo-mark{background:var(--primary);color:#fff;border:0;width:36px;height:36px}.side-brand small{display:block;font-size:9px;letter-spacing:1.2px;color:#96a2a2;font-weight:500;margin-top:1px}.temple-select{margin:0 4px 22px;padding:11px;background:#fafcfb;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;gap:9px;cursor:pointer}.temple-select .seal{width:32px;height:32px;border-radius:10px;background:var(--tint);color:var(--primary);display:grid;place-items:center}.temple-select b{font-size:12px}.temple-select small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.temple-select .down{margin-left:auto;color:#849293}.nav-label{color:#a0abab;font-size:10px;letter-spacing:1.3px;padding:0 12px;margin:0 0 7px}.nav{border:0;width:100%;display:flex;align-items:center;gap:11px;text-align:left;background:transparent;color:#657577;border-radius:10px;padding:10px 11px;margin:2px 0;font-size:13px;transition:.15s}.nav:hover{background:var(--canvas);color:var(--primary)}.nav.active{background:var(--tint);color:var(--primary2);font-weight:650}.nav svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.nav .badge{margin-left:auto;border-radius:20px;padding:1px 6px;color:#fff;background:var(--warm);font-size:9px}.side-sep{height:1px;background:var(--line);margin:12px 8px}.side-foot{margin-top:auto}.help{background:var(--canvas);border-radius:12px;padding:12px;margin:10px 4px 14px;font-size:11px;color:#728183}.help b{display:flex;align-items:center;gap:7px;color:#465b5d;margin-bottom:4px}.help svg{width:15px;height:15px;stroke:var(--primary);fill:none;stroke-width:1.7}.operator{display:flex;align-items:center;gap:9px;border-top:1px solid var(--line);padding:14px 5px 0}.avatar{width:32px;height:32px;border-radius:50%;background:var(--tint);color:var(--primary2);display:grid;place-items:center;font-weight:700;font-size:11px}.operator b{font-size:11px}.operator small{display:block;color:#8e9a9b;font-size:9px;margin-top:1px}.operator .dots{margin-left:auto;color:#849192}
+.main{flex:1;min-width:0}.topbar{height:65px;background:#ffffffed;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 32px}.crumb{font-size:12px;color:#93a0a0}.crumb b{color:#3a4c4e;font-weight:650}.demo{display:inline-block;margin-left:9px;border-radius:18px;padding:4px 8px;background:var(--tint);color:var(--primary);font-size:9px}.tools{display:flex;align-items:center;gap:10px}.top-search{display:flex;align-items:center;gap:7px;width:198px;background:#f5f8f7;border:1px solid #edf1ef;border-radius:9px;padding:7px 10px}.top-search svg{width:15px;height:15px;stroke:#849393;fill:none;stroke-width:1.8}.top-search input{border:0;background:transparent;outline:0;width:100%;font-size:11px}.area-select{border:1px solid var(--line);background:#fff;padding:7px 9px;border-radius:9px;color:#657577;font-size:10px}.area-tag{display:flex;align-items:center;gap:7px;background:var(--tint);color:var(--primary);border-radius:9px;padding:7px 10px;font-size:10px;font-weight:650;white-space:nowrap}.area-tag i{width:7px;height:7px;border-radius:50%;background:var(--accent)}.auto-area{height:38px;display:flex;align-items:center;padding:0 10px;background:var(--canvas);border:1px solid var(--line);border-radius:9px;color:var(--primary);font-size:11px;font-weight:650}.notice{width:32px;height:32px;border:1px solid var(--line);border-radius:9px;background:#fff;color:#758485;display:grid;place-items:center;position:relative}.notice svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8}.notice:after{content:"";position:absolute;width:6px;height:6px;right:5px;top:5px;border-radius:50%;background:var(--warm);border:1px solid #fff}.user-label{font-size:11px;color:#536466}.content{max-width:1480px;margin:auto;padding:28px 32px 48px}.page{display:none;animation:appear .18s ease}.page.active{display:block}@keyframes appear{from{opacity:.3;transform:translateY(3px)}to{opacity:1;transform:none}}.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:20px}.kicker{font-size:10px;color:var(--primary);font-weight:700;letter-spacing:1.4px;margin-bottom:4px}.page-head h1{font-size:24px;line-height:1.25;margin:0;font-weight:700}.page-head p{font-size:12px;color:var(--muted);margin:5px 0 0}.actions{display:flex;gap:8px;align-items:center}.btn{border:0;border-radius:9px;padding:9px 13px;font-size:11px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.17s}.btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.btn-primary{background:var(--primary);color:white;box-shadow:0 4px 11px color-mix(in srgb,var(--primary) 18%,transparent)}.btn-primary:hover{background:var(--primary2)}.btn-white{background:white;border:1px solid var(--line);color:#5d6d6f}.btn-soft{background:var(--tint);color:var(--primary2)}.btn-accent{background:var(--accent);color:#513c10}.card{background:#fff;border:1px solid #e8eeec;border-radius:var(--radius);box-shadow:var(--shadow)}.hero{background:linear-gradient(112deg,var(--primary2),var(--primary));color:#fff;border-radius:17px;padding:22px 25px;position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;min-height:128px}.hero:after{content:"";position:absolute;right:22%;top:-140px;width:300px;height:300px;border-radius:50%;border:1px solid #ffffff20;box-shadow:0 0 0 34px #ffffff08,0 0 0 72px #ffffff06}.hero small{color:#ffffffb8;font-size:11px;letter-spacing:.8px;position:relative;z-index:1}.hero h2{font-size:22px;margin:6px 0;font-weight:650;position:relative;z-index:1}.hero p{font-size:11px;color:#ffffffce;margin:0;position:relative;z-index:1}.hero .actions{position:relative;z-index:1}.hero .btn-white{color:var(--primary2);border:0}.hero .btn-ghost{background:#ffffff17;border:1px solid #ffffff5c;color:#fff}
+.grid{display:grid;gap:14px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:15px}.kpi{padding:15px 16px;min-height:112px}.kpi-top{display:flex;justify-content:space-between;align-items:center;color:#7e8c8d;font-size:11px}.kico{width:31px;height:31px;border-radius:10px;background:var(--tint);color:var(--primary);display:grid;place-items:center}.kico.gold{background:#fff5da;color:#aa8428}.kico.warm{background:#fbebe7;color:#bd6c57}.kico svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.value{font-size:24px;font-weight:720;margin:8px 0 3px;color:#2c3e40}.value em{font-style:normal;font-size:11px;font-weight:500;margin-left:4px}.foot{font-size:10px;color:#899697}.up{color:#43866d;font-weight:650}.row2{grid-template-columns:minmax(0,1.55fr) minmax(265px,.85fr);margin-bottom:14px}.row3{grid-template-columns:minmax(0,1.45fr) minmax(260px,.8fr)}.chart-card,.todo-card,.pad-card{padding:17px}.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.card-head h3{font-size:14px;margin:0}.card-head small{font-size:10px;color:#899697}.legend{font-size:10px;color:#879495;display:flex;gap:13px}.legend span{display:flex;align-items:center;gap:5px}.legend i{width:8px;height:8px;border-radius:50%;background:var(--primary)}.legend span+span i{background:var(--accent)}.chart{height:166px;width:100%}.chart svg{width:100%;height:100%}.gridline{stroke:#edf1ef;stroke-width:1}.plot{fill:none;stroke:var(--primary);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.plot2{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:4 4;stroke-linecap:round}.dot{fill:#fff;stroke:var(--primary);stroke-width:2}.labels{display:flex;justify-content:space-between;color:#99a4a4;font-size:9px;padding:3px 4px 0}.todo{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eff3f2}.todo:last-child{border:0}.todo .kico{flex:none}.todo b{font-size:11px;display:block}.todo small{color:#8c9999;font-size:9px;display:block;margin-top:3px}.todo button{margin-left:auto;border:0;background:transparent;color:var(--primary);font-size:10px;font-weight:650}.table-card{overflow:hidden}.table-head{padding:15px 17px;border-bottom:1px solid #edf1ef;display:flex;justify-content:space-between;align-items:center}.table-head h3{font-size:14px;margin:0}.link{border:0;background:none;color:var(--primary);font-size:10px;font-weight:650}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}th{text-align:left;background:#fbfcfc;color:#97a2a2;font-size:9px;padding:10px 13px;font-weight:550}td{padding:11px 13px;border-top:1px solid #f0f3f2;font-size:10px;color:#657375}td strong{color:#3d4e50;font-weight:620}.state{display:inline-block;border-radius:20px;padding:4px 7px;font-size:9px}.state.wait{background:#fff5da;color:#a27d28}.state.active{background:#eaf2f8;color:#6485a6}.state.done{background:#eaf4ef;color:#4c866c}.state.reply{background:#fff0ec;color:#bb6857}.event{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #edf1ef}.event:last-child{border:0}.event-date{width:36px;height:39px;border-radius:9px;background:var(--tint);color:var(--primary);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}.event-date b{font-size:14px;line-height:1}.event-date small{font-size:8px;margin-top:3px}.event-copy{flex:1;min-width:0}.event-copy b{font-size:10px;display:block}.event-copy small{font-size:9px;color:#8c9999}.event-num{font-size:9px;color:#889596;white-space:nowrap}
+.section{padding:17px;margin-bottom:14px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.section-head h3{font-size:14px;margin:0}.section-head p{font-size:10px;color:#899697;margin:3px 0 0}.cols{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,.75fr);gap:14px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field label{font-size:10px;color:#718183;display:block;margin-bottom:5px}.field input,.field textarea,.field select{width:100%;border:1px solid #e2e9e7;border-radius:9px;background:#fbfcfc;padding:9px 10px;outline:0;font-size:11px;color:#3c4c4e}.field textarea{min-height:72px;resize:vertical;line-height:1.7}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 12%,transparent)}.wide{grid-column:1/-1}.tabs{display:flex;gap:3px;border-bottom:1px solid var(--line);margin-bottom:14px}.tab{padding:8px 11px;border:0;background:transparent;color:#879495;font-size:11px;position:relative}.tab.active{color:var(--primary2);font-weight:650}.tab.active:after{content:"";height:2px;background:var(--primary);position:absolute;bottom:-1px;left:10px;right:10px;border-radius:2px}.subtabs{display:flex;gap:7px;margin:0 0 14px}.subtab{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;color:#758384;font-size:10px}.subtab.active{background:var(--tint);border-color:var(--tint);color:var(--primary);font-weight:650}.profile-preview{background:#f7f9f8;border-radius:13px;padding:14px}.preview-cover{height:100px;border-radius:10px;background:linear-gradient(125deg,var(--primary),var(--primary2));display:grid;place-items:center;color:white;font-size:16px;letter-spacing:2px}.profile-preview h4{font-size:12px;margin:11px 0 3px}.profile-preview p{font-size:10px;color:#879394;margin:0 0 8px}.tags{display:flex;gap:5px}.tags span{border-radius:20px;background:var(--tint);color:var(--primary);font-size:8px;padding:4px 7px}
+.orders-summary{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}.filterbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}.filter-set{display:flex;gap:6px;flex-wrap:wrap}.filter{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 9px;color:#758283;font-size:10px}.filter.selected{background:var(--tint);border-color:var(--tint);color:var(--primary);font-weight:650}.query{border:1px solid var(--line);border-radius:8px;padding:7px 9px;outline:0;width:180px;font-size:10px}
+.festival-layout{display:grid;grid-template-columns:1fr;gap:14px}.festival-item{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:9px}.festival-icon{width:60px;height:58px;border-radius:11px;background:var(--tint);display:grid;place-items:center;color:var(--primary);flex:none}.festival-icon svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.6}.festival-desc{flex:1;min-width:0}.festival-desc b{font-size:11px}.festival-desc p{font-size:9px;color:#8d999a;margin:3px 0}.festival-desc small{font-size:9px;color:#728183}
+.finance-kpis{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px}.finance-card{padding:17px}.finance-card small{color:#859293;font-size:10px}.finance-card strong{display:block;font-size:23px;margin:6px 0}.bars{height:180px;display:flex;align-items:flex-end;gap:14px;padding:12px 8px 24px;border-bottom:1px solid var(--line)}.bar-group{height:100%;flex:1;display:flex;align-items:flex-end;justify-content:center;gap:4px;position:relative}.bar-group i{width:12px;border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--primary) 62%,white)}.bar-group i+ i{background:var(--accent)}.bar-group small{position:absolute;bottom:-20px;color:#99a4a4;font-size:9px}.entry{display:flex;align-items:center;gap:9px;padding:11px 0;border-bottom:1px solid #eff3f2}.entry:last-child{border:0}.entry-mark{width:28px;height:28px;border-radius:9px;background:var(--tint);color:var(--primary);display:grid;place-items:center;font-size:12px}.entry-mark.expense{background:#fff0ec;color:#b96f5b}.entry b{font-size:10px;display:block}.entry small{color:#97a1a2;font-size:9px}.entry strong{margin-left:auto;font-size:10px;color:#43816b}.entry strong.minus{color:#b96858}
+.service-layout{display:grid;grid-template-columns:265px minmax(0,1fr);gap:14px;min-height:430px}.inbox-head{padding:13px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}.inbox-head b{font-size:12px}.inbox-search{width:100%;border:0;border-bottom:1px solid var(--line);padding:10px 12px;outline:0;font-size:10px}.inbox-row{padding:11px 12px;border-bottom:1px solid #eff3f2;display:flex;gap:9px;cursor:pointer}.inbox-row.active{background:var(--canvas)}.inbox-row .avatar{flex:none;width:29px;height:29px}.inbox-row b{display:flex;justify-content:space-between;font-size:10px}.inbox-row b small{color:#98a3a3;font-weight:400}.inbox-row p{font-size:9px;color:#879394;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:3px 0 0}.chat{display:flex;flex-direction:column;overflow:hidden}.chat-top{padding:12px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:9px}.chat-top b{font-size:11px}.chat-top small{display:block;color:#8b999a;font-size:9px}.messages{padding:16px;background:#fafcfb;flex:1;min-height:270px;display:flex;flex-direction:column;gap:10px}.time{text-align:center;color:#a1abab;font-size:9px}.bubble{max-width:70%;align-self:flex-start;background:#fff;border:1px solid #e9efed;border-radius:11px;padding:9px 11px;font-size:10px;color:#556567}.bubble.mine{align-self:flex-end;background:var(--tint);border-color:var(--tint);color:#45696a}.reply{display:flex;gap:8px;padding:11px}.reply input{flex:1;border:1px solid var(--line);border-radius:8px;padding:9px;outline:0;font-size:10px}.feedback-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.feedback{padding:14px}.feedback small{color:#909d9d;font-size:9px}.feedback b{display:block;font-size:11px;margin:8px 0 5px}.feedback p{font-size:10px;color:#708082;line-height:1.65;margin:0}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,15px);opacity:0;transition:.2s;background:#263f40;color:#fff;border-radius:9px;padding:10px 15px;font-size:11px;z-index:50;pointer-events:none}.toast.show{transform:translate(-50%,0);opacity:1}
+@media(max-width:1050px){.side{width:205px}.content{padding:23px 20px}.topbar{padding:0 20px}.kpis{grid-template-columns:repeat(2,1fr)}.row2,.row3,.cols,.festival-layout{grid-template-columns:1fr}}
+.order-step{display:grid;grid-template-columns:25px minmax(0,1fr) auto;gap:9px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.step-dot{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#f0f3f2;color:#879394;font-size:10px}.order-step.done .step-dot{background:var(--tint);color:var(--primary)}.order-step.doing .step-dot{background:#fff1df;color:#a87423}.step-title{font-size:11px;font-weight:600}.step-meta{font-size:9px;color:#899697;margin-top:3px}.detail-label{font-size:9px;color:#899697}.order-progress{font-size:9px;color:#788889;max-width:180px}@media(max-width:720px){#login{grid-template-columns:1fr}.login-brand{min-height:260px;padding:24px}.login-copy{margin:36px 0 10px}.login-copy h1{font-size:30px}.login-points{margin-top:17px}.palette-preview{display:none}.login-card-wrap{padding:28px}.side{width:56px;padding:14px 6px}.side-brand{justify-content:center;padding:0 0 16px}.side-brand div:last-child,.temple-select>div:not(.seal),.temple-select .down,.nav-label,.nav span,.help,.operator>div:not(.avatar),.operator .dots{display:none}.temple-select{justify-content:center;padding:7px;margin:0 0 12px}.nav{justify-content:center;padding:11px 4px}.side-sep{margin:9px 3px}.operator{justify-content:center;padding:12px 0 0}.topbar{height:57px;padding:0 10px}.top-search,.user-label{display:none}.area-select{max-width:104px;padding:6px}.content{padding:18px 11px 30px}.page-head{align-items:flex-start;flex-direction:column}.page-head h1{font-size:21px}.hero{padding:18px;min-height:155px;display:block}.hero h2{font-size:19px}.hero .actions{margin-top:12px}.kpis{gap:9px}.kpi{padding:12px;min-height:104px}.value{font-size:21px}.row2,.row3,.cols,.festival-layout,.service-layout{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.wide{grid-column:auto}.orders-summary{grid-template-columns:repeat(2,1fr)}.finance-kpis{grid-template-columns:1fr}.feedback-grid{grid-template-columns:1fr}.service-layout{min-height:0}.inbox-list{max-height:210px;overflow:auto}.chat{min-height:400px}.festival-item{align-items:flex-start}.festival-icon{width:46px;height:46px}.query{width:100%}.filterbar{flex-direction:column;align-items:stretch}.content table{min-width:740px}}
+.shop-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.shop-toolbar select{width:auto;max-width:100%}
+.shop-section .table-head{gap:12px;flex-wrap:wrap}
+.shop-empty{padding:28px 12px;color:var(--muted);text-align:center}
+.shop-item-name{display:block}
+.shop-product-name{display:flex;align-items:center;gap:11px;min-width:160px}
+.shop-photo-button{background:none;border:0;padding:0;border-radius:9px;flex:none}
+.shop-photo-button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.shop-product-photo{display:block;width:52px;height:52px;border-radius:9px;object-fit:cover;background-color:#f7f2eb}
+.shop-product-sample{background-image:url("shop-products.jpg");background-size:200% 200%;background-repeat:no-repeat}
+.shop-product-sample.top-left{background-position:left top}.shop-product-sample.top-right{background-position:right top}
+.shop-product-sample.bottom-left{background-position:left bottom}.shop-product-sample.bottom-right{background-position:right bottom}
+.shop-product-placeholder{display:grid;place-items:center;text-align:center;color:var(--muted);font-size:10px}
+.shop-product-photo.shop-form-preview{width:94px;height:94px;flex:none}
+.shop-product-photo.shop-full-preview{width:min(320px,100%);height:auto;aspect-ratio:1;margin:auto;object-fit:contain}
+.shop-upload{display:flex;align-items:center;gap:12px}.shop-upload-copy{min-width:0;flex:1}
+.shop-upload-copy small{display:block;margin-top:5px;color:var(--muted)}
+.shop-muted{color:var(--muted)}
+.shop-detail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin-bottom:14px}
+.shop-detail p{margin:2px 0 0;overflow-wrap:anywhere}
+.shop-history{margin:0;padding-left:19px;color:var(--muted)}
+.shop-history li{margin-bottom:5px}
+.shop-customer-list .inbox-row{width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);color:inherit;background:transparent}
+.shop-customer-list .inbox-row.active{background:var(--tint)}
+.shop-customer-list .inbox-row:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
+.shop-customer-list .inbox-row b{font-size:11px}
+@media(max-width:760px){.shop-toolbar .query{width:auto;max-width:100%}.shop-toolbar{width:100%}#shop-support .chat-top{flex-wrap:wrap}}
+body{font-size:15px}
+.side{overflow-y:auto}
+.side > *{flex-shrink:0}
+.side-brand,.nav{font-size:15px}
+.temple-select b,.crumb,.top-search input,.area-select,.area-tag,.user-label{font-size:13px}
+.nav-label,.temple-select small,.operator small,.demo,.nav .badge{font-size:11px}
+.login-card>p,.form-field label,.culture-color,.hero p,.page-head p{font-size:14px}
+.hero small,.login-foot{font-size:12px}
+.page-head h1{font-size:28px}
+.card-head h3,.table-head h3,.section-head h3,.inbox-head b{font-size:16px}
+.btn,.tab,.subtab,.filter,.query,.field label,.field input,.field select,.field textarea,.link{font-size:13px}
+.kpi-top,.todo b,.event-copy b,.entry b,.step-title,.inbox-row b,.shop-customer-list .inbox-row b,.chat-top b,.feedback b,.operator b{font-size:14px}
+.value,.finance-card strong{font-size:29px;line-height:1.2}
+.value em{font-size:13px}
+.foot,.legend,.labels,.todo small,.event-copy small,.section-head p,.card-head small,.finance-card small,.entry small,.step-meta,.detail-label,.order-progress,.inbox-row p,.chat-top small,.feedback small,.help,.tags span{font-size:12px}
+.bubble,.reply input,.inbox-search,.feedback p,.profile-preview p{font-size:14px}
+.entry strong,.todo button,.toast{font-size:13px}
+.state,th{font-size:12px}
+th{color:#687879}
+td{font-size:13px}
+#dialogTitle{font-size:17px}
+.overview-kpi{width:100%;min-width:0;text-align:left;color:inherit;transition:border-color .15s,box-shadow .15s}
+.overview-kpi .kpi-top{gap:8px;color:#586a6d;font-weight:600}
+.overview-kpi .kico{flex:none}
+.overview-kpi .value{display:block;margin:12px 0 8px;font-size:clamp(25px,2.3vw,34px);font-variant-numeric:tabular-nums}
+.overview-kpi .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#647477}
+.overview-kpi .kpi-arrow{font-size:19px;line-height:1;color:var(--primary);flex:none}
+.overview-kpi:hover{border-color:var(--primary);box-shadow:0 5px 18px color-mix(in srgb,var(--primary) 14%,transparent)}
+.overview-kpi:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.inbox-head .query{width:auto;max-width:100%}
+.inbox-row.thread-button{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:inherit;text-align:left}
+.inbox-row.thread-button.active{background:var(--canvas)}
+.inbox-row.thread-button:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
+.thread-preview{display:block;margin-top:3px;color:#647477;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.message-meta{display:block;margin-bottom:4px;color:#67797b;font-size:12px}
+.inbox-row.thread-button .state{align-self:flex-start;flex:none}
+.table-head .actions{flex-wrap:wrap}
+@media(max-width:720px){
+  .page-head h1{font-size:24px}
+  .overview-kpi .kpi-top{font-size:13px}
+  .overview-kpi .value{font-size:24px}
+  .overview-kpi .kico{width:25px;height:25px}
+  .orders-summary .value{font-size:24px}
+}
+.finance-breakdown{display:flex;flex-wrap:wrap;gap:3px 13px;color:#607477;font-size:12px}
+.finance-breakdown span{white-space:nowrap}
+.finance-service-summary{margin-top:10px;color:var(--primary2);font-size:13px}
+.finance-service-summary summary{cursor:pointer;padding:5px 0}
+#financeEntries{margin-top:14px;scroll-margin-top:80px}
+.finance-order-link{display:block;text-align:left;padding:3px 0 0}
+#financeEntries td.minus{color:#a95d4d}
+#dialog > .card{width:min(560px,100%)}
+#dialog.order-detail-dialog > .card{width:min(800px,100%)}
+.order-service-cell{min-width:156px;max-width:218px;white-space:normal}
+.order-needs-cell{min-width:150px;max-width:240px;white-space:normal;overflow-wrap:anywhere}
+.order-cell-note{display:block;margin-top:4px;color:#617477;font-size:12px}
+.order-detail h3{font-size:15px;margin:0 0 9px}
+.order-detail-section{margin:14px 0 0;padding:13px;border:1px solid var(--line);border-radius:12px}
+.order-detail-section p{margin:5px 0 0}
+.order-detail-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 13px}
+.order-detail-fields p{margin:3px 0 0;overflow-wrap:anywhere}
+.order-detail-need{white-space:pre-wrap;overflow-wrap:anywhere}
+.order-purchase-row{display:flex;justify-content:space-between;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid var(--line)}
+.order-purchase-row p,.order-purchase-note{font-size:12px;color:#617477;line-height:1.55}
+.order-purchase-price{white-space:nowrap;color:var(--primary2);font-size:13px;font-weight:650}
+.order-purchase-total{display:flex;justify-content:space-between;padding-top:10px;font-weight:650}
+.order-return-note{margin:9px 0 0;padding:9px 10px;background:var(--canvas);border-radius:8px}
+.order-step-requirements{color:var(--primary2);font-size:12px;margin-top:4px;line-height:1.55}
+.order-detail-step-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 3px}
+.order-detail-step-head h3{margin:0}
+@media(max-width:600px){.order-detail-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body data-theme="kejia">
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<symbol id="temple" viewBox="0 0 24 24"><path d="M3 10h18M5 10l7-6 7 6M6 10v9m4-9v9m4-9v9m4-9v9M4 20h16"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+<symbol id="order" viewBox="0 0 24 24"><path d="M8 4h8m-9 3h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><path d="M9 12h6m-6 4h6"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h.01M12 14h.01M16 14h.01"/></symbol>
+<symbol id="money" viewBox="0 0 24 24"><circle cx="9" cy="8" r="5"/><path d="M5 8h8m-4-3v6m6 0a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></symbol>
+<symbol id="lamp" viewBox="0 0 24 24"><path d="M12 3v4m-5 2h10l-1.5 9h-7L7 9Zm-1 12h12M9 7c.5-1 1.5-1.5 3-1.5S14.5 6 15 7"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Zm-8 12h4"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-4 4 3 3m-6-1 3 3"/></symbol>
+<symbol id="shop" viewBox="0 0 24 24"><path d="M4 9 6 4h12l2 5v2a2 2 0 0 1-4 0 2 2 0 0 1-4 0 2 2 0 0 1-4 0 2 2 0 0 1-4 0V9Zm1 4v7h14v-7M10 20v-5h4v5"/></symbol>
+</svg>
+<section id="login">
+  <div class="login-brand">
+    <div class="brand-logo"><div class="logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#temple"/></svg></div><div>拜神GO<small>TEMPLE ADMINISTRATION</small></div></div>
+    <div class="login-copy"><div class="overline">TEMPLE ADMINISTRATION PLATFORM</div><h1>寺庙管理平台</h1><p>面向寺庙运营团队，统一管理寺庙主页、祈福订单、节庆预约、账目与访客咨询。</p><div class="login-points"><span><i></i>寺务日常管理</span><span><i></i>祈福与节庆服务</span><span><i></i>账目与访客协同</span></div></div>
+
+  </div>
+  <div class="login-card-wrap"><form class="login-card" id="loginForm"><div class="kicker">TEMPLE CONSOLE</div><h2>管理端登录</h2><p>输入寺务账号、寺庙名称和密码，进入管理工作台。</p>
+    <div class="form-field"><label for="account">寺务账号</label><div class="input-wrap"><svg><use href="#user"/></svg><input id="account" placeholder="请输入寺务账号" value="temple_admin" required></div></div>
+    <div class="form-field"><label for="templeName">寺庙名称</label><div class="input-wrap"><svg><use href="#temple"/></svg><input id="templeName" placeholder="例如：梅州灵光寺" value="梅州灵光寺" required></div></div>
+    <div class="culture-color"><span class="color-dot"></span><span>自动识别所属文化区</span><strong id="loginCulture">客家文化区</strong></div>
+    <div class="form-field"><label for="password">登录密码</label><div class="input-wrap"><svg><use href="#key"/></svg><input id="password" type="password" placeholder="请输入登录密码" required></div></div>
+    <button class="login-btn" type="submit" style="margin-top:18px">登录并进入工作台</button><div class="login-foot">演示账号：temple_admin　密码：BaishenGO2026 · 仅供界面体验</div>
+  </form></div>
+</section>
+<section id="workspace"><div class="shell">
+  <aside class="side">
+    <div class="side-brand"><div class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#temple"/></svg></div><div>拜神GO<small>管理工作台</small></div></div>
+    <div class="temple-select" onclick="go('official')"><div class="seal"><svg width="17" height="17"><use href="#temple"/></svg></div><div><b id="sideTemple">梅州灵光寺</b><small id="sideCulture">客家文化区</small></div><span class="down">⌄</span></div>
+    <div class="nav-label">运营管理</div>
+    <button class="nav active" data-page="overview"><svg><use href="#grid"/></svg><span>工作总览</span></button>
+    <button class="nav" data-page="official"><svg><use href="#temple"/></svg><span>寺庙主页</span></button>
+    <div class="side-sep"></div><div class="nav-label">线上服务</div>
+    <button class="nav" data-page="orders"><svg><use href="#order"/></svg><span>电子订单</span><i class="badge">8</i></button>
+    <button class="nav" data-page="festivals"><svg><use href="#calendar"/></svg><span>节庆预约</span></button>
+    <button class="nav" data-page="finance"><svg><use href="#money"/></svg><span>账目管理</span></button>
+    <button class="nav" data-page="service"><svg><use href="#chat"/></svg><span>客服中心</span><i class="badge">3</i></button>
+    <div class="side-sep"></div><div class="nav-label">文创运营</div>
+    <button class="nav" data-page="shop" aria-label="文创小店"><svg><use href="#shop"/></svg><span>文创小店</span></button>
+    <div class="side-sep"></div><div class="nav-label">人员管理</div>
+    <button class="nav" data-page="staff" aria-label="工作人员"><svg><use href="#user"/></svg><span>工作人员</span></button>
+    <div class="side-foot"><div class="help"><b><svg><use href="#check"/></svg>寺务协作</b>处理日常祈福服务、活动咨询与访客反馈。</div><div class="operator"><div class="avatar" id="operatorAvatar">管</div><div><b id="operatorName">寺务管理员</b><small>运营管理权限</small></div><span class="dots">•••</span></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="crumb">工作台　/　<b id="crumb">工作总览</b><span class="demo">演示数据</span></div><div class="tools"><label class="top-search"><svg><use href="#search"/></svg><input id="globalSearch" placeholder="搜索订单、活动"></label><span class="area-tag"><i></i><span id="topCulture">客家文化区</span></span><button class="notice" onclick="openNotifications()" aria-label="消息通知"><svg><use href="#bell"/></svg></button><span class="user-label" id="topUser">寺务管理员</span></div></header>
+    <div class="content">
+      <section class="page active" id="page-overview">
+        <div class="page-head"><div><div class="kicker">TEMPLE ADMIN PLATFORM</div><h1>工作总览</h1><p><span id="welcomeTemple">梅州灵光寺</span>线上服务与日常运营，一页掌握。</p></div><div class="actions"><select class="area-select"><option>2026年12月</option><option>2026年11月</option></select><button class="btn btn-white" onclick="exportDashboard()"><svg><use href="#download"/></svg>导出报表</button></div></div>
+        <div class="hero"><div><small id="heroTemple">客家文化区 · 寺务运营工作台</small><h2>静心做好每一份托付</h2><p><span id="heroPendingCount">0</span> 笔服务订单待处理，3 场活动正在报名。</p></div><div class="actions"><button class="btn btn-white" data-overview-target="pending">处理待办订单</button><button class="btn btn-ghost" onclick="go('official')">管理寺庙主页</button></div></div>
+        <div class="grid kpis">
+          <button type="button" class="card kpi overview-kpi" data-overview-target="orders">
+            <span class="kpi-top"><span>本月服务订单</span><span class="kico" aria-hidden="true"><svg><use href="#order"/></svg></span></span>
+            <span class="value"><span id="overviewOrderCount">0</span><em>单</em></span>
+            <span class="foot"><span>查看订单明细</span><span class="kpi-arrow" aria-hidden="true">›</span></span>
+          </button>
+          <button type="button" class="card kpi overview-kpi" data-overview-target="income">
+            <span class="kpi-top"><span>本月服务收入</span><span class="kico gold" aria-hidden="true"><svg><use href="#money"/></svg></span></span>
+            <span class="value" id="overviewIncome">¥86,240</span>
+            <span class="foot"><span>查看收入明细</span><span class="kpi-arrow" aria-hidden="true">›</span></span>
+          </button>
+          <button type="button" class="card kpi overview-kpi" data-overview-target="pending">
+            <span class="kpi-top"><span>待处理订单</span><span class="kico warm" aria-hidden="true"><svg><use href="#clock"/></svg></span></span>
+            <span class="value"><span id="overviewPendingCount">0</span><em>单</em></span>
+            <span class="foot"><span>待安排及待回执</span><span class="kpi-arrow" aria-hidden="true">›</span></span>
+          </button>
+          <button type="button" class="card kpi overview-kpi" data-overview-target="replies">
+            <span class="kpi-top"><span>待回复咨询</span><span class="kico" aria-hidden="true"><svg><use href="#chat"/></svg></span></span>
+            <span class="value"><span id="overviewReplyCount">0</span><em>条</em></span>
+            <span class="foot"><span>查看待回复会话</span><span class="kpi-arrow" aria-hidden="true">›</span></span>
+          </button>
+        </div>
+        <div class="grid row2">
+          <div class="card chart-card"><div class="card-head"><div><h3>服务趋势</h3><small>近 7 日订单与收入</small></div><div class="legend"><span><i></i>订单数</span><span><i></i>收入</span></div></div><div class="chart"><svg viewBox="0 0 660 170" preserveAspectRatio="none"><line class="gridline" x1="30" y1="20" x2="650" y2="20"/><line class="gridline" x1="30" y1="60" x2="650" y2="60"/><line class="gridline" x1="30" y1="100" x2="650" y2="100"/><line class="gridline" x1="30" y1="140" x2="650" y2="140"/><polyline class="plot2" points="35,103 133,83 231,97 329,62 427,77 525,43 635,55"/><polyline class="plot" points="35,125 133,104 231,112 329,79 427,92 525,54 635,69"/><circle class="dot" cx="35" cy="125" r="4"/><circle class="dot" cx="133" cy="104" r="4"/><circle class="dot" cx="231" cy="112" r="4"/><circle class="dot" cx="329" cy="79" r="4"/><circle class="dot" cx="427" cy="92" r="4"/><circle class="dot" cx="525" cy="54" r="4"/><circle class="dot" cx="635" cy="69" r="4"/></svg></div><div class="labels"><span>12/06</span><span>12/07</span><span>12/08</span><span>12/09</span><span>12/10</span><span>12/11</span><span>12/12</span></div></div>
+          <div class="card todo-card"><div class="card-head"><h3>待办事项</h3><small>今日需关注</small></div><div class="todo"><div class="kico warm"><svg><use href="#order"/></svg></div><div><b>新订单待安排服务</b><small>查看祈愿信息并登记服务时间、殿堂与经办人</small></div><button data-overview-target="pending">去处理</button></div><div class="todo"><div class="kico"><svg><use href="#chat"/></svg></div><div><b>访客咨询待回复</b><small><span id="todoReplyCount">0</span> 条待回复</small></div><button data-overview-target="replies">去回复</button></div><div class="todo"><div class="kico gold"><svg><use href="#calendar"/></svg></div><div><b>冬至法会报名中</b><small>12月18日 · 尚有 26 个名额</small></div><button onclick="go('festivals')">看活动</button></div></div>
+        </div>
+        <div class="grid row3"><div class="card table-card"><div class="table-head"><h3>最近订单</h3><button class="link" data-overview-target="orders">查看全部</button></div><div class="scroll"><table><thead><tr><th>订单编号</th><th>服务内容</th><th>祈福人</th><th>对应神明</th><th>下单时间</th><th>金额</th><th>状态</th></tr></thead><tbody id="recentOrderRows"><tr><td>QF20261212038</td><td><strong>代祈福 · 平安祈愿</strong></td><td>林女士</td><td>观世音菩萨</td><td>12-12 11:42</td><td>¥112.00</td><td><span class="state wait">待安排</span></td></tr><tr><td>QD20261212035</td><td><strong>供灯 · 药师灯</strong></td><td>陈先生</td><td>药师琉璃光如来</td><td>12-12 11:26</td><td>¥168.00</td><td><span class="state active">祈福中</span></td></tr><tr><td>PW20261212029</td><td><strong>牌位 · 先人超荐</strong></td><td>周女士</td><td>地藏菩萨</td><td>12-12 10:58</td><td>¥388.00</td><td><span class="state done">已回执</span></td></tr></tbody></table></div></div><div class="card pad-card"><div class="card-head"><h3>近期活动</h3><button class="link" onclick="go('festivals')">管理</button></div><div class="event"><div class="event-date"><b>18</b><small>DEC</small></div><div class="event-copy"><b>冬至祈福法会</b><small>09:00 · 大雄宝殿</small></div><div class="event-num">126/160</div></div><div class="event"><div class="event-date" style="background:#fff4e0;color:#ac842b"><b>24</b><small>DEC</small></div><div class="event-copy"><b>平安灯祈愿夜</b><small>18:30 · 观音殿</small></div><div class="event-num">82/120</div></div><div class="event"><div class="event-date" style="background:#fbece7;color:#b96a57"><b>01</b><small>JAN</small></div><div class="event-copy"><b>新年祈福上香</b><small>06:30 · 山门广场</small></div><div class="event-num">报名中</div></div></div></div>
+      </section>
+      <section class="page" id="page-official">
+        <div class="page-head"><div><div class="kicker">TEMPLE PROFILE</div><h1>寺庙主页</h1><p>维护访客端的寺庙介绍、殿堂神明、开放时间与预约说明。</p></div><div class="actions"><button class="btn btn-white" onclick="previewProfile()">预览主页</button><button class="btn btn-primary" onclick="saveProfile()"><svg><use href="#check"/></svg>保存修改</button></div></div>
+        <div class="cols"><div><div class="card section"><div class="section-head"><div><h3>主页内容</h3><p>修改后保存，即可更新寺庙主页展示。</p></div><span class="state done">主页已发布</span></div><div class="subtabs"><button class="subtab active" data-profile="basic">基本介绍</button><button class="subtab" data-profile="halls">殿堂神明</button><button class="subtab" data-profile="hours">开放与活动</button></div>
+          <div class="profile-fields active" id="profile-basic"><div class="fields"><div class="field"><label>寺庙名称</label><input id="profileTemple" value="梅州灵光寺"></div><div class="field"><label>自动识别文化区</label><div class="auto-area" id="profileArea">客家文化区</div></div><div class="field wide"><label>寺庙简介</label><textarea>梅州灵光寺依山而建，梵音清远。寺内常年开展礼佛祈福、文化讲解与节庆法会，欢迎善信前来礼拜参访。</textarea></div><div class="field"><label>所在地址</label><input value="广东省梅州市"></div><div class="field"><label>联系电话</label><input value="0571-8888 1688"></div><div class="field wide"><label>寺庙封面</label><button class="btn btn-white" onclick="document.getElementById('coverUpload').click()">＋　上传封面图片（建议 1200 × 480）</button><input id="coverUpload" type="file" accept="image/*" hidden><small id="coverFileName" style="margin-left:8px;color:#899697"></small></div></div></div>
+          <div class="profile-fields" id="profile-halls" style="display:none"><div class="field"><label>殿堂与供奉神明</label><textarea style="min-height:170px">大雄宝殿：释迦牟尼佛、文殊菩萨、普贤菩萨\n观音殿：观世音菩萨\n药师殿：药师琉璃光如来\n天王殿：弥勒佛、韦驮菩萨</textarea></div></div>
+          <div class="profile-fields" id="profile-hours" style="display:none"><div class="fields"><div class="field"><label>日常开放时间</label><input value="每日 06:00 – 17:30"></div><div class="field"><label>门票说明</label><input value="免费开放，节庆活动需预约"></div><div class="field wide"><label>近期活动</label><textarea>冬至祈福法会｜12月18日 09:00｜大雄宝殿\n平安灯祈愿夜｜12月24日 18:30｜观音殿</textarea></div><div class="field wide"><label>预约规则</label><textarea>节庆期间实行分时预约，请访客凭预约二维码入场。日常参访无需预约。</textarea></div></div></div>
+        </div><div class="card section"><div class="section-head"><div><h3>门票与预约</h3><p>设置访客预约和到访说明。</p></div></div><div class="fields"><div class="field"><label>参访预约</label><select><option>开放预约</option><option>无需预约</option></select></div><div class="field"><label>每日预约人数</label><input value="500 人"></div><div class="field"><label>可预约日期</label><input value="未来 30 天"></div><div class="field"><label>入场说明</label><input value="凭预约成功记录入场"></div></div></div></div>
+        <aside><div class="card section"><div class="section-head"><h3>访客主页预览</h3><small>小程序端</small></div><div class="profile-preview"><div class="preview-cover" id="previewTemple">梅州灵光寺</div><h4 id="previewName">梅州灵光寺</h4><p>依山而建，梵音清远 · 广东梅州</p><div class="tags"><span id="previewArea">客家文化区</span><span>每日开放</span><span>免费参访</span></div></div><div style="display:flex;justify-content:space-between;color:#95a0a0;font-size:9px;margin-top:13px"><span>最近更新</span><span>2026-12-10 16:20</span></div></div><div class="card section"><div class="section-head"><h3>主页数据</h3><small>本月</small></div><div class="grid" style="grid-template-columns:1fr 1fr"><div style="padding:11px;background:var(--canvas);border-radius:10px"><b>2,486</b><small style="display:block;color:#899697;font-size:9px">主页访问</small></div><div style="padding:11px;background:var(--canvas);border-radius:10px"><b>186</b><small style="display:block;color:#899697;font-size:9px">预约提交</small></div></div></div></aside></div>
+      </section>
+      <section class="page" id="page-orders">
+        <div class="page-head"><div><div class="kicker">ONLINE SERVICES</div><h1>电子订单</h1><p>管理代祈福、供灯与牌位订单，更新进度并发送视频或文字回执。</p></div><div class="actions"><button class="btn btn-white" onclick="exportOrders()"><svg><use href="#download"/></svg>导出订单</button></div></div>
+        <div class="grid orders-summary"><div class="card kpi"><div class="kpi-top"><span>订单总量</span><div class="kico"><svg><use href="#order"/></svg></div></div><div class="value">26<em>单</em></div><div class="foot">代祈福 12 · 供灯 9 · 牌位 5</div></div><div class="card kpi"><div class="kpi-top"><span>待安排</span><div class="kico warm"><svg><use href="#clock"/></svg></div></div><div class="value">8<em>单</em></div><div class="foot">登记经办人、时段与服务地点</div></div><div class="card kpi"><div class="kpi-top"><span>服务进行中</span><div class="kico gold"><svg><use href="#lamp"/></svg></div></div><div class="value">34<em>单</em></div><div class="foot">已排期或正在进行服务</div></div><div class="card kpi"><div class="kpi-top"><span>待发送回执</span><div class="kico"><svg><use href="#check"/></svg></div></div><div class="value">6<em>单</em></div><div class="foot">上传视频或填写服务凭证</div></div></div>
+        <div class="card section" style="padding-bottom:0"><div class="tabs"><button class="tab active" data-type="全部订单">全部订单</button><button class="tab" data-type="代祈福">代祈福</button><button class="tab" data-type="供灯">供灯</button><button class="tab" data-type="牌位">牌位</button></div><div class="filterbar"><div class="filter-set"><button class="filter selected" data-filter="全部">全部状态</button><button class="filter" data-filter="待处理">待处理</button><button class="filter" data-filter="待安排">待安排</button><button class="filter" data-filter="已安排">已安排</button><button class="filter" data-filter="服务中">服务中</button><button class="filter" data-filter="待回执">待回执</button></div><input id="orderSearch" class="query" aria-label="搜索订单号、服务或需求" placeholder="搜索订单号、服务或需求"></div><div class="scroll"><table><thead><tr><th>订单编号</th><th>类型</th><th>购买服务</th><th>下单人</th><th>对应神明</th><th>客户需求</th><th>下单时间</th><th>实付金额</th><th>服务进度</th><th>操作</th></tr></thead><tbody id="orderRows"></tbody></table></div><div id="orderListCount" class="foot" style="padding:12px;text-align:right" aria-live="polite"></div></div>
+      </section>
+      <section class="page" id="page-festivals">
+        <div class="page-head"><div><div class="kicker">FESTIVAL & VISITOR</div><h1>节庆预约</h1><p>组织节庆活动报名并维护分时预约名额。</p></div><div class="actions"><button class="btn btn-primary" onclick="openDialog('创建活动','填写活动名称、日期与报名人数后发布预约。','创建活动')"><svg><use href="#plus"/></svg>创建活动</button></div></div>
+        <div class="tabs"><button class="tab active" data-fest="activity">活动管理</button><button class="tab" data-fest="slots">分时预约</button></div>
+        <div class="festpane" id="fest-activity"><div class="festival-layout"><div class="card section"><div class="section-head"><div><h3>正在报名</h3><p>访客可通过小程序预约参加。</p></div><button class="link" onclick="renderEvents();toast('活动列表已刷新')">全部活动</button></div>
+          <div id="festivalList"></div>
+        </div></div></div>
+        <div class="festpane" id="fest-slots" style="display:none"><div class="card section"><div class="section-head"><div><h3>冬至祈福法会 · 分时名额</h3><p>2026年12月18日 · 每个时段可独立设置预约人数。</p></div><button class="btn btn-white" onclick="editSlots()">编辑时段</button></div><div class="grid" style="grid-template-columns:repeat(4,1fr)" id="slotGrid"></div></div></div>
+      </section>
+      <section class="page" id="page-finance">
+        <div class="page-head">
+          <div><div class="kicker">FINANCE OVERVIEW</div><h1>账目管理</h1><p>查看寺务服务和文创小店的收入、支出与结余。</p></div>
+          <div class="actions">
+            <select id="financeMonth" class="area-select" aria-label="账目月份"></select>
+            <button class="btn btn-white" onclick="exportFinance()"><svg><use href="#download"/></svg>导出明细</button>
+            <button class="btn btn-primary" onclick="addTransaction()"><svg><use href="#plus"/></svg>新增收支</button>
+          </div>
+        </div>
+        <div class="grid finance-kpis">
+          <div class="card finance-card"><small>总收入</small><strong id="financeIncome">¥0.00</strong><div class="finance-breakdown" id="financeIncomeBreakdown"></div></div>
+          <div class="card finance-card"><small>总支出</small><strong id="financeExpense">¥0.00</strong><div class="finance-breakdown" id="financeExpenseBreakdown"></div></div>
+          <div class="card finance-card"><small>本期结余</small><strong id="financeNet" style="color:var(--primary)">¥0.00</strong><div class="finance-breakdown" id="financeNetBreakdown"></div></div>
+        </div>
+        <div class="grid row2">
+          <div class="card section">
+            <div class="card-head"><div><h3>收支趋势</h3><small id="financeTrendDescription">按入账日期汇总</small></div><div class="legend"><span><i></i>收入</span><span><i></i>支出</span></div></div>
+            <div class="bars" id="financeTrend" aria-label="每周收支明细"></div>
+          </div>
+          <div class="card section">
+            <div class="card-head"><h3>收支摘要</h3><button class="link" id="financeShopEntries" type="button">查看小店账目 ›</button></div>
+            <div class="entry"><div class="entry-mark"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#shop"/></svg></div><div><b>文创小店订单收入</b><small id="financeShopOrderCount"></small></div><strong id="financeShopIncome">+¥0.00</strong></div>
+            <div class="entry"><div class="entry-mark expense">支</div><div><b>文创小店经营支出</b><small id="financeShopExpenseCount"></small></div><strong class="minus" id="financeShopExpense">−¥0.00</strong></div>
+            <details class="finance-service-summary" id="financeServiceSummary">
+              <summary>查看寺务服务收入分类</summary>
+              <div class="entry"><div class="entry-mark">祈</div><div><b>代祈福服务</b><small>演示汇总 · 138 笔</small></div><strong>+¥28,440</strong></div>
+              <div class="entry"><div class="entry-mark">灯</div><div><b>供灯服务</b><small>演示汇总 · 109 笔</small></div><strong>+¥32,800</strong></div>
+              <div class="entry"><div class="entry-mark">位</div><div><b>牌位服务</b><small>演示汇总 · 81 笔</small></div><strong>+¥25,000</strong></div>
+            </details>
+          </div>
+        </div>
+        <div class="card table-card" id="financeEntries">
+          <div class="table-head">
+            <h3>收支明细</h3>
+            <div class="actions">
+              <select id="financeSourceFilter" class="area-select" aria-label="业务来源"><option value="">全部业务</option><option value="service">寺务服务</option><option value="shop">文创小店</option></select>
+              <select id="financeEntryFilter" class="area-select" aria-label="收支明细筛选"><option value="">全部收支</option><option value="收入">仅收入</option><option value="支出">仅支出</option></select>
+              <button class="link" onclick="exportFinance()">导出明细</button>
+            </div>
+          </div>
+          <div class="scroll"><table><thead><tr><th>日期</th><th>业务来源</th><th>收支类型</th><th>项目说明</th><th>经办人</th><th>金额</th><th>凭证状态</th></tr></thead><tbody id="transactionRows"></tbody></table></div>
+        </div>
+      </section>
+      <section class="page" id="page-staff">
+        <div class="page-head"><div><div class="kicker">TEMPLE STAFF</div><h1>寺观工作人员</h1><p>维护在岗人员与可负责服务范围；订单排期及每个服务环节都从在岗人员中指定责任人。</p></div><div class="actions"><button class="btn btn-primary" onclick="staffForm()"><svg><use href="#plus"/></svg>新增工作人员</button></div></div>
+        <div class="grid kpis" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px"><div class="card kpi"><div class="kpi-top"><span>工作人员总数</span><div class="kico"><svg><use href="#user"/></svg></div></div><div class="value" id="staffTotal">0<em>人</em></div><div class="foot">包含在岗与暂停人员</div></div><div class="card kpi"><div class="kpi-top"><span>当前在岗</span><div class="kico gold"><svg><use href="#check"/></svg></div></div><div class="value" id="staffActive">0<em>人</em></div><div class="foot">可接收新环节指派</div></div><div class="card kpi"><div class="kpi-top"><span>待安排订单</span><div class="kico warm"><svg><use href="#order"/></svg></div></div><div class="value" id="staffPendingOrders">0<em>单</em></div><div class="foot">尚未完成服务排期</div></div></div>
+        <div class="card table-card"><div class="table-head"><div><h3>工作人员名册</h3><small>暂停在岗人员仍保留历史订单记录，但不会出现在新的负责人选项中。</small></div><input id="staffSearch" class="query" placeholder="搜索姓名、岗位或服务范围"></div><div class="scroll"><table><thead><tr><th>姓名</th><th>岗位</th><th>联系电话</th><th>可负责服务</th><th>在岗状态</th><th>操作</th></tr></thead><tbody id="staffRows"></tbody></table></div></div>
+      </section>
+      <section class="page" id="page-shop">
+        <div class="page-head"><div><h1>文创小店</h1><p>维护在售商品、处理发货，并跟进售前和售后咨询。</p></div></div>
+        <div class="grid orders-summary" aria-label="小店概况">
+          <div class="card kpi"><div class="kpi-top"><span>在售商品</span><div class="kico"><svg><use href="#shop"/></svg></div></div><div class="value" id="shopActiveCount">0<em>件</em></div></div>
+          <div class="card kpi"><div class="kpi-top"><span>库存不足</span><div class="kico warm"><svg><use href="#bell"/></svg></div></div><div class="value" id="shopStockCount">0<em>件</em></div></div>
+          <div class="card kpi"><div class="kpi-top"><span>待发货</span><div class="kico gold"><svg><use href="#order"/></svg></div></div><div class="value" id="shopShipCount">0<em>单</em></div></div>
+          <div class="card kpi"><div class="kpi-top"><span>客服待回复</span><div class="kico"><svg><use href="#chat"/></svg></div></div><div class="value" id="shopReplyCount">0<em>条</em></div></div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="小店功能">
+          <button class="tab active" id="shop-tab-products" data-shop-tab="products" role="tab" aria-selected="true" aria-controls="shop-products">商品管理</button>
+          <button class="tab" id="shop-tab-orders" data-shop-tab="orders" role="tab" aria-selected="false" aria-controls="shop-orders">小店订单</button>
+          <button class="tab" id="shop-tab-support" data-shop-tab="support" role="tab" aria-selected="false" aria-controls="shop-support">小店客服</button>
+        </div>
+        <div class="card table-card shop-section" id="shop-products" role="tabpanel" aria-labelledby="shop-tab-products">
+          <div class="table-head">
+            <h3>商品列表</h3>
+            <div class="shop-toolbar">
+              <input id="shopProductSearch" class="query" aria-label="搜索商品" placeholder="搜索名称、分类或编号">
+              <select id="shopProductFilter" class="query" aria-label="筛选商品状态"><option value="">全部状态</option><option value="active">在售</option><option value="inactive">已下架</option><option value="low">库存不足</option></select>
+              <button class="btn btn-primary" data-shop-action="add-product"><svg><use href="#plus"/></svg>新增商品</button>
+            </div>
+          </div>
+          <div class="scroll"><table><thead><tr><th>商品名称</th><th>分类</th><th>售价</th><th>库存</th><th>状态</th><th>操作</th></tr></thead><tbody id="shopProductRows"></tbody></table></div>
+        </div>
+        <div class="card table-card shop-section" id="shop-orders" role="tabpanel" aria-labelledby="shop-tab-orders" hidden>
+          <div class="table-head">
+            <h3>小店订单</h3>
+            <div class="shop-toolbar">
+              <input id="shopOrderSearch" class="query" aria-label="搜索小店订单" placeholder="搜索订单号、买家或商品">
+              <select id="shopOrderFilter" class="query" aria-label="筛选订单状态"><option value="">全部状态</option><option>待发货</option><option>已发货</option><option>已完成</option></select>
+              <button class="btn btn-white" data-shop-action="export"><svg><use href="#download"/></svg>导出订单</button>
+            </div>
+          </div>
+          <div class="scroll"><table><thead><tr><th>订单编号</th><th>买家</th><th>商品</th><th>订单金额</th><th>下单时间</th><th>状态</th><th>操作</th></tr></thead><tbody id="shopOrderRows"></tbody></table></div>
+        </div>
+        <div id="shop-support" role="tabpanel" aria-labelledby="shop-tab-support" hidden>
+          <div class="service-layout">
+            <div class="card">
+              <div class="inbox-head"><b>小店会话</b><select id="shopThreadFilter" class="query" aria-label="筛选小店会话"><option value="">全部会话</option><option value="pending">待回复</option><option value="closed">已结束</option></select></div>
+              <input class="inbox-search" id="shopThreadSearch" aria-label="搜索小店会话" placeholder="搜索买家、商品或订单号">
+              <div class="inbox-list shop-customer-list" id="shopThreadList"></div>
+            </div>
+            <div class="card chat">
+              <div class="chat-top" id="shopChatHead"></div>
+              <div class="messages" id="shopMessages" aria-live="polite"></div>
+              <form class="reply" id="shopReplyForm"><input id="shopReply" aria-label="回复买家" placeholder="输入回复内容…" maxlength="500"><button class="btn btn-primary" id="shopReplyButton" type="submit">记录回复</button></form>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="page" id="page-service">
+        <div class="page-head"><div><div class="kicker">VISITOR SERVICE</div><h1>客服中心</h1><p>处理代祈福服务咨询、活动问题与访客意见反馈。</p></div><div class="actions"><button class="btn btn-white" onclick="editSchedule()">客服排班</button></div></div>
+        <div class="tabs"><button class="tab active" data-service="messages">访客咨询　<span id="serviceReplyCount" style="color:var(--warm)">0</span></button><button class="tab" data-service="feedback">意见反馈</button></div>
+        <div id="service-messages" class="service-pane"><div class="service-layout"><div class="card"><div class="inbox-head"><b>会话列表</b><select class="query" id="threadFilter" aria-label="筛选访客会话"><option value="">全部会话</option><option value="pending">待回复</option></select></div><input class="inbox-search" id="threadSearch" placeholder="搜索访客或消息"><div class="inbox-list" id="threadList"></div></div><div class="card chat"><div class="chat-top"><div class="avatar" id="threadAvatar">林</div><div><b id="threadName">林女士</b><small id="threadMeta">小程序访客 · 订单 QF20261211082</small></div><button class="btn btn-white" id="visitorInfoBtn" style="margin-left:auto" onclick="openVisitor()">访客资料</button><button class="btn btn-soft" id="closeThreadBtn" onclick="toggleThread()">结束会话</button></div><div class="messages" id="messageList"></div><div class="reply"><input id="reply" placeholder="输入回复内容…"><button class="btn btn-primary" id="sendVisitorReplyBtn" onclick="sendReply()">发送</button></div></div></div></div>
+        <div id="service-feedback" class="service-pane" style="display:none"><div class="grid feedback-grid" id="feedbackGrid"></div></div>
+      </section>
+    </div>
+  </main>
+</div></section>
+<div class="toast" id="toast"></div>
+<div id="dialog" style="display:none;position:fixed;inset:0;background:#18303366;z-index:30;align-items:center;justify-content:center;padding:16px" onclick="if(event.target===this)closeDialog()"><div class="card" style="max-height:90vh;overflow:auto;padding:18px"><div style="display:flex;justify-content:space-between;align-items:center"><b id="dialogTitle"></b><button onclick="closeDialog()" style="border:0;background:#f1f5f4;border-radius:8px;width:28px;height:28px">×</button></div><div id="dialogBody" style="margin-top:15px"></div><div id="dialogFooter" style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px"><button class="btn btn-white" onclick="closeDialog()">取消</button><button class="btn btn-primary" id="dialogAction">确认</button></div></div></div>
+<script>
+const areas={chaoshan:{name:"潮汕"},minnan:{name:"闽南"},kejia:{name:"客家"},jiangzhe:{name:"江浙吴越"},lianghu:{name:"两湖"},bashu:{name:"巴蜀"},huabei:{name:"华北/东北"},xibei:{name:"西北陕甘"}};
+const knownTemples={"梅州灵光寺":"kejia","潮州开元寺":"chaoshan","泉州天后宫":"minnan","厦门南普陀寺":"minnan","杭州灵隐寺":"jiangzhe","苏州寒山寺":"jiangzhe","武汉归元寺":"lianghu","长沙开福寺":"lianghu","成都文殊院":"bashu","重庆罗汉寺":"bashu","北京白云观":"huabei","西安广仁寺":"xibei"};
+const areaTerms={chaoshan:["潮汕","潮州","汕头","揭阳","潮安","潮阳","普宁","汕尾"],minnan:["闽南","泉州","漳州","厦门","莆田","妈祖"],kejia:["客家","梅州","河源","兴宁","大埔","丰顺","五华","蕉岭","赣州","龙岩","永定","上杭","长汀"],jiangzhe:["江浙","吴越","杭州","宁波","温州","绍兴","嘉兴","湖州","金华","苏州","无锡","常州","南京","上海","灵隐寺","寒山寺"],lianghu:["两湖","湖北","湖南","武汉","长沙","荆州","襄阳","岳阳","宜昌","衡阳","常德"],bashu:["巴蜀","四川","成都","重庆","峨眉","青城","乐山","绵阳","广元"],huabei:["华北","东北","北京","天津","河北","山西","辽宁","吉林","黑龙江","沈阳","大连","长春","哈尔滨","内蒙古","太原","白云观"],xibei:["西北","陕甘","陕西","西安","甘肃","兰州","天水","宝鸡","延安","敦煌"]};
+function detectArea(name){const n=(name||"").trim();if(knownTemples[n])return knownTemples[n];for(const [temple,key] of Object.entries(knownTemples)){if(n.includes(temple))return key}for(const key of Object.keys(areas)){if(areaTerms[key].some(term=>n.includes(term)))return key}return ""}
+const STORE="templePortalV1_";
+function readStore(key,fallback){try{const v=localStorage.getItem(STORE+key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
+function saveStore(key,value){try{localStorage.setItem(STORE+key,JSON.stringify(value));return true}catch(e){toast("本地存储空间不足，当前改动未能保存");return false}}
+const staffSeed=[{id:"staff01",name:"林正德",role:"寺务负责人",phone:"138****2681",scopes:["全部服务"],active:true},{id:"staff02",name:"释明安",role:"祈福法务",phone:"139****5106",scopes:["代祈福"],active:true},{id:"staff03",name:"陈静",role:"供灯管理",phone:"136****8042",scopes:["供灯"],active:true},{id:"staff04",name:"周婉宁",role:"牌位登记",phone:"137****3915",scopes:["牌位"],active:true},{id:"staff05",name:"许文清",role:"寺务协作",phone:"135****2274",scopes:["代祈福","供灯","牌位"],active:true}];
+let staffData=readStore("staff",staffSeed);
+function eligibleStaff(type){return staffData.filter(s=>s.active&&(s.scopes.includes("全部服务")||s.scopes.includes(type)))}
+function staffLabel(id,fallback){const s=staffData.find(x=>x.id===id);return s?s.name:(fallback||"尚未指派")}
+function staffRole(id){const s=staffData.find(x=>x.id===id);return s?s.role:""}
+function staffOptions(type,selectedId){const rows=eligibleStaff(type);let html='<option value="">请选择在岗负责人</option>'+rows.map(s=>`<option value="${escapeHTML(s.id)}" ${s.id===selectedId?"selected":""}>${escapeHTML(s.name)} · ${escapeHTML(s.role)}</option>`).join("");const selected=staffData.find(x=>x.id===selectedId);if(selected&&!selected.active)html+=`<option value="${escapeHTML(selected.id)}" selected disabled>${escapeHTML(selected.name)} · 已暂停</option>`;return html}
+function scopesText(s){return s.scopes.includes("全部服务")?"全部服务":s.scopes.join("、")}
+
+const orderSeed=[{id:"QF20261212038",type:"代祈福",person:"林女士",deity:"观世音菩萨",wish:"平安祈愿 · 家人安康",time:"12-12 11:42",amount:"¥112.00",status:"待安排",progress:["12-12 11:42　访客提交订单"]},{id:"QD20261212035",type:"供灯",person:"陈先生",deity:"药师琉璃光如来",wish:"药师灯 · 消灾延寿",time:"12-12 11:26",amount:"¥168.00",status:"服务中",progress:["12-12 11:26　访客提交订单","12-12 12:05　灯型及祈愿信息已核对"]},{id:"PW20261212029",type:"牌位",person:"周女士",deity:"地藏菩萨",wish:"先人超荐 · 周氏先人",time:"12-12 10:58",amount:"¥388.00",status:"已回执",progress:["12-12 10:58　访客提交订单","12-12 11:14　牌位已安奉","12-12 16:20　服务回执已发送"]},{id:"QF20261212021",type:"代祈福",person:"吴先生",deity:"文殊菩萨",wish:"学业顺遂 · 吴同学",time:"12-12 10:31",amount:"¥88.00",status:"待安排",progress:["12-12 10:31　访客提交订单"]},{id:"QD20261211094",type:"供灯",person:"许女士",deity:"观世音菩萨",wish:"平安灯 · 全家祈愿",time:"12-11 17:05",amount:"¥268.00",status:"待回执",progress:["12-11 17:05　访客提交订单","12-12 09:20　供灯服务及巡灯完成，待发送回执"]},{id:"QF20261211082",type:"代祈福",person:"林女士",deity:"观世音菩萨",wish:"平安祈愿 · 家人安康",time:"12-11 15:42",amount:"¥112.00",status:"服务中",progress:["12-11 15:42　访客提交订单","12-11 16:10　祈福名单已核对"]}];
+const prayerServiceCatalog = {
+  base: { name: "基础代祈福", price: 30, kind: "base", description: "上香、陈设供品、诵念心愿，由在地法师代劳。" },
+  video: { name: "现场影像回传", price: 0, kind: "included", description: "代上香时拍摄一段现场影像，24 小时内回传，不另收费。", step: 4 },
+  offerings: { name: "增加供品", price: 18, kind: "extra", description: "时令果品、清茶与糕点各一份，按当地习俗陈设于殿前。", step: 2 },
+  return: { name: "供品寄回", price: 12, kind: "extra", description: "祈福后将供品与平安符寄到客户填写的地址，含邮费。", step: 5 },
+  lamp: { name: "点一盏长明灯", price: 28, kind: "extra", description: "在殿内点一盏长明灯，续供三日，记录可查询的灯位。", step: 3 },
+  chant: { name: "诵经回向", price: 36, kind: "extra", description: "为客户与家人诵经一堂，回向平安顺遂。", step: 3 },
+  card: { name: "手写祈愿卡", price: 15, kind: "extra", description: "手写祈愿卡一张，随供品寄回或单独发送图片。", step: 4 }
+};
+const demoOrderDetails = {
+  QF20261212038: { addons: ["offerings", "lamp", "chant"], goal: "平安祈愿", beneficiary: "林女士及家人",
+    wish: "愿家人平安健康，日子温暖有光。", note: "长明灯请登记灯位，便于后续查看。" },
+  QF20261212021: { addons: ["offerings", "return", "lamp"], goal: "学业顺遂", beneficiary: "吴同学",
+    wish: "愿学业精进，不负每一份努力。", note: "祈福后请将供品和平安符一并寄回。",
+    shipping: { recipient: "吴先生（演示）", phone: "138****0012", address: "广东省梅州市梅江区（演示地址）" } },
+  QF20261211082: { addons: ["offerings", "lamp", "chant"], goal: "平安祈愿", beneficiary: "林女士及家人",
+    wish: "愿家人平安健康，所行皆坦途。", note: "回向对象为全家。" },
+  QF20261214006: { addons: ["card"], goal: "工作顺遂", beneficiary: "郑女士本人",
+    wish: "愿工作顺遂，好事慢慢发生。", note: "祈愿卡请单独发图。", cardText: "愿工作顺遂，好事慢慢发生。" },
+  QD20261212035: { product: "药师灯", goal: "消灾延寿", beneficiary: "陈先生及家人",
+    wish: "愿家人身体安康，平安顺遂。", note: "请登记供奉殿堂和灯位。" },
+  QD20261211094: { product: "平安灯", goal: "全家平安", beneficiary: "许女士及家人",
+    wish: "愿全家平安，诸事顺意。", note: "希望回执附上灯位照片。" },
+  PW20261212029: { product: "先人超荐牌位", goal: "先人超荐", beneficiary: "周氏先人",
+    wish: "敬念先人，愿先人安宁。", note: "牌位称谓请按下单资料填写。" }
+};
+
+function purchasedItems(order) {
+  if (Array.isArray(order.purchasedItems)) return order.purchasedItems;
+  const demo = demoOrderDetails[order.id];
+  if (!demo) return [];
+  if (demo.addons) return ["base", "video", ...demo.addons].map(code => ({ code, ...prayerServiceCatalog[code] }));
+  const price = Number(String(order.amount).replace(/[¥￥,\s]/g, ""));
+  return [{ name: demo.product, price, kind: "base", description: order.type + "服务" }];
+}
+
+function customerRequest(order) {
+  return order.customerRequest || demoOrderDetails[order.id] || { wish: order.wish };
+}
+
+function orderSearchText(order) {
+  const request = customerRequest(order);
+  return [order.id, order.person, order.wish, order.type, orderDeity(order), request.goal, request.beneficiary,
+    request.wish, request.note, ...purchasedItems(order).map(item => item.name)].join(" ").toLowerCase();
+}
+
+function orderStepRequirements(order, index) {
+  return purchasedItems(order).filter(item => item.step === index || prayerServiceCatalog[item.code]?.step === index)
+    .map(item => item.name + "：" + (item.description || prayerServiceCatalog[item.code]?.description || "按订单记录执行"));
+}
+
+function orderAmountLabel(amount) {
+  return amount !== null && amount !== "" && amount !== undefined && Number.isFinite(Number(amount))
+    ? money(amount).replace(/\.00$/, "") : "待核对";
+}
+const newDemoOrder = {id:"QF20261214006",type:"代祈福",person:"郑女士",deity:"观世音菩萨",wish:"工作顺遂",time:"12-14 13:25",amount:"¥45.00",status:"待安排",progress:["12-14 13:25　访客提交订单"]};
+let orderData=readStore("orders", [newDemoOrder, ...orderSeed]),currentArea="kejia",toastT,dialogHandler=null,activeThread="lin";
+if (orderData.some(order => orderSeed.some(sample => sample.id === order.id))
+  && !orderData.some(order => order.id === newDemoOrder.id)) {
+  orderData.unshift(newDemoOrder);
+}
+const orderFlows={"代祈福":["核对祈愿内容与名单","确认祈福时段与殿堂","准备香案与供品","进行祈福仪式","完成仪式与回执素材","整理服务记录"],"供灯":["确认灯型、时长与祈愿人","分配灯位与供奉殿堂","完成灯位布置与上灯","举行供灯祈愿仪式","巡检灯位与供奉状态","整理灯位回执素材"],"牌位":["核对牌位姓名与文疏","确认安奉殿堂与期限","制作或书写牌位","安奉至指定殿堂","举行祈福或超荐仪式","整理安奉回执素材"]};
+const sampleDeities={QF20261212038:"观世音菩萨",QD20261212035:"药师琉璃光如来",PW20261212029:"地藏菩萨",QF20261212021:"文殊菩萨",QD20261211094:"观世音菩萨",QF20261211082:"观世音菩萨"};
+function orderDeity(o){return (o.deity||sampleDeities[o.id]||"未填写").trim()}
+function stepNames(o){return orderFlows[o.type]||orderFlows["代祈福"]}
+function initOrderWorkflow(o){if(o.status==="待接单")o.status="待安排";if(o.status==="已接单")o.status="已安排";o.history=(o.history||o.progress||[]).map(x=>String(x).replace("寺务人员确认接单","服务计划已录入").replace("服务安排已登记","服务计划已录入"));o.assignment=o.assignment||{};if(!o.assignment.assigneeId&&o.assignment.assignee){const legacy=staffData.find(x=>x.name===o.assignment.assignee);if(legacy)o.assignment.assigneeId=legacy.id}if(o.receipt&&o.receipt.video&&!o.receipt.media)o.receipt.media=o.receipt.video;if(!Array.isArray(o.steps)){const n=stepNames(o),done=o.status==="已回执"||o.status==="待回执"?n.length:o.status==="服务中"?2:o.status==="已安排"?1:0;o.steps=n.map((name,i)=>({name,status:i<done?"done":i===done&&o.status==="服务中"?"doing":"todo",note:"",time:"",assigneeId:"",assigneeName:""}));}o.steps.forEach(st=>{st.assigneeId=st.assigneeId||"";st.assigneeName=st.assigneeName||"";if(!st.assigneeId&&st.assigneeName){const legacyStaff=staffData.find(x=>x.name===st.assigneeName);if(legacyStaff)st.assigneeId=legacyStaff.id}st.note=st.note||"";st.time=st.time||""});if(!o.history.length)o.history=[o.time+"　访客提交订单"];delete o.progress;return o}
+orderData.forEach(initOrderWorkflow);saveStore("orders",orderData);
+function setTheme(key){if(!areas[key])return;currentArea=key;document.body.dataset.theme=key;const label=areas[key].name+"文化区";["sideCulture","heroTemple","previewArea","loginCulture","profileArea","topCulture"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=id==="heroTemple"?label+" · 寺务管理工作台":label})}
+function updateTemple(name){const t=(name||"").trim()||"寺庙名称";["sideTemple","welcomeTemple","previewTemple","previewName"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=t});const key=detectArea(t);if(key)setTheme(key);else{["sideCulture","previewArea","loginCulture","profileArea","topCulture"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent="暂未识别所在地"});const hero=document.getElementById("heroTemple");if(hero)hero.textContent="暂未识别所在地 · 寺务管理工作台"}return key}
+function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function money(n){return "¥"+Number(n||0).toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2})}
+document.getElementById("templeName").addEventListener("input",e=>updateTemple(e.target.value));
+document.getElementById("loginForm").addEventListener("submit",e=>{e.preventDefault();const a=document.getElementById("account").value.trim(),t=document.getElementById("templeName").value.trim(),pw=document.getElementById("password").value;if(a!=="temple_admin"||pw!=="BaishenGO2026"){toast("演示账号或密码不正确");return}if(!t){toast("请输入寺庙名称");return}const key=updateTemple(t);if(!key){toast("暂未识别该寺庙文化区，请在寺庙名称中写明所在地");return}document.getElementById("profileTemple").value=t;document.getElementById("operatorName").textContent=a;document.getElementById("operatorAvatar").textContent=a.slice(0,1);document.getElementById("topUser").textContent=a;document.getElementById("login").style.display="none";document.getElementById("workspace").style.display="block";renderAll()});
+document.getElementById("profileTemple").addEventListener("input",e=>updateTemple(e.target.value));
+document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+const pageNames={overview:"工作总览",official:"寺庙主页",orders:"电子订单",festivals:"节庆预约",finance:"账目管理",service:"客服中心",staff:"寺观工作人员",shop:"文创小店"};
+function go(key){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+key));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===key));const crumb=document.getElementById("crumb");if(crumb)crumb.textContent=pageNames[key]||"工作总览";window.scrollTo({top:0,behavior:"smooth"})}
+function toast(s){const e=document.getElementById("toast");e.textContent=s;e.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("show"),2400)}
+function openModal(title,body,action,handler,hideAction){document.getElementById("dialog").classList.remove("order-detail-dialog");document.getElementById("dialogTitle").textContent=title;document.getElementById("dialogBody").innerHTML=body;const footer=document.getElementById("dialogFooter"),btn=document.getElementById("dialogAction");footer.style.display=hideAction?"none":"flex";btn.textContent=action||"确认";dialogHandler=handler||null;btn.onclick=()=>{if(dialogHandler)dialogHandler()};document.getElementById("dialog").style.display="flex"}
+function closeDialog(){document.getElementById("dialog").style.display="none";dialogHandler=null}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDialog()});
+function orderClass(s){return s==="待安排"?"wait":s==="已安排"?"active":s==="服务中"?"active":s==="待回执"?"reply":"done"}
+function completedSteps(o){return o.steps.filter(x=>x.status==="done").length}
+function progressText(o){const current=o.steps.find(x=>x.status!=="done"),lead=current?(current.assigneeId?staffLabel(current.assigneeId):current.assigneeName||"未指派"):"";return o.status==="已回执"?"全部服务环节已完成":o.status==="待回执"?`${completedSteps(o)}/${o.steps.length} 环节 · 待发送回执`:o.status==="待安排"?`等待排期 · 总负责人 ${staffLabel(o.assignment?.assigneeId,o.assignment?.assignee||"未指派")}`:o.status==="已安排"?`已排期 · ${o.assignment.serviceDate||"待定"} · 总负责人 ${staffLabel(o.assignment.assigneeId,o.assignment.assignee||"未指派")}`:`${completedSteps(o)}/${o.steps.length} 环节 · ${current?current.name+" · "+lead:"服务已完成"}`}
+function orderNeedsAction(order) {
+  return order.status === "待安排" || order.status === "待回执";
+}
+
+function applyOrderFilters(filter = "全部", query = "") {
+  document.querySelectorAll("#page-orders [data-type]").forEach(button => {
+    button.classList.toggle("active", button.dataset.type === "全部订单");
+  });
+  document.querySelectorAll("#page-orders [data-filter]").forEach(button => {
+    button.classList.toggle("selected", button.dataset.filter === filter);
+  });
+  document.getElementById("orderSearch").value = query;
+  renderOrders();
+}
+
+function renderOrders() {
+  const page = document.getElementById("page-orders");
+  const type = page.querySelector("[data-type].active")?.dataset.type || "全部订单";
+  const filter = page.querySelector("[data-filter].selected")?.dataset.filter || "全部";
+  const query = document.getElementById("orderSearch").value.trim().toLowerCase();
+  const pending = orderData.filter(orderNeedsAction);
+  const list = orderData.filter(order => {
+    if (type !== "全部订单" && type !== order.type) return false;
+    if (filter === "待处理" && !orderNeedsAction(order)) return false;
+    if (filter !== "全部" && filter !== "待处理" && order.status !== filter) return false;
+    return orderSearchText(order).includes(query);
+  });
+  document.getElementById("orderRows").innerHTML = list.map(order => `
+    <tr>
+      <td>${escapeHTML(order.id)}</td><td><strong>${escapeHTML(order.type)}</strong></td>
+      <td class="order-service-cell">${orderServicesCell(order)}</td><td>${escapeHTML(order.person)}</td>
+      <td><strong>${escapeHTML(orderDeity(order))}</strong></td><td class="order-needs-cell">${orderNeedsCell(order)}</td>
+      <td>${escapeHTML(order.time)}</td><td>${escapeHTML(order.amount)}</td>
+      <td><span class="state ${orderClass(order.status)}">${escapeHTML(order.status)}</span>
+        <div class="order-progress">${escapeHTML(progressText(order))}</div></td>
+      <td><button class="link" onclick="orderDetail('${escapeHTML(order.id)}')">查看 / 管理</button></td>
+    </tr>`).join("") || '<tr><td colspan="10" class="shop-empty">没有符合条件的订单</td></tr>';
+
+  document.getElementById("recentOrderRows").innerHTML = orderData.slice(0, 3).map(order => `
+    <tr><td>${escapeHTML(order.id)}</td><td class="order-service-cell">${orderServicesCell(order)}</td>
+      <td>${escapeHTML(order.person)}</td><td>${escapeHTML(orderDeity(order))}</td><td>${escapeHTML(order.time)}</td>
+      <td>${escapeHTML(order.amount)}</td><td><span class="state ${orderClass(order.status)}">${escapeHTML(order.status)}</span></td></tr>`).join("");
+
+  const values = [
+    orderData.length,
+    orderData.filter(order => order.status === "待安排").length,
+    orderData.filter(order => order.status === "已安排" || order.status === "服务中").length,
+    orderData.filter(order => order.status === "待回执").length
+  ];
+  page.querySelectorAll(".orders-summary .value").forEach((element, index) => {
+    element.innerHTML = `${values[index]}<em>单</em>`;
+  });
+  document.getElementById("orderListCount").textContent = `当前显示 ${list.length} 笔订单，共 ${orderData.length} 笔`;
+  document.getElementById("overviewOrderCount").textContent = orderData.length;
+  document.getElementById("overviewPendingCount").textContent = pending.length;
+  document.getElementById("heroPendingCount").textContent = pending.length;
+}
+document.querySelectorAll("[data-type]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-type]").forEach(x=>x.classList.toggle("active",x===b));renderOrders()}));
+document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("selected",x===b));renderOrders()}));
+document.getElementById("orderSearch").addEventListener("input",renderOrders);
+function stepActionHTML(o,i,st){if(o.status==="已回执")return '<span class="state done">已归档</span>';const assigned=!!(st.assigneeId||st.assigneeName);if(st.status==="done")return `<button class="btn btn-soft" onclick="manageOrderStep('${escapeHTML(o.id)}',${i})">${assigned?"查看 / 改派":"补指定负责人"}</button>`;const label=!assigned?"指定负责人":o.status==="待安排"?"改派负责人":st.status==="doing"?"更新进度 / 改派":"指定负责人";return `<button class="btn btn-soft" onclick="manageOrderStep('${escapeHTML(o.id)}',${i})">${label}</button>`}
+function orderServicesCell(order) {
+  const items = purchasedItems(order);
+  const primary = items.find(item => item.kind === "base");
+  const details = items.filter(item => item !== primary).map(item => item.name).join(" · ");
+  return `<strong>${escapeHTML(primary?.name || (items.length ? order.type : "未提供项目"))}</strong>
+    ${details ? `<span class="order-cell-note">${escapeHTML(details)}</span>` : ""}`;
+}
+
+function orderNeedsCell(order) {
+  const request = customerRequest(order);
+  return `<strong>${escapeHTML(request.goal || order.type)}</strong>
+    <span class="order-cell-note">${escapeHTML(request.wish || "未填写心愿")}</span>`;
+}
+
+function orderDetailField(label, value) {
+  return `<div><span class="detail-label">${label}</span><p class="order-detail-need">${escapeHTML(value || "未填写")}</p></div>`;
+}
+
+function orderPurchaseSection(order) {
+  const items = purchasedItems(order);
+  const rows = items.map(item => {
+    const tag = { base: "主服务", included: "每单都含", extra: "已选增值" }[item.kind];
+    const price = item.kind === "included" && Number(item.price) === 0 ? "已含 · ¥0"
+      : (item.kind === "extra" ? "+" : "") + orderAmountLabel(item.price);
+    return `<div class="order-purchase-row">
+      <div><strong>${escapeHTML(item.name)}</strong> ${tag ? `<span class="state ${item.kind === "included" ? "done" : "active"}">${tag}</span>` : ""}
+        ${item.description ? `<p>${escapeHTML(item.description)}</p>` : ""}</div>
+      <span class="order-purchase-price">${price}</span>
+    </div>`;
+  }).join("");
+  const subtotal = items.reduce((sum, item) => sum + Math.round(Number(item.price) * 100), 0);
+  const paid = Number(String(order.amount).replace(/[¥￥,\s]/g, ""));
+  const discrepancy = items.length && Number.isFinite(paid) && Number.isFinite(subtotal) && Math.round(paid * 100) !== subtotal;
+  return `<section class="order-detail-section">
+    <h3>购买服务与费用</h3>
+    ${rows || '<p class="order-purchase-note">这笔订单未提供购买项目明细。</p>'}
+    <div class="order-purchase-total"><span>实付合计</span><span>${escapeHTML(order.amount || "未登记")}</span></div>
+    ${discrepancy ? `<p class="order-purchase-note">项目合计 ${money(subtotal / 100)}，与实付不同，请核对订单。</p>` : ""}
+  </section>`;
+}
+
+function orderNeedsSection(order) {
+  const request = customerRequest(order);
+  const items = purchasedItems(order);
+  const shipping = request.shipping || {};
+  const shippingBlock = items.some(item => item.code === "return") ? `
+    <div class="order-return-note"><strong>供品寄回资料</strong>
+      <div class="order-detail-fields">
+        ${orderDetailField("收件人", shipping.recipient)}
+        ${orderDetailField("联系电话", shipping.phone)}
+        ${orderDetailField("收货地址", shipping.address)}
+      </div>
+    </div>` : "";
+  const cardBlock = items.some(item => item.code === "card") ? `<div class="order-return-note">${orderDetailField("祈愿卡文案", request.cardText || request.wish)}</div>` : "";
+  return `<section class="order-detail-section">
+    <h3>客户需求</h3>
+    <div class="order-detail-fields">
+      ${orderDetailField("祈愿事项", request.goal)}
+      ${orderDetailField("祈福对象", request.beneficiary)}
+      ${orderDetailField("对应神明", orderDeity(order))}
+      <div class="wide"><span class="detail-label">心愿原文</span><p class="order-detail-need">${escapeHTML(request.wish || "未填写")}</p></div>
+      <div class="wide"><span class="detail-label">其他备注</span><p class="order-detail-need">${escapeHTML(request.note || "未填写")}</p></div>
+    </div>${shippingBlock}${cardBlock}
+  </section>`;
+}
+
+function orderDetail(id) {
+  const order = orderData.find(item => item.id === id);
+  if (!order) return;
+  const steps = order.steps.map((step, index) => {
+    const owner = step.assigneeId ? staffLabel(step.assigneeId) : step.assigneeName || "尚未指派";
+    const role = staffRole(step.assigneeId);
+    const status = { done: "已完成", doing: "进行中", todo: "待处理" }[step.status];
+    const requirements = orderStepRequirements(order, index).map(text => `<div>${escapeHTML(text)}</div>`).join("");
+    return `<div class="order-step ${escapeHTML(step.status)}">
+      <div class="step-dot">${step.status === "done" ? "✓" : index + 1}</div>
+      <div><div class="step-title">${escapeHTML(step.name)}</div>
+        <div class="step-meta">${status} · 责任人：${escapeHTML(owner)}${role ? "（" + escapeHTML(role) + "）" : ""}
+          ${step.time ? " · " + escapeHTML(step.time) : ""}${step.note ? " · " + escapeHTML(step.note) : ""}</div>
+        ${requirements ? `<div class="order-step-requirements">${requirements}</div>` : ""}
+      </div>${stepActionHTML(order, index, step)}
+    </div>`;
+  }).join("");
+
+  const a = order.assignment || {};
+  const arrangedAt = [a.serviceDate, a.serviceTime].filter(Boolean).join(" ");
+  const assignment = order.status === "待安排" && !a.assigneeId
+    ? '<p class="shop-muted">尚未排期。请登记时间、殿堂和总负责人。</p>'
+    : `<div class="order-detail-fields">
+        ${orderDetailField("服务时间", arrangedAt)}${orderDetailField("服务殿堂 / 地点", a.location)}
+        ${orderDetailField("总负责人", staffLabel(a.assigneeId, a.assignee || "未指派"))}
+        <div class="wide">${orderDetailField("安排说明", a.note)}</div>
+      </div>`;
+  const history = order.history.map(entry => `<li>${escapeHTML(entry)}</li>`).join("");
+  const receipt = order.receipt ? `<section class="order-detail-section"><h3>回执内容</h3>
+    <p>${escapeHTML(order.receipt.note || "服务已完成")}</p>
+    <p class="order-purchase-note">${order.receipt.media ? "回执文件：" + escapeHTML(order.receipt.media) : "未附媒体文件"} · ${escapeHTML(order.receipt.sentAt || "尚未发送")}</p>
+  </section>` : "";
+
+  const body = `<div class="order-detail">
+    <div class="order-detail-fields">
+      ${orderDetailField("下单人", order.person)}${orderDetailField("下单时间", order.time)}
+      <div><span class="detail-label">订单状态</span><p><span class="state ${orderClass(order.status)}">${escapeHTML(order.status)}</span></p></div>
+    </div>
+    ${orderPurchaseSection(order)}
+    ${orderNeedsSection(order)}
+    <section class="order-detail-section"><h3>服务安排</h3>${assignment}</section>
+    <div class="order-detail-step-head"><h3>服务进度与责任人 · ${completedSteps(order)}/${order.steps.length}</h3>
+      ${order.status !== "已回执" ? `<button class="link" onclick="editOrderSchedule('${escapeHTML(order.id)}')">${order.status === "待安排" ? "安排服务" : "修改安排"}</button>` : ""}
+    </div>${steps}
+    <section class="order-detail-section"><h3>操作记录</h3><ul class="shop-history">${history}</ul></section>
+    ${receipt}
+  </div>`;
+
+  const actions = {
+    "待安排": ["安排服务并指派总负责人", () => editOrderSchedule(id)],
+    "已安排": ["开始服务", () => startOrderService(id)],
+    "服务中": ["添加处理备注", () => addOrderNote(id)],
+    "待回执": ["整理 / 发送服务回执", () => sendOrderReceipt(id)]
+  };
+  const [label, action] = actions[order.status] || ["关闭", closeDialog];
+  openModal("订单服务管理 · " + order.id, body, label, action);
+  document.getElementById("dialog").classList.add("order-detail-dialog");
+}
+function editOrderSchedule(id){const o=orderData.find(x=>x.id===id);if(!o)return;const a=o.assignment||{},today=new Date().toISOString().slice(0,10);openModal("安排服务 · "+o.id,`<p style=\"font-size:10px;color:#7f8d8e\">先确认服务计划和总负责人；后续每个环节仍可单独指派工作人员。</p><div class=\"fields\"><div class=\"field\"><label>服务日期</label><input id=\"assDate\" type=\"date\" value=\"${escapeHTML(a.serviceDate||today)}\" required></div><div class=\"field\"><label>服务时间</label><input id=\"assTime\" type=\"time\" value=\"${escapeHTML(a.serviceTime||"09:00")}\" required></div><div class=\"field\"><label>服务殿堂 / 地点</label><input id=\"assLocation\" value=\"${escapeHTML(a.location||"大雄宝殿")}\" required></div><div class=\"field\"><label>订单总负责人（在岗人员）</label><select id=\"assigneeId\">${staffOptions(o.type,a.assigneeId||"")}</select></div><div class=\"field wide\"><label>内部安排说明</label><textarea id=\"assNote\" placeholder=\"例如需准备的供品、牌位或现场协助事项\">${escapeHTML(a.note||"")}</textarea></div></div>` ,"保存服务安排",()=>{const date=document.getElementById("assDate").value,time=document.getElementById("assTime").value,location=document.getElementById("assLocation").value.trim(),assigneeId=document.getElementById("assigneeId").value,person=staffData.find(x=>x.id===assigneeId);if(!date||!time||!location){toast("请填写服务日期、时间和地点");return}if(!person||!eligibleStaff(o.type).some(x=>x.id===person.id)){toast(eligibleStaff(o.type).length?"请选择可负责该服务的在岗人员":"没有可指派人员，请先在寺观工作人员中添加在岗人员");return}o.assignment={...a,serviceDate:date,serviceTime:time,location,assigneeId:person.id,assignee:person.name,note:document.getElementById("assNote").value.trim()};if(o.status==="待安排")o.status="已安排";const first=o.steps[0];if(first&&!first.assigneeId&&!first.assigneeName){first.assigneeId=person.id;first.assigneeName=person.name}o.history.push(stamp()+`　服务计划已登记：${date} ${time} · ${location} · 总负责人 ${person.name}`);saveStore("orders",orderData);closeDialog();renderOrders();orderDetail(o.id);toast("服务安排已保存，总负责人已指派")})}
+function startOrderService(id){const o=orderData.find(x=>x.id===id);if(!o)return;const first=o.steps.find(x=>x.status!=="done");if(first&&!first.assigneeId&&!first.assigneeName){const main=o.assignment?.assigneeId;if(main){first.assigneeId=main;first.assigneeName=staffLabel(main)}else{toast("请先为当前环节指定负责人");return}}o.status="服务中";if(first)first.status="doing";const owner=first?(first.assigneeId?staffLabel(first.assigneeId):first.assigneeName):"";o.history.push(stamp()+"　服务开始"+(first?` · ${first.name}由${owner}负责`:""));saveStore("orders",orderData);closeDialog();renderOrders();orderDetail(o.id);toast("服务已开始，可逐项指定负责人并登记环节进度")}
+function manageOrderStep(id,index){const o=orderData.find(x=>x.id===id),st=o?.steps[index];if(!o||!st)return;if(o.status==="已回执"){toast("已完成归档的订单不能修改");return}const readonlyProgress=o.status==="待安排"||o.status==="待回执",previousDone=o.steps.slice(0,index).every(x=>x.status==="done"),ownerLabel=st.assigneeId?staffLabel(st.assigneeId):st.assigneeName||"未指派";const statusField=readonlyProgress?`<div class=\"field\"><label>当前环节状态</label><input value=\"${st.status==="done"?"已完成":st.status==="doing"?"进行中":"待处理"}\" disabled></div>`:`<div class=\"field\"><label>环节进度</label><select id=\"stepStatus\"><option value=\"${st.status}\">${st.status==="done"?"已完成":st.status==="doing"?"进行中":"待处理"}（保持）</option>${st.status!=="doing"?"<option value=\"doing\">进行中</option>":""}${st.status!=="done"?"<option value=\"done\">已完成</option>":""}</select></div>`;const rule=o.status==="待安排"?"当前尚未排期，可以先指定本环节负责人；排期后再更新服务进度。":o.status==="待回执"?"服务环节已完成，当前可补充责任人或处理说明。":!previousDone?"请先完成前序环节，再推进此环节。":"指定负责人后可更新进度；完成本环节后可继续下一环节。";openModal("环节责任与进度 · "+(index+1),`<p style=\"font-size:12px;margin:0 0 9px\"><b>${escapeHTML(st.name)}</b></p><p style=\"font-size:10px;color:#7f8d8e;line-height:1.7\">${rule}</p><div class=\"fields\"><div class=\"field\"><label>本环节负责人（${escapeHTML(o.type)}）</label><select id=\"stepAssignee\">${staffOptions(o.type,st.assigneeId||"")}</select><small style=\"color:#899596\">当前记录：${escapeHTML(ownerLabel)}</small></div>${statusField}<div class=\"field wide\"><label>处理说明 / 交接内容</label><textarea id=\"stepNote\" placeholder=\"记录核对结果、服务情况或需要交接的事项\">${escapeHTML(st.note||"")}</textarea></div></div>`,"保存环节记录",()=>{const assigneeId=document.getElementById("stepAssignee").value,person=staffData.find(x=>x.id===assigneeId),note=document.getElementById("stepNote").value.trim(),value=readonlyProgress?st.status:document.getElementById("stepStatus").value;if(!person||!eligibleStaff(o.type).some(x=>x.id===person.id)){toast(eligibleStaff(o.type).length?"请选择可负责该服务的在岗人员":"暂无可指派人员，请先添加在岗工作人员");return}if(!readonlyProgress&&value!==st.status&&!previousDone){toast("请先按顺序完成前面的服务环节");return}if(value==="done"&&st.status!=="done"&&o.steps.slice(0,index).some(x=>x.status!=="done")){toast("请先完成前面的服务环节");return}st.assigneeId=person.id;st.assigneeName=person.name;st.note=note;if(!readonlyProgress){st.status=value;if(value==="doing")o.status="服务中";if(value==="done"&&o.status==="已安排")o.status="服务中";if(value==="done"){const next=o.steps.slice(index+1).find(x=>x.status!=="done");if(next&&next.status==="todo"&&next.assigneeId)next.status="doing"}if(o.steps.every(x=>x.status==="done"))o.status="待回执"}st.time=stamp();o.history.push(stamp()+`　${st.name} · 负责人 ${person.name} · ${readonlyProgress?"责任人 / 说明已更新":value==="done"?"已完成":value==="doing"?"进行中":"负责人已更新"}`+(note?" · "+note:""));saveStore("orders",orderData);closeDialog();renderOrders();orderDetail(o.id);toast(o.status==="待回执"?"全部服务环节已完成，可整理并发送回执":"环节责任人与进度已保存")})}
+function addOrderNote(id){const o=orderData.find(x=>x.id===id);if(!o)return;openModal("添加处理备注",`<div class=\"field\"><label>内部处理记录</label><textarea id=\"orderNote\" placeholder=\"记录与访客沟通、物品准备或交接事项\"></textarea></div>`,"保存备注",()=>{const note=document.getElementById("orderNote").value.trim();if(!note){toast("请填写备注内容");return}o.history.push(stamp()+"　处理备注："+note);saveStore("orders",orderData);closeDialog();orderDetail(o.id);toast("处理备注已保存")})}
+function serviceReceipt(o){openModal("整理服务回执 · "+o.id,`<p style=\"font-size:10px;color:#7f8d8e\">${purchasedItems(o).some(item=>item.code==="video")?"本单含现场影像回传。请保留代上香的视频，按订单约定在 24 小时内回传。":"请填写访客可见的服务说明，可附视频或现场照片。"}</p><div class=\"field\"><label>回执说明</label><textarea id=\"receiptNote\" placeholder=\"说明已完成的服务内容、日期与供奉情况\">${escapeHTML(o.receipt?.note||`${o.type}服务已按安排完成。`)}</textarea></div><div class=\"field\" style=\"margin-top:10px\"><label>视频 / 图片回执（可选）</label><input id=\"receiptVideo\" type=\"file\" accept=\"video/*,image/*\"><small id=\"videoFileName\" style=\"display:block;color:#829091;margin-top:6px\">选择文件后显示文件名；本网页目前保存文件信息，不会上传到服务器。</small></div>`,"保存回执",()=>{const file=document.getElementById("receiptVideo").files[0];o.receipt={note:document.getElementById("receiptNote").value.trim(),media:file?file.name:(o.receipt?.media||""),sentAt:"待发送"};o.status="待回执";o.history.push(stamp()+"　服务回执已整理"+(file?"："+file.name:""));saveStore("orders",orderData);closeDialog();renderOrders();orderDetail(o.id);toast("回执已保存，请检查后发送给访客")});document.getElementById("receiptVideo").addEventListener("change",e=>{document.getElementById("videoFileName").textContent=e.target.files[0]?"已选择："+e.target.files[0].name:"选择文件后显示文件名；本网页目前保存文件信息，不会上传到服务器。"})}
+function sendOrderReceipt(id){const o=orderData.find(x=>x.id===id);if(!o)return;if(!o.receipt){serviceReceipt(o);return}o.status="已回执";o.receipt.sentAt=stamp();o.history.push(stamp()+"　服务回执已发送给访客");saveStore("orders",orderData);closeDialog();renderOrders();toast("服务回执已发送，订单流程完成")}
+function stamp(){return new Date().toLocaleString("zh-CN",{month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false})}
+function exportCSV(filename,rows){const csv="\ufeff"+rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);toast("文件已导出："+filename)}
+function exportOrders() {
+  const headers = ["订单编号", "类型", "下单人", "对应神明", "购买服务", "每单包含", "已选增值服务",
+    "实付金额", "祈愿事项", "祈福对象", "心愿原文", "客户备注", "下单时间", "状态",
+    "服务日期", "服务时间", "殿堂地点", "总负责人", "进度环节", "环节记录", "回执说明", "回执文件"];
+  const rows = orderData.map(order => {
+    const items = purchasedItems(order);
+    const request = customerRequest(order);
+    const itemList = kind => items.filter(item => item.kind === kind)
+      .map(item => item.name + " " + orderAmountLabel(item.price)).join("；");
+    const progress = order.steps.map(step => {
+      const status = { done: "已完成", doing: "进行中", todo: "待处理" }[step.status];
+      const owner = step.assigneeId ? staffLabel(step.assigneeId) : step.assigneeName || "未指派";
+      return step.name + "：" + status + " / 负责人：" + owner;
+    }).join("；");
+    return [order.id, order.type, order.person, orderDeity(order), itemList("base"), itemList("included"), itemList("extra"),
+      order.amount, request.goal || "", request.beneficiary || "", request.wish || "", request.note || "", order.time, order.status,
+      order.assignment?.serviceDate || "", order.assignment?.serviceTime || "", order.assignment?.location || "",
+      order.assignment?.assignee || "", progress, order.history.join("；"), order.receipt?.note || "", order.receipt?.media || ""];
+  });
+  exportCSV("寺庙订单明细.csv", [headers, ...rows]);
+}
+function exportDashboard(){exportCSV("寺庙运营报表.csv",[["统计项","数量"],["订单总数",orderData.length],["待安排",orderData.filter(o=>o.status==="待安排").length],["服务中",orderData.filter(o=>o.status==="服务中").length],["待回执",orderData.filter(o=>o.status==="待回执").length],["活动数",events.length]])}
+function exportFinance() {
+  const entries = visibleTransactions();
+  if (!entries.length) return toast("当前筛选下没有收支记录");
+  exportCSV("寺庙收支明细-" + financePeriod + ".csv", [
+    ["入账日期", "业务来源", "收支类型", "分类", "项目说明", "关联订单", "经办人", "金额", "凭证状态"],
+    ...entries.map(entry => [entry.day, financeSources[entry.source], entry.type, entry.category || "", entry.title,
+      entry.orderId || "", entry.handler, (entry.type === "收入" ? "" : "-") + Number(entry.amount).toFixed(2), entry.voucher])
+  ]);
+}
+function profileFields(){return [...document.querySelectorAll("#page-official input:not([type=file]),#page-official textarea")].map(el=>({value:el.value,placeholder:el.placeholder}))}
+function saveProfile(){const fields=profileFields();saveStore("profile",fields);const name=document.getElementById("profileTemple").value.trim();if(name)updateTemple(name);document.getElementById("previewName").textContent=name||"寺庙名称";document.getElementById("previewTemple").textContent=name||"寺庙名称";toast("寺庙主页信息已保存到本机浏览器")}
+function previewProfile(){const name=document.getElementById("profileTemple").value||"寺庙名称",desc=document.querySelector("#profile-basic textarea")?.value||"",address=document.querySelector("#profile-basic .fields input:nth-of-type(2)")?.value||"",halls=document.querySelector("#profile-halls textarea")?.value||"";openModal("访客端主页预览",`<div class="profile-preview"><div class="preview-cover">${escapeHTML(name)}</div><h4>${escapeHTML(name)}</h4><p>${escapeHTML(desc)}</p><div class="tags"><span>${escapeHTML(areas[currentArea]?.name||"")}文化区</span><span>${escapeHTML(address)}</span></div><h4>殿堂神明</h4><p style="white-space:pre-line">${escapeHTML(halls)}</p></div>`,"返回编辑",closeDialog)}
+function restoreProfile(){const fields=readStore("profile",null);if(!fields)return;[...document.querySelectorAll("#page-official input:not([type=file]),#page-official textarea")].forEach((el,i)=>{if(fields[i])el.value=fields[i].value});updateTemple(document.getElementById("profileTemple").value)}
+document.getElementById("coverUpload").addEventListener("change",e=>{const f=e.target.files[0];if(f){document.getElementById("coverFileName").textContent="已选择："+f.name;document.getElementById("previewTemple").style.backgroundImage=`linear-gradient(125deg,#0005,#0005),url('${URL.createObjectURL(f)}')`;document.getElementById("previewTemple").style.backgroundSize="cover";toast("封面图片已载入预览，点击保存可保存主页文字内容")}});
+document.querySelectorAll("[data-profile]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-profile]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".profile-fields").forEach(x=>{x.style.display=x.id==="profile-"+b.dataset.profile?"block":"none"})}));
+let events=readStore("events",[{id:"ev1",name:"冬至祈福法会",date:"2026-12-18",time:"09:00",place:"大雄宝殿",count:126,capacity:160,deadline:"2026-12-17",desc:"冬至祈福法会，欢迎预约参加。",active:true},{id:"ev2",name:"平安灯祈愿夜",date:"2026-12-24",time:"18:30",place:"观音殿",count:82,capacity:120,deadline:"2026-12-23",desc:"点亮平安灯，为家人祈愿。",active:true},{id:"ev3",name:"新年祈福上香",date:"2027-01-01",time:"06:30",place:"山门广场",count:214,capacity:260,deadline:"2026-12-31",desc:"新年祈福活动。",active:true}]);
+function renderEvents(){document.getElementById("festivalList").innerHTML=events.map((e,i)=>`<div class="festival-item" style="${i===events.length-1?"margin:0":""}"><div class="festival-icon"><svg><use href="#${i%3===0?"lamp":i%3===1?"calendar":"temple"}"/></svg></div><div class="festival-desc"><b>${escapeHTML(e.name)}</b><p>${escapeHTML(e.date)} ${escapeHTML(e.time)} · ${escapeHTML(e.place)}</p><small>已报名 ${e.count} 人 / ${e.capacity} 人　·　报名截止 ${escapeHTML(e.deadline||"未设置")}　·　${e.active?"开放报名":"已暂停"}</small></div><button class="btn btn-soft" onclick="editEvent('${e.id}')">管理</button></div>`).join("")||"<div class=\"empty\">暂无活动，点击“创建活动”添加第一场活动。</div>"}
+function eventForm(e){const d=e||{name:"",date:"2026-12-31",time:"09:00",place:"",count:0,capacity:100,deadline:"2026-12-30",desc:"",active:true};openModal(e?"编辑活动":"创建活动",`<div class="fields"><div class="field wide"><label>活动名称</label><input id="evName" value="${escapeHTML(d.name)}" required></div><div class="field"><label>活动日期</label><input id="evDate" type="date" value="${escapeHTML(d.date)}" required></div><div class="field"><label>开始时间</label><input id="evTime" type="time" value="${escapeHTML(d.time)}" required></div><div class="field"><label>活动地点</label><input id="evPlace" value="${escapeHTML(d.place)}" required></div><div class="field"><label>报名截止日期</label><input id="evDeadline" type="date" value="${escapeHTML(d.deadline)}"></div><div class="field"><label>预约上限</label><input id="evCapacity" type="number" min="${d.count||0}" value="${d.capacity}"></div><div class="field"><label>状态</label><select id="evActive"><option value="true" ${d.active?"selected":""}>开放报名</option><option value="false" ${!d.active?"selected":""}>暂停报名</option></select></div><div class="field wide"><label>活动说明</label><textarea id="evDesc">${escapeHTML(d.desc)}</textarea></div></div>`,e?"保存活动":"发布活动",()=>{const name=document.getElementById("evName").value.trim(),cap=Number(document.getElementById("evCapacity").value);if(!name||!document.getElementById("evDate").value||!document.getElementById("evPlace").value){toast("请填写活动名称、日期和地点");return}if(cap<(d.count||0)){toast("预约上限不能小于已报名人数");return}const item={...d,id:e?e.id:"ev"+Date.now(),name,date:document.getElementById("evDate").value,time:document.getElementById("evTime").value,place:document.getElementById("evPlace").value,deadline:document.getElementById("evDeadline").value,capacity:cap,desc:document.getElementById("evDesc").value,active:document.getElementById("evActive").value==="true"};if(e)events=events.map(x=>x.id===e.id?item:x);else events.unshift(item);saveStore("events",events);closeDialog();renderAll();toast(e?"活动已保存":"活动已创建并开放预约")});if(e){document.getElementById("dialogFooter").insertAdjacentHTML("afterbegin",`<button class="btn btn-white" onclick="deleteEvent('${e.id}')" style="margin-right:auto;color:#a75d52">删除活动</button>`)}}
+function editEvent(id){const e=events.find(x=>x.id===id);if(e)eventForm(e)}
+function deleteEvent(id){if(!confirm("确定删除这场活动吗？已报名人数记录也会从活动列表中移除。"))return;events=events.filter(x=>x.id!==id);saveStore("events",events);closeDialog();renderAll();toast("活动已删除")}
+function openDialog(title,desc,action){if(title==="创建活动"){eventForm(null);return}}
+let slotData=readStore("slots",[{time:"08:00–09:00",booked:42,capacity:50},{time:"09:00–10:00",booked:48,capacity:50},{time:"10:00–11:00",booked:26,capacity:40},{time:"11:00–12:00",booked:10,capacity:40},{time:"13:00–14:00",booked:18,capacity:40},{time:"14:00–15:00",booked:12,capacity:40},{time:"15:00–16:00",booked:7,capacity:30},{time:"16:00–17:00",booked:0,capacity:30}]);
+function renderSlots(){document.getElementById("slotGrid").innerHTML=slotData.map((s,i)=>`<div class="card" style="padding:12px"><b style="font-size:10px">${escapeHTML(s.time)}</b><div style="font-size:9px;color:#8a9797;margin-top:7px">已预约 ${s.booked} / ${s.capacity} 人</div><div style="height:5px;background:#edf2f0;border-radius:5px;margin:8px 0"><i style="display:block;height:100%;width:${s.capacity?Math.min(100,Math.round(100*s.booked/s.capacity)):0}%;border-radius:5px;background:var(--primary)"></i></div><small style="color:#879495;font-size:8px">剩余 ${s.capacity-s.booked} 位</small><button class="link" style="display:block;margin-top:8px" onclick="editSlot(${i})">调整名额</button></div>`).join("")}
+function editSlot(i){const s=slotData[i];openModal("调整预约时段",`<p style="font-size:11px">${escapeHTML(s.time)} · 当前已预约 ${s.booked} 人</p><div class="field"><label>预约上限</label><input id="slotCapacity" type="number" min="${s.booked}" value="${s.capacity}"></div>`,"保存名额",()=>{const cap=Number(document.getElementById("slotCapacity").value);if(cap<s.booked){toast("预约上限不能少于已预约人数");return}s.capacity=cap;saveStore("slots",slotData);closeDialog();renderSlots();toast("时段名额已保存")})}
+function editSlots(){openModal("分时名额批量调整",`<div class="fields">${slotData.map((s,i)=>`<div class="field"><label>${escapeHTML(s.time)} · 已约 ${s.booked}</label><input class="slotBulk" data-index="${i}" type="number" min="${s.booked}" value="${s.capacity}"></div>`).join("")}</div>`,"保存全部时段",()=>{const inputs=[...document.querySelectorAll(".slotBulk")];for(const x of inputs)if(Number(x.value)<slotData[Number(x.dataset.index)].booked){toast("有时段的预约上限低于已预约人数，请检查");return}inputs.forEach(x=>slotData[Number(x.dataset.index)].capacity=Number(x.value));saveStore("slots",slotData);closeDialog();renderSlots();toast("全部时段名额已更新")})}
+document.querySelectorAll("[data-fest]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-fest]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".festpane").forEach(x=>x.style.display=x.id==="fest-"+b.dataset.fest?"block":"none")}));
+
+const financeDemoMonth = "2026-12";
+const financeSources = { service: "寺务服务", shop: "文创小店" };
+const serviceOpening = { income: 85960, expense: 21000 };
+const shopExpenseExamples = [
+  { id: "shop-demo-packaging", day: "2026-12-12", source: "shop", type: "支出", category: "包装",
+    title: "香囊礼盒及纸袋", handler: "小店经办人", amount: 24.8, voucher: "已记录" },
+  { id: "shop-demo-postage", day: "2026-12-13", source: "shop", type: "支出", category: "物流",
+    title: "小店订单快递费", handler: "小店经办人", amount: 18, voucher: "已记录" }
+];
+let transactions = readStore("transactions", [
+  { date: "12-12 11:42", type: "收入", title: "代祈福服务订单", handler: "寺务管理员", amount: 112, voucher: "已记录" },
+  { date: "12-11 16:20", type: "支出", title: "冬至法会鲜花采购", handler: "法务组", amount: 680, voucher: "已登记" },
+  { date: "12-11 10:05", type: "收入", title: "供灯服务订单", handler: "寺务管理员", amount: 168, voucher: "已记录" }
+]);
+transactions = transactions.concat(shopExpenseExamples.filter(example => !transactions.some(entry => entry.id === example.id)));
+let financePeriod = financeDemoMonth;
+
+function financeEntryDay(entry) {
+  if (entry.day) return entry.day;
+  const parts = (entry.date || "").match(/^(\d{1,2})[-/月](\d{1,2})/);
+  if (!parts) return "";
+  const year = financeDemoMonth.slice(0, 4);
+  return [year, parts[1].padStart(2, "0"), parts[2].padStart(2, "0")].join("-");
+}
+
+function financeLedger() {
+  const paidOrderStates = ["待发货", "已发货", "已完成"];
+  const shopIncome = shopOrders.filter(order => paidOrderStates.includes(order.status)).map(order => {
+    const paidDate = order.id.match(/^WC(\d{4})(\d{2})(\d{2})/);
+    return {
+      source: "shop", type: "收入", category: "订单收入", title: order.items.map(item => item.name).join("、"),
+      handler: "小店订单", date: order.time, day: order.paidOn || paidDate?.slice(1).join("-"),
+      amount: shopAmount(order), voucher: "订单已付款", orderId: order.id
+    };
+  });
+  return [...transactions, ...shopIncome].map(entry => ({
+    ...entry, source: entry.source || "service", day: financeEntryDay(entry)
+  })).sort((a, b) => b.day.localeCompare(a.day) || (b.date || "").localeCompare(a.date || ""));
+}
+
+function visibleTransactions(ledger = financeLedger()) {
+  const type = document.getElementById("financeEntryFilter").value;
+  const source = document.getElementById("financeSourceFilter").value;
+  return ledger.filter(entry => entry.day.startsWith(financePeriod)
+    && (!type || entry.type === type) && (!source || entry.source === source));
+}
+
+function financeTotals(entries) {
+  let income = 0;
+  let expense = 0;
+  for (const entry of entries) {
+    const cents = Math.round(Number(entry.amount) * 100);
+    if (entry.type === "收入") income += cents;
+    if (entry.type === "支出") expense += cents;
+  }
+  return { income: income / 100, expense: expense / 100 };
+}
+
+function serviceFinanceTotals(entries, period) {
+  const totals = financeTotals(entries.filter(entry => entry.source === "service" && entry.day.startsWith(period)));
+  if (period === financeDemoMonth) {
+    totals.income += serviceOpening.income;
+    totals.expense += serviceOpening.expense;
+  }
+  return totals;
+}
+
+function renderFinanceTrend(entries) {
+  const weeks = Array.from({ length: 4 }, (_, index) => financeTotals(entries.filter(entry => {
+    const day = Number(entry.day.slice(-2));
+    return Math.min(Math.floor((day - 1) / 7), 3) === index;
+  })));
+  const max = Math.max(1, ...weeks.flatMap(({ income, expense }) => [income, expense]));
+  const labels = ["1–7 日", "8–14 日", "15–21 日", "22 日起"];
+  document.getElementById("financeTrend").innerHTML = weeks.map(({ income, expense }, index) => {
+    const interval = labels[index];
+    const detail = `${interval}，收入 ${money(income)}，支出 ${money(expense)}`;
+    return `<div class="bar-group" role="img" aria-label="${detail}" title="${detail}">
+      <i style="height:${90 * income / max}%"></i><i style="height:${90 * expense / max}%"></i><small>${interval}</small>
+    </div>`;
+  }).join("");
+  document.getElementById("financeTrendDescription").textContent =
+    financePeriod === financeDemoMonth ? "按已登记明细汇总，期初汇总另计" : "按已登记明细汇总";
+}
+
+function renderFinance() {
+  const get = id => document.getElementById(id);
+  const ledger = financeLedger();
+  const periods = [...new Set([financePeriod, financeDemoMonth, "2026-11", ...ledger.map(entry => entry.day.slice(0, 7)).filter(Boolean)])].sort().reverse();
+  get("financeMonth").innerHTML = periods.map(period =>
+    `<option value="${escapeHTML(period)}">${escapeHTML(period.slice(0, 4))}年${Number(period.slice(5))}月</option>`).join("");
+  get("financeMonth").value = financePeriod;
+
+  const monthEntries = ledger.filter(entry => entry.day.startsWith(financePeriod));
+  const shopEntries = monthEntries.filter(entry => entry.source === "shop");
+  const service = serviceFinanceTotals(ledger, financePeriod);
+  const shop = financeTotals(shopEntries);
+
+  function setTotal(id, serviceAmount, shopAmountForMonth) {
+    get(id).textContent = money(serviceAmount + shopAmountForMonth);
+    get(id + "Breakdown").innerHTML = `<span>寺务服务 ${money(serviceAmount)}</span><span>文创小店 ${money(shopAmountForMonth)}</span>`;
+  }
+
+  setTotal("financeIncome", service.income, shop.income);
+  setTotal("financeExpense", service.expense, shop.expense);
+  setTotal("financeNet", service.income - service.expense, shop.income - shop.expense);
+  get("overviewIncome").textContent = money(serviceFinanceTotals(ledger, financeDemoMonth).income).replace(/\.00$/, "");
+  get("financeShopOrderCount").textContent = `${shopEntries.filter(entry => entry.orderId).length} 笔已付款订单`;
+  get("financeShopExpenseCount").textContent = `${shopEntries.filter(entry => entry.type === "支出").length} 笔已登记支出`;
+  get("financeShopIncome").textContent = "+" + money(shop.income);
+  get("financeShopExpense").textContent = "−" + money(shop.expense);
+  get("financeServiceSummary").hidden = financePeriod !== financeDemoMonth;
+  renderFinanceTrend(monthEntries);
+
+  get("transactionRows").innerHTML = visibleTransactions(ledger).map(entry => {
+    const isIncome = entry.type === "收入";
+    const orderLink = entry.orderId ? `<button type="button" class="link finance-order-link" data-finance-order="${escapeHTML(entry.orderId)}">订单 ${escapeHTML(entry.orderId)} ›</button>` : "";
+    return `<tr>
+      <td>${escapeHTML(entry.date || entry.day)}</td>
+      <td>${escapeHTML(financeSources[entry.source])}</td>
+      <td><span class="state ${isIncome ? "done" : "reply"}">${escapeHTML(entry.type)}</span></td>
+      <td><strong>${escapeHTML(entry.title)}</strong> ${entry.category ? `<small class="shop-muted">· ${escapeHTML(entry.category)}</small>` : ""}${orderLink}</td>
+      <td>${escapeHTML(entry.handler)}</td>
+      <td class="${isIncome ? "up" : "minus"}">${isIncome ? "+" : "−"}${money(entry.amount)}</td>
+      <td>${escapeHTML(entry.voucher)}</td>
+    </tr>`;
+  }).join("") || '<tr><td colspan="7" class="shop-empty">该月份没有符合筛选条件的收支记录</td></tr>';
+}
+
+function financeToday() {
+  return new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+}
+
+function addTransaction() {
+  const get = id => document.getElementById(id);
+  const source = get("financeSourceFilter").value || "service";
+  const today = financeToday();
+  const date = today.startsWith(financePeriod) ? today : financePeriod + "-01";
+  openModal("新增收支记录", `
+    <div class="fields">
+      <div class="field"><label for="txSource">业务来源</label><select id="txSource"><option value="service">寺务服务</option><option value="shop">文创小店</option></select></div>
+      <div class="field"><label for="txType">收支类型</label><select id="txType"><option>收入</option><option>支出</option></select><small id="txSourceHint" class="shop-muted" hidden>小店订单收入按已付款订单自动入账。</small></div>
+      <div class="field"><label for="txDate">入账日期</label><input id="txDate" type="date" value="${date}" required></div>
+      <div class="field"><label for="txAmount">金额（元）</label><input id="txAmount" type="number" min="0.01" max="100000000" step="0.01" placeholder="输入金额" required></div>
+      <div class="field wide" id="txShopCategoryField"><label for="txShopCategory">小店支出分类</label><select id="txShopCategory"><option>采购</option><option>包装</option><option>物流</option><option>其他</option></select></div>
+      <div class="field wide"><label for="txTitle">项目说明</label><input id="txTitle" maxlength="100" placeholder="例如：采购鲜花、商品包装、快递费" required></div>
+      <div class="field"><label for="txHandler">经办人</label><input id="txHandler" value="寺务管理员" maxlength="30"></div>
+      <div class="field"><label for="txVoucher">凭证状态</label><select id="txVoucher"><option>已记录</option><option>待补凭证</option></select></div>
+    </div>`, "保存记录", () => {
+    const source = get("txSource").value;
+    const type = source === "shop" ? "支出" : get("txType").value;
+    const dateInput = get("txDate");
+    const amountInput = get("txAmount");
+    const title = get("txTitle").value.trim();
+    if (!dateInput.validity.valid || !amountInput.validity.valid || !title) {
+      return toast("请填写入账日期、有效金额和项目说明");
+    }
+    const entry = {
+      day: dateInput.value, source, type, title, amount: amountInput.valueAsNumber,
+      handler: get("txHandler").value.trim() || "寺务管理员",
+      voucher: get("txVoucher").value,
+      category: source === "shop" ? get("txShopCategory").value : ""
+    };
+    const updated = [entry, ...transactions];
+    if (!saveStore("transactions", updated)) return;
+    transactions = updated;
+    financePeriod = entry.day.slice(0, 7);
+    get("financeSourceFilter").value = source;
+    get("financeEntryFilter").value = type;
+    closeDialog();
+    renderFinance();
+    toast("收支记录已保存");
+  });
+
+  const sourceInput = get("txSource");
+  const typeInput = get("txType");
+  sourceInput.value = source;
+  typeInput.value = get("financeEntryFilter").value || "收入";
+  const updateSource = () => {
+    const isShop = sourceInput.value === "shop";
+    if (isShop) typeInput.value = "支出";
+    typeInput.disabled = isShop;
+    get("txSourceHint").hidden = !isShop;
+    get("txShopCategoryField").hidden = !isShop;
+  };
+  sourceInput.addEventListener("change", updateSource);
+  updateSource();
+}
+
+document.getElementById("financeMonth").addEventListener("change", event => {
+  financePeriod = event.target.value;
+  renderFinance();
+});
+for (const id of ["financeEntryFilter", "financeSourceFilter"]) {
+  document.getElementById(id).addEventListener("change", renderFinance);
+}
+document.getElementById("financeShopEntries").addEventListener("click", () => {
+  document.getElementById("financeSourceFilter").value = "shop";
+  document.getElementById("financeEntryFilter").value = "";
+  renderFinance();
+  document.getElementById("financeEntries").scrollIntoView({ block: "start" });
+});
+document.getElementById("transactionRows").addEventListener("click", event => {
+  const id = event.target.closest("[data-finance-order]")?.dataset.financeOrder;
+  const order = id && shopOrders.find(order => order.id === id);
+  if (order) shopOrderDetail(order);
+});
+function renderStaff(){const q=(document.getElementById("staffSearch")?.value||"").trim().toLowerCase();const list=staffData.filter(s=>(s.name+s.role+s.phone+scopesText(s)).toLowerCase().includes(q));document.getElementById("staffRows").innerHTML=list.map(s=>`<tr><td><strong>${escapeHTML(s.name)}</strong></td><td>${escapeHTML(s.role)}</td><td>${escapeHTML(s.phone||"—")}</td><td>${escapeHTML(scopesText(s))}</td><td><span class="state ${s.active?"done":"reply"}">${s.active?"在岗":"已暂停"}</span></td><td><button class="link" onclick="staffForm('${s.id}')">编辑</button><button class="link" onclick="toggleStaff('${s.id}')">${s.active?"暂停":"恢复在岗"}</button></td></tr>`).join("")||"<tr><td colspan=\"6\" style=\"text-align:center;padding:25px;color:#879394\">没有匹配的工作人员</td></tr>";document.getElementById("staffTotal").innerHTML=staffData.length+"<em>人</em>";document.getElementById("staffActive").innerHTML=staffData.filter(s=>s.active).length+"<em>人</em>";document.getElementById("staffPendingOrders").innerHTML=orderData.filter(o=>o.status==="待安排").length+"<em>单</em>"}
+document.getElementById("staffSearch").addEventListener("input",renderStaff);
+function staffForm(id){const s=id?staffData.find(x=>x.id===id):null,d=s||{name:"",role:"",phone:"",scopes:[],active:true},types=["全部服务","代祈福","供灯","牌位"];const checks=types.map(t=>`<label style=\"display:flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff\"><input type=\"checkbox\" name=\"staffScope\" value=\"${t}\" ${d.scopes.includes(t)?"checked":""}>${t}</label>`).join("");openModal(s?"编辑工作人员":"新增工作人员",`<div class=\"fields\"><div class=\"field\"><label>姓名</label><input id=\"staffName\" value=\"${escapeHTML(d.name)}\" placeholder=\"填写姓名\" required></div><div class=\"field\"><label>岗位 / 职务</label><input id=\"staffRole\" value=\"${escapeHTML(d.role)}\" placeholder=\"如：法务组、供灯管理\" required></div><div class=\"field\"><label>联系电话</label><input id=\"staffPhone\" value=\"${escapeHTML(d.phone)}\" placeholder=\"选填\"></div><div class=\"field\"><label>在岗状态</label><select id=\"staffStatus\"><option value=\"true\" ${d.active?"selected":""}>在岗，可接受指派</option><option value=\"false\" ${!d.active?"selected":""}>暂停，不参与新指派</option></select></div><div class=\"field wide\"><label>可负责服务范围（可多选）</label><div style=\"display:flex;flex-wrap:wrap;gap:7px\">${checks}</div><small style=\"display:block;color:#8b9999;margin-top:6px\">负责人选项会按订单类型筛选。</small></div></div>`,s?"保存人员信息":"添加工作人员",()=>{const name=document.getElementById("staffName").value.trim(),role=document.getElementById("staffRole").value.trim(),scopes=[...document.querySelectorAll('input[name="staffScope"]:checked')].map(x=>x.value);if(!name||!role){toast("请填写工作人员姓名和岗位");return}if(!scopes.length){toast("至少选择一个可负责的服务范围");return}if(scopes.includes("全部服务"))scopes.splice(0,scopes.length,"全部服务");const record={id:s?s.id:"staff"+Date.now(),name,role,phone:document.getElementById("staffPhone").value.trim(),scopes,active:document.getElementById("staffStatus").value==="true"};if(s)staffData=staffData.map(x=>x.id===s.id?record:x);else staffData.unshift(record);saveStore("staff",staffData);closeDialog();renderStaff();renderOrders();toast(s?"工作人员资料已更新":"工作人员已加入名册")})}
+function toggleStaff(id){const s=staffData.find(x=>x.id===id);if(!s)return;s.active=!s.active;saveStore("staff",staffData);renderStaff();renderOrders();toast(s.active?"工作人员已恢复在岗":"人员已暂停；历史指派记录保留")}
+document.querySelectorAll("[data-service]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-service]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".service-pane").forEach(x=>x.style.display=x.id==="service-"+b.dataset.service?"block":"none")}));
+let threads=readStore("threads",[{id:"lin",name:"林女士",initial:"林",meta:"小程序访客 · 订单 QF20261211082",open:true,messages:[{who:"访客",text:"您好，我昨天提交了代祈福订单，想问一下祈福视频大概什么时候可以看到？",time:"11:30"},{who:"客服",text:"您好，林女士。师父正在安排今日祈福仪式，完成后我们会第一时间上传视频回执，您可以在「祈福记录」中查看。",time:"11:32"},{who:"访客",text:"好的，谢谢。那我这里会收到提醒吗？",time:"11:36"}]},{id:"chen",name:"陈先生",initial:"陈",meta:"小程序访客 · 冬至祈福法会",open:true,messages:[{who:"访客",text:"冬至法会还可以预约两个人吗？",time:"10:52"}]},{id:"zhou",name:"周女士",initial:"周",meta:"小程序访客 · 订单 PW20261212029",open:true,messages:[{who:"访客",text:"牌位的祈福回执要在哪里查看？",time:"09:18"}]},{id:"wu",name:"吴先生",initial:"吴",meta:"小程序访客 · 参访咨询",open:true,messages:[{who:"访客",text:"寺庙开放时间是到下午几点？",time:"昨天"}]}]);
+function threadNeedsReply(thread) {
+  return thread.open && thread.messages.at(-1)?.who === "访客";
+}
+
+function renderThreads() {
+  const get = id => document.getElementById(id);
+  const query = get("threadSearch").value.trim().toLowerCase();
+  const pendingOnly = get("threadFilter").value === "pending";
+  const count = threads.filter(threadNeedsReply).length;
+  for (const id of ["overviewReplyCount", "todoReplyCount", "serviceReplyCount"]) get(id).textContent = count;
+  const list = threads.filter(thread => (!pendingOnly || threadNeedsReply(thread))
+    && [thread.name, thread.meta, ...thread.messages.map(message => message.text)].join(" ").toLowerCase().includes(query));
+
+  const active = list.find(thread => thread.id === activeThread) || list[0];
+  if (active?.id !== activeThread) get("reply").value = "";
+  activeThread = active?.id;
+  get("threadList").innerHTML = list.map(thread => `
+    <button type="button" class="inbox-row thread-button ${thread === active ? "active" : ""}"
+      onclick="selectThread('${escapeHTML(thread.id)}')" aria-pressed="${thread === active}">
+      <span class="avatar">${escapeHTML(thread.initial)}</span>
+      <span style="min-width:0;flex:1"><b>${escapeHTML(thread.name)} <small>${escapeHTML(thread.messages.at(-1)?.time || "")}</small></b>
+      <span class="thread-preview">${escapeHTML(thread.messages.at(-1)?.text || "会话暂无消息")}</span></span>
+      ${threadNeedsReply(thread) ? '<span class="state wait">待回复</span>' : thread.open ? '' : '<span class="state">已结束</span>'}
+    </button>`).join("") || `<div class="shop-empty">${pendingOnly && !query ? "暂无待回复会话" : "没有找到会话"}</div>`;
+
+  get("threadAvatar").textContent = active?.initial || "客";
+  get("threadName").textContent = active?.name || "会话详情";
+  get("threadMeta").textContent = active?.meta || "";
+  get("closeThreadBtn").disabled = !active;
+  get("closeThreadBtn").textContent = active && !active.open ? "重新打开" : "结束会话";
+  get("visitorInfoBtn").disabled = !active;
+  get("reply").disabled = !active?.open;
+  get("sendVisitorReplyBtn").disabled = !active?.open;
+  const messageList = get("messageList");
+  messageList.innerHTML = active ? active.messages.map(message => `
+    <div class="bubble ${message.who === "客服" ? "mine" : ""}">
+      <small class="message-meta">${escapeHTML(message.who)} · ${escapeHTML(message.time)}</small>
+      ${escapeHTML(message.text)}
+    </div>`).join("") : '<div class="shop-empty">选择一条会话查看消息</div>';
+  messageList.scrollTop = messageList.scrollHeight;
+}
+function selectThread(id) {
+  if (id !== activeThread) document.getElementById("reply").value = "";
+  activeThread = id;
+  renderThreads();
+}
+document.getElementById("threadSearch").addEventListener("input",renderThreads);
+document.getElementById("threadFilter").addEventListener("change",renderThreads);
+function sendReply(){const input=document.getElementById("reply"),t=threads.find(x=>x.id===activeThread);if(!t||!t.open){toast("请先重新打开该会话");return}const text=input.value.trim();if(!text){toast("请先输入回复内容");return}t.messages.push({who:"客服",text,time:new Date().toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"})});saveStore("threads",threads);input.value="";renderThreads();toast("回复已添加到会话记录")}
+document.getElementById("reply").addEventListener("keydown",e=>{if(e.key==="Enter")sendReply()});
+function toggleThread(){const t=threads.find(x=>x.id===activeThread);if(!t)return;t.open=!t.open;saveStore("threads",threads);renderThreads();toast(t.open?"会话已重新打开":"会话已结束")}
+function openVisitor(){const t=threads.find(x=>x.id===activeThread);if(!t)return;const orderId=t.meta.match(/订单 ([A-Z0-9]+)/)?.[1],o=orderData.find(x=>x.id===orderId);openModal("访客资料 · "+t.name,`<div class="grid" style="grid-template-columns:1fr 1fr"><div><small>访客昵称</small><p><b>${escapeHTML(t.name)}</b></p></div><div><small>来源</small><p>微信小程序访客</p></div><div class="wide"><small>关联事项</small><p>${escapeHTML(o?o.type+" · "+o.wish:t.meta.replace("小程序访客 · ",""))}</p></div>${o?`<div class="wide"><small>订单状态</small><p>${escapeHTML(o.status)}　<button class="link" onclick="closeDialog();go('orders');orderDetail('${o.id}')">打开订单详情</button></p></div>`:""}</div>`,"关闭",closeDialog)}
+let feedback=readStore("feedback",[{name:"林女士",date:"12月11日",title:"关于祈福回执的视频清晰度",body:"视频整体很用心，希望网络较慢时也可以顺利打开，感谢师父和工作人员。",status:"待跟进"},{name:"陈先生",date:"12月10日",title:"冬至法会预约问题",body:"想咨询是否可以帮家中老人一起预约，现场是否有工作人员协助。",status:"处理中"},{name:"许女士",date:"12月09日",title:"寺内参访路线建议",body:"希望主页增加殿堂参观顺序的简要介绍，方便第一次来访的善信。",status:"已回复"},{name:"王先生",date:"12月08日",title:"供灯服务说明",body:"提交供灯订单时，希望能清楚看到灯位供奉的时长。",status:"已回复"},{name:"赵女士",date:"12月07日",title:"活动现场指引",body:"建议在入口与停车区域增加活动当天的现场指示牌。",status:"已记录"},{name:"周女士",date:"12月06日",title:"祈福记录查询体验",body:"希望增加按日期筛选历史祈福记录的功能。",status:"已记录"}]);
+function renderFeedback(){document.getElementById("feedbackGrid").innerHTML=feedback.map((f,i)=>`<button class="card feedback" style="text-align:left;border:1px solid var(--line);cursor:pointer" onclick="openFeedback(${i})"><small>${escapeHTML(f.name)} · ${escapeHTML(f.date)}</small><b>${escapeHTML(f.title)}</b><p>${escapeHTML(f.body)}</p><span class="state ${f.status==="待跟进"?"wait":f.status==="处理中"?"active":f.status==="已回复"?"done":""}">${escapeHTML(f.status)}</span></button>`).join("")}
+function openFeedback(i){const f=feedback[i];openModal("意见反馈 · "+f.name,`<p style="font-size:11px;color:#879394">${escapeHTML(f.date)}　·　当前状态：${escapeHTML(f.status)}</p><h3>${escapeHTML(f.title)}</h3><p style="font-size:12px;line-height:1.8">${escapeHTML(f.body)}</p><div class="field"><label>处理回复</label><textarea id="feedbackReply" placeholder="记录回复或处理结果">${escapeHTML(f.reply||"")}</textarea></div><div class="field" style="margin-top:10px"><label>处理状态</label><select id="feedbackStatus"><option ${f.status==="待跟进"?"selected":""}>待跟进</option><option ${f.status==="处理中"?"selected":""}>处理中</option><option ${f.status==="已回复"?"selected":""}>已回复</option><option ${f.status==="已记录"?"selected":""}>已记录</option></select></div>`,"保存处理",()=>{f.reply=document.getElementById("feedbackReply").value.trim();f.status=document.getElementById("feedbackStatus").value;saveStore("feedback",feedback);closeDialog();renderFeedback();toast("反馈处理进度已保存")})}
+function editSchedule(){const prev=readStore("schedule",{days:"每日",start:"09:00",end:"18:00",note:"处理代祈福业务、寺庙活动咨询及意见反馈。"});openModal("客服排班设置",`<div class="fields"><div class="field"><label>服务日期</label><input id="schDays" value="${escapeHTML(prev.days)}"></div><div class="field"><label>开始时间</label><input id="schStart" type="time" value="${escapeHTML(prev.start)}"></div><div class="field"><label>结束时间</label><input id="schEnd" type="time" value="${escapeHTML(prev.end)}"></div><div class="field wide"><label>自动回复说明</label><textarea id="schNote">${escapeHTML(prev.note)}</textarea></div></div>`,"保存排班",()=>{const s={days:document.getElementById("schDays").value,start:document.getElementById("schStart").value,end:document.getElementById("schEnd").value,note:document.getElementById("schNote").value};if(s.start>=s.end){toast("结束时间应晚于开始时间");return}saveStore("schedule",s);closeDialog();toast(`客服时段已保存：${s.days} ${s.start}–${s.end}`)})}
+function openNotifications(){const pending=orderData.filter(o=>o.status==="待安排"||o.status==="待回执"),openChats=threads.filter(t=>t.open).length;const body=`<div class="entry"><div class="entry-mark">单</div><div><b>服务待处理</b><small>${pending.length} 笔订单等待安排或发送回执</small></div><button class="link" onclick="closeDialog();go('orders')">查看</button></div><div class="entry"><div class="entry-mark">讯</div><div><b>访客会话</b><small>${openChats} 个进行中的会话</small></div><button class="link" onclick="closeDialog();go('service')">查看</button></div>`;openModal("待办提醒",body,"关闭",closeDialog)}
+document.getElementById("globalSearch").addEventListener("keydown",e=>{if(e.key!=="Enter")return;const q=e.target.value.trim();if(!q)return;const orderHit=orderData.some(o=>orderSearchText(o).includes(q.toLowerCase()));if(orderHit){go("orders");applyOrderFilters("全部",q);return}const eventHit=events.find(x=>(x.name+x.place+x.date).toLowerCase().includes(q.toLowerCase()));if(eventHit){go("festivals");document.querySelector('[data-fest="activity"]').click();editEvent(eventHit.id);return}go("orders");applyOrderFilters("全部",q);toast("没有找到匹配的订单或活动")});
+
+const shopProducts = readStore("shopProducts", [
+  { id: "WC001", name: "福字刺绣香囊", category: "香囊", price: 39, stock: 28, active: true, description: "棉麻刺绣香囊，配红绳。" },
+  { id: "WC002", name: "平安祈福手绳", category: "饰品", price: 29, stock: 4, active: true, description: "红色编绳，配平安小吊坠。" },
+  { id: "WC003", name: "寺院四季明信片", category: "纸品", price: 18, stock: 43, active: true, description: "四张一套，收录寺院四季风景。" },
+  { id: "WC004", name: "莲花纹书签", category: "纸品", price: 25, stock: 0, active: false, description: "莲花纹金属书签。" }
+]);
+const shopOrders = readStore("shopOrders", [
+  { id: "WC20261213001", buyer: "何女士", city: "广东省广州市", time: "12-13 10:22", status: "待发货",
+    items: [{ name: "福字刺绣香囊", quantity: 2, unitPrice: 39 }], history: ["12-13 10:22　买家下单 · 已付款"] },
+  { id: "WC20261212007", buyer: "陈先生", city: "福建省厦门市", time: "12-12 16:15", status: "已发货",
+    items: [{ name: "平安祈福手绳", quantity: 1, unitPrice: 29 }, { name: "寺院四季明信片", quantity: 1, unitPrice: 18 }],
+    carrier: "顺丰速运", tracking: "DEMO20261212007", history: ["12-12 16:15　买家下单 · 已付款", "12-13 09:00　已登记发货"] },
+  { id: "WC20261210004", buyer: "郑女士", city: "浙江省杭州市", time: "12-10 14:28", status: "已完成",
+    items: [{ name: "寺院四季明信片", quantity: 2, unitPrice: 18 }],
+    carrier: "中通快递", tracking: "DEMO20261210004", history: ["12-10 14:28　买家下单 · 已付款", "12-11 09:10　已登记发货", "12-13 08:35　订单已完成"] }
+]);
+const shopThreads = readStore("shopThreads", [
+  { id: "shop-chat-1", buyer: "何女士", subject: "香囊发货时间", orderId: "WC20261213001", open: true,
+    messages: [{ from: "买家", time: "12-13 10:40", text: "你好，两只香囊是一起发出的吗？" }] },
+  { id: "shop-chat-2", buyer: "林女士", subject: "手绳尺寸咨询", orderId: "", open: true,
+    messages: [{ from: "买家", time: "12-13 10:18", text: "平安手绳的长度可以调整吗？" }] },
+  { id: "shop-chat-3", buyer: "郑女士", subject: "明信片到货反馈", orderId: "WC20261210004", open: false,
+    messages: [{ from: "买家", time: "12-13 08:40", text: "明信片收到了，包装完好，谢谢。" }, { from: "小店客服", time: "12-13 08:48", text: "感谢您的反馈，祝您平安顺遂。" }] }
+]);
+
+const shopPage = document.getElementById("page-shop");
+const shopEl = id => document.getElementById(id);
+const stockThreshold = 5;
+let activeShopThread = shopThreads[0]?.id;
+const shopPendingReply = thread => thread.open && thread.messages.at(-1)?.from === "买家";
+const shopAmount = order => order.items.reduce((sum, item) => sum + Math.round(item.unitPrice * 100) * item.quantity, 0) / 100;
+const shopMatch = (query, ...values) => values.join(" ").toLowerCase().includes(query.trim().toLowerCase());
+
+function shopCounts() {
+  const counts = [
+    ["shopActiveCount", shopProducts.filter(product => product.active).length, "件"],
+    ["shopStockCount", shopProducts.filter(product => product.active && product.stock < stockThreshold).length, "件"],
+    ["shopShipCount", shopOrders.filter(order => order.status === "待发货").length, "单"],
+    ["shopReplyCount", shopThreads.filter(shopPendingReply).length, "条"]
+  ];
+  for (const [id, count, unit] of counts) shopEl(id).innerHTML = `${count}<em>${unit}</em>`;
+}
+
+function shopProductPhoto(product, extraClass = "") {
+  const photoClass = "shop-product-photo " + extraClass;
+  if (product.photo?.startsWith("data:image/jpeg;base64,")) {
+    return `<img class="${photoClass}" src="${escapeHTML(product.photo)}" alt="${escapeHTML(product.name)}">`;
+  }
+  const sample = { WC001: "top-left", WC002: "top-right", WC003: "bottom-left", WC004: "bottom-right" }[product.id];
+  if (sample) return `<span class="${photoClass} shop-product-sample ${sample}" role="img" aria-label="${escapeHTML(product.name)}示意图"></span>`;
+  return `<span class="${photoClass} shop-product-placeholder">暂无图片</span>`;
+}
+
+async function prepareShopPhoto(file) {
+  const allowedFormats = ["image/jpeg", "image/png", "image/webp"];
+  if (!allowedFormats.includes(file.type) || file.size > 8 * 1024 * 1024) {
+    throw new Error("请选择 8 MB 以内的 JPG、PNG 或 WebP 图片");
+  }
+  const url = URL.createObjectURL(file);
+  try {
+    const preview = new Image();
+    preview.src = url;
+    await preview.decode();
+    const scale = Math.min(1, 480 / Math.max(preview.naturalWidth, preview.naturalHeight));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(preview.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(preview.naturalHeight * scale));
+    const context = canvas.getContext("2d");
+    context.fillStyle = "#faf6ef";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(preview, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL("image/jpeg", 0.85);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+function shopProductRows() {
+  const query = shopEl("shopProductSearch").value;
+  const filter = shopEl("shopProductFilter").value;
+  const products = shopProducts.filter(product => {
+    if (!shopMatch(query, product.name, product.category, product.id)) return false;
+    if (filter === "active") return product.active;
+    if (filter === "inactive") return !product.active;
+    if (filter === "low") return product.active && product.stock < stockThreshold;
+    return true;
+  });
+  shopEl("shopProductRows").innerHTML = products.map(product => `
+    <tr>
+      <td><div class="shop-product-name">
+        <button class="shop-photo-button" data-shop-action="view-photo" data-shop-id="${escapeHTML(product.id)}" aria-label="查看${escapeHTML(product.name)}图片">${shopProductPhoto(product)}</button>
+        <div><strong class="shop-item-name">${escapeHTML(product.name)}</strong><small class="shop-muted">${escapeHTML(product.id)}</small></div>
+      </div></td>
+      <td>${escapeHTML(product.category)}</td><td>${money(product.price)}</td>
+      <td>${product.stock} ${product.active && product.stock < stockThreshold ? '<span class="state wait">库存不足</span>' : ''}</td>
+      <td><span class="state ${product.active ? "done" : ""}">${product.active ? "在售" : "已下架"}</span></td>
+      <td><button class="link" data-shop-action="edit-product" data-shop-id="${escapeHTML(product.id)}">编辑</button>
+          <button class="link" data-shop-action="toggle-product" data-shop-id="${escapeHTML(product.id)}">${product.active ? "下架" : "上架"}</button></td>
+    </tr>
+  `).join("") || '<tr><td colspan="6" class="shop-empty">没有符合条件的商品</td></tr>';
+}
+
+function shopProductForm(product) {
+  const draft = product || { name: "", category: "", price: "", stock: "", active: false, description: "" };
+  let photo = draft.photo || "";
+  let preparingPhoto = false;
+  openModal(product ? "编辑商品" : "新增商品", `
+    <div class="fields">
+      <div class="field wide">
+        <label for="shopEditPhoto">商品主图</label>
+        <div class="shop-upload"><div id="shopImagePreview">${shopProductPhoto(draft, "shop-form-preview")}</div>
+          <div class="shop-upload-copy"><input id="shopEditPhoto" type="file" accept="image/jpeg,image/png,image/webp">
+            <small id="shopImageHint" aria-live="polite">支持 JPG、PNG、WebP，最大 8 MB。</small></div>
+        </div>
+      </div>
+      <div class="field"><label for="shopEditName">名称</label><input id="shopEditName" maxlength="60" value="${escapeHTML(draft.name)}"></div>
+      <div class="field"><label for="shopEditCategory">分类</label><input id="shopEditCategory" maxlength="25" placeholder="例如：香囊、饰品、纸品" value="${escapeHTML(draft.category)}"></div>
+      <div class="field"><label for="shopEditPrice">售价（元）</label><input id="shopEditPrice" type="number" min="0.01" max="1000000" step="0.01" value="${escapeHTML(draft.price)}"></div>
+      <div class="field"><label for="shopEditStock">库存</label><input id="shopEditStock" type="number" min="0" max="1000000" step="1" value="${escapeHTML(draft.stock)}"></div>
+      <div class="field"><label for="shopEditStatus">销售状态</label><select id="shopEditStatus"><option value="off">已下架</option><option value="on" ${draft.active ? "selected" : ""}>在售</option></select></div>
+      <div class="field wide"><label for="shopEditDescription">商品说明</label><textarea id="shopEditDescription" maxlength="500">${escapeHTML(draft.description)}</textarea></div>
+    </div>
+  `, "保存商品", () => {
+    if (preparingPhoto) return toast("图片处理中，请稍后再保存");
+    if (!product && !photo) return toast("请先选择商品主图");
+    const name = shopEl("shopEditName").value.trim();
+    const category = shopEl("shopEditCategory").value.trim();
+    const priceField = shopEl("shopEditPrice");
+    const stockField = shopEl("shopEditStock");
+    if (!name || !category) return toast("请填写商品名称和分类");
+    if (!priceField.value || !priceField.validity.valid) return toast("请输入有效售价，最多两位小数");
+    if (!stockField.value || !stockField.validity.valid) return toast("请输入零或正整数库存");
+    const values = { name, category, photo, price: priceField.valueAsNumber, stock: stockField.valueAsNumber,
+      active: shopEl("shopEditStatus").value === "on", description: shopEl("shopEditDescription").value.trim() };
+    const updated = product ? shopProducts.map(item => item === product ? { ...item, ...values } : item)
+      : [{ id: "WC-" + Date.now().toString(36).toUpperCase(), ...values }, ...shopProducts];
+    if (!saveStore("shopProducts", updated)) return;
+    shopProducts.splice(0, shopProducts.length, ...updated);
+    shopProductRows();
+    shopCounts();
+    closeDialog();
+    toast("商品已保存");
+  });
+  const photoInput = shopEl("shopEditPhoto");
+  photoInput.addEventListener("change", async () => {
+    const file = photoInput.files[0];
+    if (!file) {
+      preparingPhoto = false;
+      return;
+    }
+    const hint = shopEl("shopImageHint");
+    preparingPhoto = true;
+    hint.textContent = "正在处理图片…";
+    try {
+      const newPhoto = await prepareShopPhoto(file);
+      if (!photoInput.isConnected || photoInput.files[0] !== file) return;
+      photo = newPhoto;
+      shopEl("shopImagePreview").innerHTML = shopProductPhoto({ ...draft, name: "待保存商品", photo }, "shop-form-preview");
+      hint.textContent = "图片已选中，保存商品后生效。";
+    } catch (error) {
+      if (!photoInput.isConnected || photoInput.files[0] !== file) return;
+      hint.textContent = error.message.startsWith("请选择") ? error.message : "图片无法读取，请换一张再试。";
+    } finally {
+      if (photoInput.files[0] === file) preparingPhoto = false;
+    }
+  });
+}
+
+function shopVisibleOrders() {
+  const query = shopEl("shopOrderSearch").value;
+  const filter = shopEl("shopOrderFilter").value;
+  return shopOrders.filter(order => (!filter || order.status === filter)
+    && shopMatch(query, order.id, order.buyer, ...order.items.map(item => item.name)));
+}
+
+function shopOrderRows() {
+  shopEl("shopOrderRows").innerHTML = shopVisibleOrders().map(order => {
+    const state = { "待发货": "wait", "已发货": "active", "已完成": "done" }[order.status];
+    const names = order.items.map(item => `${escapeHTML(item.name)} ×${item.quantity}`).join("、");
+    return `<tr><td>${escapeHTML(order.id)}</td><td>${escapeHTML(order.buyer)}</td><td>${names}</td>
+      <td>${money(shopAmount(order))}</td><td>${escapeHTML(order.time)}</td>
+      <td><span class="state ${state}">${escapeHTML(order.status)}</span></td>
+      <td><button class="link" data-shop-action="order" data-shop-id="${escapeHTML(order.id)}">查看 / 处理</button></td></tr>`;
+  }).join("") || '<tr><td colspan="7" class="shop-empty">没有符合条件的小店订单</td></tr>';
+}
+
+function shopOrderDetail(order) {
+  const rows = order.items.map(item => `<tr><td>${escapeHTML(item.name)}</td><td>${money(item.unitPrice)}</td><td>${item.quantity}</td><td>${money(item.unitPrice * item.quantity)}</td></tr>`).join("");
+  const history = order.history.map(entry => `<li>${escapeHTML(entry)}</li>`).join("");
+  const logistics = order.carrier
+    ? `<p>${escapeHTML(order.carrier)}　${escapeHTML(order.tracking)}</p>` : '<p>尚未发货</p>';
+  let action = "关闭";
+  let handler = closeDialog;
+  if (order.status === "待发货") {
+    action = "登记发货";
+    handler = () => shopShipOrder(order);
+  } else if (order.status === "已发货") {
+    action = "确认完成";
+    handler = () => openModal("确认订单完成", "请确认买家已收货，再将订单标记为已完成。", "标记已完成",
+      () => saveShopOrder(order, "已完成", "已确认收货，订单完成"));
+  }
+  openModal("小店订单 · " + order.id, `
+    <div class="shop-detail">
+      <div><span class="detail-label">买家</span><p>${escapeHTML(order.buyer)}</p></div>
+      <div><span class="detail-label">状态</span><p>${escapeHTML(order.status)}</p></div>
+      <div><span class="detail-label">收货城市</span><p>${escapeHTML(order.city)}</p></div>
+      <div><span class="detail-label">下单时间</span><p>${escapeHTML(order.time)}</p></div>
+    </div>
+    <div class="scroll"><table><thead><tr><th>商品</th><th>下单单价</th><th>数量</th><th>小计</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p><b>实付 ${money(shopAmount(order))}</b></p>
+    <h4>物流</h4>${logistics}
+    <h4>处理记录</h4><ul class="shop-history">${history}</ul>
+  `, action, handler);
+}
+
+function shopShipOrder(order) {
+  openModal("登记发货 · " + order.id, `
+    <div class="fields"><div class="field"><label for="shopCarrier">快递公司</label><input id="shopCarrier" maxlength="40"></div>
+    <div class="field"><label for="shopTracking">物流单号</label><input id="shopTracking" maxlength="50"></div></div>
+  `, "保存发货记录", () => {
+    const carrier = shopEl("shopCarrier").value.trim();
+    const tracking = shopEl("shopTracking").value.trim();
+    if (!carrier || !tracking) return toast("请填写快递公司和物流单号");
+    order.carrier = carrier;
+    order.tracking = tracking;
+    saveShopOrder(order, "已发货", `已登记发货 · ${carrier} ${tracking}`);
+  });
+}
+
+function saveShopOrder(order, status, history) {
+  order.status = status;
+  order.history.push(stamp() + "　" + history);
+  saveStore("shopOrders", shopOrders);
+  shopOrderRows();
+  shopCounts();
+  shopOrderDetail(order);
+  toast("订单状态已更新");
+}
+
+function exportShopOrders() {
+  const orders = shopVisibleOrders();
+  if (!orders.length) return toast("没有可导出的订单");
+  exportCSV("文创小店订单.csv", [
+    ["订单编号", "买家", "商品", "金额", "下单时间", "状态", "快递公司", "单号"],
+    ...orders.map(order => [order.id, order.buyer, order.items.map(item => item.name + " ×" + item.quantity).join("、"),
+      shopAmount(order), order.time, order.status, order.carrier || "", order.tracking || ""])
+  ]);
+}
+
+function shopSupport() {
+  const query = shopEl("shopThreadSearch").value;
+  const filter = shopEl("shopThreadFilter").value;
+  const threads = shopThreads.filter(thread => {
+    if (!shopMatch(query, thread.buyer, thread.subject, thread.orderId)) return false;
+    if (filter === "pending") return shopPendingReply(thread);
+    if (filter === "closed") return !thread.open;
+    return true;
+  });
+  const selected = threads.find(thread => thread.id === activeShopThread) || threads[0];
+  if (activeShopThread !== selected?.id) shopEl("shopReply").value = "";
+  activeShopThread = selected?.id;
+  shopEl("shopThreadList").innerHTML = threads.map(thread => {
+    const status = shopPendingReply(thread) ? '<span class="state wait">待回复</span>'
+      : thread.open ? "" : '<span class="state">已结束</span>';
+    return `<button class="inbox-row ${thread === selected ? "active" : ""}" data-shop-action="thread"
+                    data-shop-id="${escapeHTML(thread.id)}" aria-pressed="${thread === selected}">
+      <div class="avatar">${escapeHTML(thread.buyer[0])}</div>
+      <div style="min-width:0;flex:1"><b>${escapeHTML(thread.buyer)}</b><p>${escapeHTML(thread.subject)}</p></div>${status}
+    </button>`;
+  }).join("") || '<div class="shop-empty">没有符合条件的会话</div>';
+
+  shopEl("shopReply").disabled = !selected?.open;
+  shopEl("shopReplyButton").disabled = !selected?.open;
+  if (!selected) {
+    shopEl("shopChatHead").innerHTML = "<b>会话详情</b>";
+    shopEl("shopMessages").innerHTML = '<div class="shop-empty">选择一条会话查看消息</div>';
+    return;
+  }
+
+  const relatedOrder = selected.orderId ? `<button class="btn btn-white" data-shop-action="order"
+      data-shop-id="${escapeHTML(selected.orderId)}">关联订单</button>` : "";
+  shopEl("shopChatHead").innerHTML = `<div class="avatar">${escapeHTML(selected.buyer[0])}</div>
+    <div style="margin-right:auto"><b>${escapeHTML(selected.buyer)}</b><small>${escapeHTML(selected.subject)}</small></div>
+    ${relatedOrder}<button class="btn btn-soft" data-shop-action="toggle-thread">${selected.open ? "结束会话" : "重新打开"}</button>`;
+  const messages = shopEl("shopMessages");
+  messages.innerHTML = selected.messages.map(message => `<div class="bubble ${message.from === "小店客服" ? "mine" : ""}">
+    <small class="shop-muted" style="display:block;margin-bottom:4px">${escapeHTML(message.from)} · ${escapeHTML(message.time)}</small>
+    ${escapeHTML(message.text)}</div>`).join("");
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function setShopTab(name) {
+  for (const tab of shopPage.querySelectorAll("[data-shop-tab]")) {
+    const selected = tab.dataset.shopTab === name;
+    tab.classList.toggle("active", selected);
+    tab.setAttribute("aria-selected", selected);
+    shopEl("shop-" + tab.dataset.shopTab).hidden = !selected;
+  }
+  if (name === "support") shopSupport();
+}
+
+shopPage.addEventListener("click", event => {
+  const tab = event.target.closest("[data-shop-tab]");
+  if (tab) return setShopTab(tab.dataset.shopTab);
+  const button = event.target.closest("[data-shop-action]");
+  if (!button) return;
+  const { shopAction, shopId } = button.dataset;
+  switch (shopAction) {
+    case "add-product":
+      shopProductForm();
+      break;
+    case "edit-product":
+    case "view-photo":
+    case "toggle-product": {
+      const product = shopProducts.find(item => item.id === shopId);
+      if (!product) return;
+      if (shopAction === "edit-product") return shopProductForm(product);
+      if (shopAction === "view-photo") return openModal(product.name, shopProductPhoto(product, "shop-full-preview"), "关闭", closeDialog);
+      const updated = shopProducts.map(item => item === product ? { ...item, active: !item.active } : item);
+      if (!saveStore("shopProducts", updated)) return;
+      shopProducts.splice(0, shopProducts.length, ...updated);
+      shopProductRows();
+      shopCounts();
+      toast(product.active ? "商品已下架" : "商品已上架");
+      break;
+    }
+    case "order": {
+      const order = shopOrders.find(item => item.id === shopId);
+      if (order) shopOrderDetail(order);
+      break;
+    }
+    case "export":
+      exportShopOrders();
+      break;
+    case "thread":
+      if (activeShopThread !== shopId) shopEl("shopReply").value = "";
+      activeShopThread = shopId;
+      shopSupport();
+      break;
+    case "toggle-thread": {
+      const thread = shopThreads.find(item => item.id === activeShopThread);
+      if (!thread) return;
+      thread.open = !thread.open;
+      saveStore("shopThreads", shopThreads);
+      shopSupport();
+      shopCounts();
+      toast(thread.open ? "会话已重新打开" : "会话已结束");
+      break;
+    }
+  }
+});
+
+shopEl("shopReplyForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const thread = shopThreads.find(item => item.id === activeShopThread);
+  const input = shopEl("shopReply");
+  const message = input.value.trim();
+  if (!thread?.open || !message) return;
+  thread.messages.push({ from: "小店客服", time: stamp(), text: message });
+  saveStore("shopThreads", shopThreads);
+  input.value = "";
+  shopSupport();
+  shopCounts();
+  toast("回复已保存到会话");
+});
+
+for (const [id, render] of [["shopProductSearch", shopProductRows], ["shopOrderSearch", shopOrderRows], ["shopThreadSearch", shopSupport]]) {
+  shopEl(id).addEventListener("input", render);
+}
+for (const [id, render] of [["shopProductFilter", shopProductRows], ["shopOrderFilter", shopOrderRows], ["shopThreadFilter", shopSupport]]) {
+  shopEl(id).addEventListener("change", render);
+}
+
+function renderShop() {
+  shopCounts();
+  shopProductRows();
+  shopOrderRows();
+  shopSupport();
+}
+
+function renderAll(){renderOrders();renderEvents();renderSlots();renderFinance();renderStaff();renderThreads();renderFeedback();renderShop()}
+
+for (const button of document.querySelectorAll("[data-overview-target]")) {
+  button.addEventListener("click", () => {
+    const target = button.dataset.overviewTarget;
+    if (target === "orders" || target === "pending") {
+      go("orders");
+      applyOrderFilters(target === "pending" ? "待处理" : "全部");
+    } else if (target === "income") {
+      go("finance");
+      financePeriod = financeDemoMonth;
+      document.getElementById("financeSourceFilter").value = "service";
+      document.getElementById("financeEntryFilter").value = "收入";
+      renderFinance();
+      requestAnimationFrame(() => document.getElementById("financeEntries").scrollIntoView({ block: "start" }));
+    } else if (target === "replies") {
+      go("service");
+      document.querySelector('[data-service="messages"]').click();
+      document.getElementById("threadSearch").value = "";
+      document.getElementById("threadFilter").value = "pending";
+      renderThreads();
+    }
+  });
+}
+restoreProfile();
+renderAll();
+</script>
+</body></html>
